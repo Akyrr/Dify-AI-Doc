@@ -1,0 +1,63 @@
+---
+title: Publikasi, Service API & Monitoring
+description: Cara memublikasikan aplikasi Dify sebagai WebApp instan, mengintegrasikan Service API ke frontend/backend, dan memantau log eksekusi.
+---
+
+Setelah alur node selesai diuji di *Preview*, klik tombol **Publish** di pojok kanan atas Studio untuk merilis versi terbaru aplikasi Anda.
+
+## 1. WebApp Instan & Embed Widget
+
+Setiap aplikasi yang dipublikasikan otomatis mendapatkan URL **WebApp** yang siap dibagikan:
+- **Standalone WebApp**: Halaman chat atau form siap pakai yang bisa langsung diakses pengguna melalui tautan publik.
+- **Embed ke Website**: Dify menyediakan potongan kode `<script>` atau `<iframe>` untuk menyematkan widget chatbot langsung di pojok kanan bawah situs web Anda.
+
+## 2. Integrasi melalui Service API
+
+Untuk menghubungkan aplikasi Dify ke backend, aplikasi mobile, atau frontend kustom (seperti Next.js), buka menu **API Access** di sidebar aplikasi untuk mendapatkan **Base URL** dan **API Secret Key**.
+
+### Contoh Pemanggilan Chatflow / Agent API
+
+```bash
+curl -X POST 'https://api.dify.ai/v1/chat-messages' \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data-raw '{
+    "inputs": {},
+    "query": "Bagaimana cara kerja node IF/ELSE di Dify?",
+    "response_mode": "streaming",
+    "conversation_id": "",
+    "user": "user-123"
+  }'
+```
+
+### Contoh Pemanggilan Workflow API
+
+```bash
+curl -X POST 'https://api.dify.ai/v1/workflows/run' \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data-raw '{
+    "inputs": {
+      "topik": "Orkestrasi AI"
+    },
+    "response_mode": "blocking",
+    "user": "user-123"
+  }'
+```
+
+<Callout type="info">
+  Gunakan `"response_mode": "streaming"` (Server-Sent Events / SSE) untuk pengalaman mengetik *real-time* di antarmuka chat, atau `"blocking"` jika Anda memanggil Workflow dari proses backend yang menunggu hasil JSON akhir.
+</Callout>
+
+## 3. Export / Import DSL (`.yml`)
+
+Seluruh desain kanvas node, prompt, dan konfigurasi aplikasi dapat diekspor menjadi satu file **DSL (`.yml`)**. File ini sangat berguna untuk:
+- Menyimpan versi aplikasi ke dalam repositori **Git**.
+- Memindahkan aplikasi dari lingkungan *staging* (lokal Docker) ke *production* (Dify Cloud atau server produksi).
+
+## 4. Monitoring & LLMOps
+
+Di tab **Logs & Annotations** serta **Monitoring**, Anda dapat meninjau:
+- **Riwayat Eksekusi Per-Node**: Melihat input, output, latensi, serta konsumsi token pada setiap node untuk memudahkan *debugging* jika terjadi error.
+- **Metrik Penggunaan**: Total pesan, pengguna aktif, rata-rata waktu respons, dan estimasi biaya token harian.
+- **Annotations (Koreksi Jawaban)**: Jika jawaban AI kurang tepat pada pertanyaan tertentu, Anda dapat memberikan jawaban koreksi agar di masa depan pertanyaan serupa langsung mengacu pada jawaban yang sudah dikurasi.

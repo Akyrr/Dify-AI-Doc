@@ -1,0 +1,46 @@
+---
+title: Jenis Aplikasi di Dify.ai
+description: Memahami 5 tipe aplikasi di Dify Studio—Chatbot, Text Generator, Agent, Chatflow, dan Workflow—serta kapan memilih masing-masing.
+---
+
+Di **Dify Studio**, terdapat lima jenis aplikasi yang dapat Anda buat. Memilih tipe yang tepat sejak awal sangat menentukan fleksibilitas alur kerja, manajemen memori percakapan, dan cara aplikasi dipublikasikan.
+
+## Ringkasan Perbandingan
+
+| Tipe Aplikasi | Antarmuka | Memori Percakapan | Kontrol Alur | Cocok Untuk |
+| :--- | :--- | :--- | :--- | :--- |
+| **Chatbot** | Prompt editor sederhana | Ya (otomatis) | Linear | FAQ cepat atau asisten berbasis satu prompt |
+| **Text Generator** | Form input → teks | Tidak | Linear | Ringkasan artikel, terjemahan, generator email |
+| **Agent** | Prompt + daftar Tools | Ya (otomatis) | Otonom (LLM memilih tool) | Riset web, pemanggilan API dinamis, tugas multi-langkah |
+| **Chatflow** | Kanvas visual node | Ya (termasuk *Conversation Variables*) | Penuh (percabangan, RAG, kode) | Customer support kompleks, asisten RAG multi-tahap |
+| **Workflow** | Kanvas visual node | Tidak (*single-turn* / batch) | Penuh (percabangan, loop, iterasi) | Otomasi proses data, ekstraksi dokumen, pipeline API |
+
+## 1. Workflow vs. Chatflow (Berbasis Visual Node)
+
+Keduanya menggunakan kanvas visual berbasis node yang sama, namun dirancang untuk skenario eksekusi yang berbeda:
+
+### Workflow
+- **Sifat**: *Single-turn* (satu kali jalan dari awal hingga akhir).
+- **Pemicu**: Input pengguna, jadwal (*schedule*), atau panggilan API/webhook eksternal.
+- **Node Akhir**: Menggunakan node **Output** (atau **End**) untuk mengembalikan hasil terstruktur (teks, JSON, atau file).
+- **Contoh Kasus**: Mengambil artikel dari URL, meringkasnya dengan LLM, mengekstrak kata kunci, lalu mengirimkannya ke Slack atau Notion.
+
+### Chatflow
+- **Sifat**: *Multi-turn* (percakapan berkelanjutan).
+- **Pemicu**: Setiap pesan baru yang dikirim pengguna dalam sesi obrolan.
+- **Fitur Khusus**: Mendukung **Conversation History** (memori obrolan) serta **Conversation Variables** untuk menyimpan status di sepanjang sesi (misalnya nama pengguna, langkah onboarding, atau preferensi bahasa).
+- **Node Akhir**: Menggunakan node **Answer** yang dapat melakukan *streaming* jawaban langsung ke antarmuka chat.
+- **Contoh Kasus**: Asisten layanan pelanggan yang mengklasifikasikan niat pengguna (*Question Classifier*), mencari jawaban di Knowledge Base, dan memanggil API tiket bantuan jika diperlukan.
+
+## 2. Agent vs. Chatflow/Workflow
+
+Pada mode **Agent** (atau melalui **Agent Node** di dalam Workflow/Chatflow), Anda tidak menentukan urutan langkah secara kaku. Sebaliknya, Anda memberikan:
+1. **Instruksi / System Prompt**
+2. **Daftar Tools** (misalnya pencarian web, eksekutor kode, atau MCP server)
+3. **Strategi Penalaran** (*Function Calling* atau *ReAct*)
+
+LLM akan memutuskan sendiri *tool* mana yang perlu dipanggil, membaca hasilnya, lalu memutuskan apakah perlu memanggil *tool* lain sebelum memberikan jawaban akhir.
+
+<Callout type="tip">
+  Gunakan **Workflow/Chatflow** ketika proses bisnis Anda harus **deterministik dan dapat diprediksi** (misalnya langkah A harus selalu divalidasi sebelum langkah B). Gunakan **Agent** ketika urutan pemakaian *tool* sangat bergantung pada konteks pertanyaan pengguna.
+</Callout>

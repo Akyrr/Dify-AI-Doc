@@ -1,0 +1,19 @@
+{
+  "title": "Dokumentasi Dify.ai",
+  "pages": [
+    "index",
+    "mulai-cepat",
+    "---Konsep Inti---",
+    "jenis-aplikasi",
+    "arsitektur-workflow",
+    "---Panduan Node Visual---",
+    "node-dasar",
+    "node-logika",
+    "node-integrasi",
+    "---Knowledge, Agent & Ekosistem---",
+    "knowledge-base",
+    "agent-dan-tools",
+    "---Publikasi & Produksi---",
+    "publikasi-dan-api"
+  ]
+}

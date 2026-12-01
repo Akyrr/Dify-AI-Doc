@@ -1,0 +1,32 @@
+---
+title: Agent Node, Tools & MCP
+description: Memberikan kemampuan otonom pada AI menggunakan Agent Node (ReAct & Function Calling), Plugin/Tools, dan Model Context Protocol (MCP).
+---
+
+Jika workflow biasa mengikuti jalur yang sudah Anda gambar secara eksplisit, **Agent** memungkinkan LLM mengambil keputusan sendiri alat (*tool*) mana yang harus dijalankan untuk menyelesaikan tugas.
+
+## 1. Agent Node & Strategi Penalaran
+
+Anda dapat menggunakan mode **Agent** sebagai aplikasi mandiri maupun menempatkan **Agent Node** di dalam kanvas Workflow/Chatflow. Dify mendukung dua strategi penalaran (*Agent Strategy*):
+
+| Strategi | Cara Kerja | Kapan Digunakan |
+| :--- | :--- | :--- |
+| **Function Calling** | LLM menghasilkan argumen JSON terstruktur secara native sesuai skema *tool* | Model modern dengan dukungan native tool calling (GPT-4o, Claude, Gemini) |
+| **ReAct** (*Reason + Act*) | LLM berpikir dalam siklus eksplisit: *Thought → Action → Observation* hingga selesai | Model yang belum mendukung *function calling* native atau saat butuh jejak penalaran transparan |
+
+## 2. Ekosistem Tools & Plugins
+
+Dify memisahkan kemampuan eksternal ke dalam sistem **Plugin & Tools** yang modular:
+
+- **Dify Marketplace (Built-in & Partner Tools)**: Tersedia siap pakai untuk pencarian web (Google, Tavily, DuckDuckGo), generasi gambar, eksekusi kode, integrasi Slack/Notion, dan lainnya.
+- **Custom Tool (OpenAPI / Swagger)**: Anda cukup menempelkan spesifikasi OpenAPI (JSON/YAML) dari API internal perusahaan Anda, dan Dify otomatis mengubah setiap *endpoint* menjadi *tool* yang bisa dipanggil oleh Agent.
+- **Workflow-as-a-Tool**: Setiap Workflow yang sudah Anda buat di Dify dapat dipublikasikan sebagai **Custom Tool** sehingga dapat dipanggil kembali oleh Agent atau Workflow lain secara modular.
+
+## 3. Dukungan Model Context Protocol (MCP)
+
+Dify mendukung **MCP (Model Context Protocol)** secara dua arah (*two-way native integration*):
+
+1. **Dify sebagai MCP Client**:
+   Anda dapat menghubungkan server MCP eksternal (berbasis HTTP/SSE, seperti server MCP untuk Linear, Notion, atau server internal Anda) ke Dify. Semua *tools* dari server MCP tersebut otomatis muncul dan dapat dipakai oleh Agent Node.
+2. **Dify sebagai MCP Server**:
+   Anda dapat mengekspos aplikasi atau Workflow Dify Anda sendiri sebagai **endpoint MCP Server** melalui menu akses aplikasi. Dengan begitu, aplikasi seperti **Claude Desktop**, **Cursor**, atau klien AI lain yang mendukung MCP dapat memanggil workflow Dify Anda sebagai *tool* eksternal.

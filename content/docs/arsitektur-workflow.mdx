@@ -1,0 +1,53 @@
+---
+title: Arsitektur Visual Node & Aliran Data
+description: Bagaimana Dify mengeksekusi kanvas node secara berurutan maupun paralel, serta bagaimana variabel mengalir antar-node.
+---
+
+Inti dari Dify.ai adalah **kanvas visual berbasis node** (*Directed Acyclic Graph* dengan dukungan sub-alur iterasi/loop). Memahami cara data bergerak dari satu node ke node lainnya adalah kunci utama untuk merancang aplikasi Dify yang rapi dan bebas error.
+
+## Anatomi Sebuah Node
+
+Setiap node di kanvas Dify memiliki tiga bagian utama:
+
+1. **Input (Masukan)**: Data yang diambil dari node sebelumnya (atau dari input awal pengguna) melalui referensi variabel.
+2. **Konfigurasi / Proses**: Logika internal node—misalnya prompt pada node *LLM*, skrip Python pada node *Code*, atau kondisi logika pada node *IF/ELSE*.
+3. **Output (Keluaran)**: Variabel baru yang dihasilkan oleh node tersebut setelah selesai dieksekusi, yang kemudian bisa dipakai oleh node-node berikutnya.
+
+## Alur Eksekusi Dasar
+
+Berikut adalah pola alur data standar pada sebuah **Chatflow** berbasis RAG (Retrieval-Augmented Generation):
+
+```text
+[Start] ──(sys.query)──▶ [Knowledge Retrieval] ──(result)──▶ [LLM] ──(text)──▶ [Answer]
+```
+
+1. **Start** menangkap pesan pengguna ke dalam variabel sistem `sys.query`.
+2. **Knowledge Retrieval** membaca `sys.query`, mencari potongan dokumen yang relevan di Knowledge Base, dan menghasilkan variabel output `result`.
+3. **LLM** menggabungkan `result` sebagai *Context* dan `sys.query` sebagai pertanyaan pengguna, lalu menghasilkan teks jawaban pada variabel `text`.
+4. **Answer** mengalirkan (*stream*) isi variabel `text` kembali ke pengguna.
+
+## Sistem Variabel di Dify
+
+Di dalam konfigurasi node mana pun (misalnya saat menulis prompt di node LLM atau menulis kondisi di IF/ELSE), Anda dapat mengetik garis miring **`/`** atau **`{`** untuk membuka daftar variabel yang tersedia.
+
+### Jenis Variabel
+
+- **Input Variables (dari node Start)**: Parameter kustom yang Anda definisikan di node Start, misalnya `bahasa_target`, `dokumen_pdf`, atau `nama_perusahaan`.
+- **System Variables (`sys.*`)**: Variabel bawaan yang otomatis disediakan oleh Dify, antara lain:
+  - `sys.query`: Pesan teks terbaru dari pengguna (khusus Chatflow).
+  - `sys.files`: Daftar file yang diunggah pengguna pada giliran chat tersebut.
+  - `sys.conversation_id`: ID unik sesi percakapan saat ini.
+  - `sys.user_id`: ID pengguna yang mengakses aplikasi.
+- **Node Output Variables**: Variabel hasil eksekusi node sebelumnya, misalnya `LLM.text`, `Code.result`, atau `HTTP Request.body` & `HTTP Request.status_code`.
+- **Environment Variables (`env.*`)**: Variabel statis atau rahasia (*secret*) tingkat aplikasi, seperti API key layanan eksternal atau *base URL* API internal, agar tidak tertulis langsung di dalam node.
+- **Conversation Variables**: Variabel *mutable* (khusus Chatflow) yang nilainya dapat diperbarui selama percakapan berlangsung menggunakan node **Variable Assigner**.
+
+<Callout type="info">
+  Selalu gunakan **Environment Variables** dengan tipe `Secret` untuk menyimpan API key pihak ketiga yang dipakai di node **HTTP Request**, sehingga nilai rahasia tersebut tidak bocor saat Anda mengekspor file DSL (`.yml`) aplikasi.
+</Callout>
+
+## Eksekusi Paralel & Penggabungan Cabang
+
+Dify mendukung **eksekusi paralel**: satu node dapat dihubungkan ke dua atau lebih node sekaligus jika cabang-cabang tersebut tidak saling bergantung (misalnya mengambil data dari *Knowledge Base* sambil memanggil API cuaca lewat *HTTP Request*).
+
+Jika cabang-cabang tersebut berasal dari percabangan **IF/ELSE** atau **Question Classifier** dan nantinya bertemu kembali di satu node yang sama, gunakan node **Variable Aggregator** untuk menyatukan variabel hasil dari cabang yang aktif.

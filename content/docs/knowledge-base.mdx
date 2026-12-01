@@ -1,0 +1,43 @@
+---
+title: Knowledge Base & RAG
+description: Cara kerja Retrieval-Augmented Generation (RAG) di Dify.ai — mulai dari ingestion dokumen, chunking, indexing, hingga retrieval dan reranking.
+---
+
+**Knowledge Base** adalah fitur di Dify yang memungkinkan aplikasi AI Anda menjawab pertanyaan berdasarkan dokumen pribadi atau pengetahuan domain spesifik (*Retrieval-Augmented Generation* / RAG), sehingga mengurangi halusinasi LLM.
+
+## Dua Jenis Knowledge Base di Dify
+
+1. **Classic Knowledge Base**: Memberikan kontrol penuh dan transparan atas cara dokumen dipecah (*chunking*), diindeks (*embedding* vs *full-text*), dan diambil (*retrieval + rerank*).
+2. **Agent Knowledge Base (Beta)**: Menggunakan model penalaran dan embedding untuk melakukan pencarian mendalam multi-langkah secara otomatis (mendukung mode *Fast*, *Deep*, dan *Research*) serta sinkronisasi sumber data eksternal.
+
+## Alur Kerja Pipeline RAG di Dify
+
+```text
+[Dokumen Sumber] ──▶ [Extract & Clean] ──▶ [Chunking] ──▶ [Embedding / Indexing] ──▶ [Retrieval & Rerank]
+```
+
+### 1. Sumber Data yang Didukung
+- Unggah file lokal: `PDF`, `DOCX`, `TXT`, `MD`, `HTML`, `CSV`, `XLSX`, `PPTX`.
+- Sinkronisasi dari **Notion** atau *crawling* halaman **Website** (via Firecrawl/Jina Reader).
+- *External Knowledge API*: Menghubungkan basis data vektor eksternal milik Anda sendiri melalui protokol API standar Dify.
+
+### 2. Chunking (Pemecahan Teks)
+Dokumen panjang dipecah menjadi potongan (*chunks*) kecil agar mudah dicari dan muat di dalam *context window* LLM:
+- **Automatic**: Dify mengatur panjang segmen dan *overlap* secara otomatis.
+- **Custom**: Anda menentukan sendiri *Delimiter* (pemisah, misal `\n\n`), **Maximum Chunk Length** (misal `500`–`1000` token), dan **Chunk Overlap** (misal `10%`–`15%` agar konteks antar-potongan tidak terputus).
+- **Parent-Child Chunking**: Mencari berdasarkan potongan kecil (*child*) yang presisi, namun mengembalikan potongan besar (*parent*) ke LLM agar konteksnya utuh.
+
+### 3. Strategi Indexing & Retrieval
+
+Saat mengonfigurasi **Classic Knowledge Base**, Anda dapat memilih metode pencarian:
+
+| Metode | Cara Kerja | Kelebihan |
+| :--- | :--- | :--- |
+| **Vector Search** | Mengubah teks menjadi vektor numerik dengan *Embedding Model* | Memahami makna semantik meski kata yang dipakai berbeda |
+| **Full-Text Search** | Pencarian berbasis kata kunci (BM25 / inverted index) | Sangat akurat untuk kode produk, nama spesifik, atau singkatan |
+| **Hybrid Search** *(Disarankan)* | Menggabungkan **Vector Search + Full-Text Search**, lalu diurutkan ulang | Memberikan akurasi terbaik untuk pertanyaan alami maupun kata kunci |
+
+### 4. Rerank Model & Metadata Filtering
+- **Rerank Model** (misal Cohere Rerank, BGE-Reranker, Jina Reranker): Setelah kandidat *chunks* diambil, model reranker menilai ulang relevansi setiap *chunk* terhadap pertanyaan pengguna sehingga hanya konteks terbaik yang masuk ke LLM.
+- **Score Threshold & Top K**: Gunakan *Top K* (misal `3`–`5`) dan *Score Threshold* (misal `0.5`) untuk menyaring *chunk* yang kurang relevan.
+- **Metadata Filtering**: Tambahkan metadata (seperti `departemen`, `versi`, atau `tanggal`) pada dokumen agar node *Knowledge Retrieval* hanya mencari di dokumen yang memenuhi kriteria tertentu.

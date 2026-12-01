@@ -1,0 +1,53 @@
+---
+title: Node Logika & Kontrol Alur
+description: Mengatur percabangan, klasifikasi niat, perulangan array, loop kondisional, serta penggabungan variabel di Dify.ai.
+---
+
+Untuk membangun alur kerja yang cerdas dan adaptif, Dify menyediakan berbagai node kontrol alur (*control flow*) sehingga workflow tidak sekadar berjalan lurus dari atas ke bawah.
+
+## 1. IF / ELSE
+
+Node **IF/ELSE** mengevaluasi satu atau lebih kondisi logika untuk memecah alur menjadi dua atau lebih cabang (`IF`, `ELIF`, dan `ELSE`).
+
+- **Operator yang Didukung**: `contains`, `not contains`, `start with`, `end with`, `is`, `is not`, `is empty`, `is not empty`, serta perbandingan angka (`=`, `≠`, `>`, `<`, `≥`, `≤`).
+- **Logika Gabungan**: Mendukung `AND` dan `OR` untuk beberapa kondisi sekaligus.
+- **Contoh Penggunaan**: Mengecek apakah hasil ekstraksi sentimen bernilai `"negatif"`, lalu mengarahkan ke cabang eskalasi tim *support*, sementara cabang `ELSE` langsung dijawab oleh LLM.
+
+## 2. Question Classifier
+
+Node **Question Classifier** menggunakan LLM untuk mengklasifikasikan teks input ke dalam kategori yang Anda tentukan, lalu mengarahkan alur ke cabang yang sesuai.
+
+- **Keunggulan dibanding IF/ELSE**: Tidak bergantung pada pencocokan kata kunci persis—LLM memahami *intent* (maksud) pengguna secara semantik.
+- **Contoh Kategori**:
+  1. *Pertanyaan Teknis / Bug* → Arahkan ke Knowledge Base dokumentasi teknis.
+  2. *Pertanyaan Harga & Tagihan* → Arahkan ke Knowledge Base produk atau API billing.
+  3. *Sapaan / Obrolan Umum* → Jawab langsung oleh LLM ringan.
+
+## 3. Iteration (Perulangan Array)
+
+Node **Iteration** mengeksekusi sub-alur kerja secara berulang untuk setiap elemen di dalam sebuah array (`list`).
+
+- **Input**: Variabel bertipe array (misalnya daftar URL, daftar paragraf, atau output array dari node *Code* / *Parameter Extractor*).
+- **Variabel Bawaan di Dalam Iteration**:
+  - `item`: Nilai elemen yang sedang diproses pada iterasi saat ini.
+  - `index`: Nomor urut indeks (dimulai dari `0`).
+- **Mode Eksekusi**:
+  - **Sequential**: Memproses item satu per satu secara berurutan.
+  - **Parallel**: Memproses hingga **10 item secara bersamaan** untuk mempercepat waktu eksekusi total.
+- **Penanganan Error**: Dapat diatur menjadi *Terminate* (hentikan seluruh iterasi jika ada error), *Continue on Error* (lewati yang gagal), atau *Remove Abnormal Output*.
+
+## 4. Loop (Perulangan Kondisional)
+
+Berbeda dengan *Iteration* yang jumlah putarannya mengikuti panjang array, node **Loop** menjalankan sub-workflow berulang kali **selama kondisi tertentu belum terpenuhi** (atau hingga batas maksimum iterasi tercapai).
+
+- **Contoh Penggunaan**:
+  - Melakukan *polling* ke API eksternal setiap beberapa langkah hingga status pekerjaan berubah menjadi `"completed"`.
+  - Mekanisme *self-refinement*: LLM menulis draf, node evaluator menilai kualitasnya, dan jika skornya di bawah ambang batas, alur mengulang perbaikan draf.
+
+## 5. Variable Aggregator & Variable Assigner
+
+### Variable Aggregator
+Menggabungkan beberapa variabel dari cabang percabangan yang berbeda (misalnya hasil dari cabang `IF` dan cabang `ELSE`) menjadi **satu variabel keluaran tunggal** agar node berikutnya tidak perlu memilih dua sumber variabel yang terpisah.
+
+### Variable Assigner
+Digunakan untuk mengubah atau memperbarui nilai **Conversation Variables** (pada Chatflow) atau **Loop Variables** selama eksekusi berlangsung—misalnya menambah nilai penghitung (`counter + 1`) atau menyimpan data profil pengguna yang baru terungkap di tengah percakapan.

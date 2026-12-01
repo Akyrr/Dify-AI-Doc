@@ -1,0 +1,61 @@
+---
+title: Mulai Cepat
+description: Langkah awal menyiapkan Dify.ai (Cloud atau Self-Hosted), mengonfigurasi Model Provider, dan menjalankan aplikasi pertama.
+---
+
+Panduan ini membantu Anda memulai menggunakan Dify.ai dari nol hingga memiliki satu aplikasi AI yang berjalan dan siap diuji.
+
+## 1. Memilih Lingkungan Dify
+
+Anda dapat menjalankan Dify dengan dua cara utama:
+
+| Opsi | Cocok Untuk | Kelebihan |
+| :--- | :--- | :--- |
+| **Dify Cloud** (`cloud.dify.ai`) | Eksperimen cepat, prototipe, dan tim yang tidak ingin mengelola server | Instan, tanpa setup Docker, pembaruan otomatis |
+| **Self-Hosted (Docker)** | Privasi data internal, kontrol penuh infrastruktur, integrasi model lokal (Ollama) | Data tetap di jaringan sendiri, bebas kustomisasi |
+
+Jika Anda memilih **Self-Hosted** menggunakan Docker Compose:
+
+```bash
+git clone https://github.com/langgenius/dify.git
+cd dify/docker
+cp .env.example .env
+docker compose up -d
+```
+
+Setelah seluruh *container* berjalan, buka `http://localhost/install` di browser untuk membuat akun admin pertama.
+
+## 2. Menghubungkan Model Provider
+
+Sebelum membuat aplikasi, Dify memerlukan minimal satu **LLM** (dan opsional **Embedding Model** jika Anda akan menggunakan Knowledge Base).
+
+1. Klik ikon profil di pojok kanan atas, lalu buka **Settings > Model Provider**.
+2. Pilih penyedia model yang ingin digunakan (misalnya **OpenAI**, **Anthropic**, **Google Gemini**, **DeepSeek**, atau **Ollama** untuk model lokal).
+3. Masukkan **API Key** (atau *Base URL* untuk Ollama/OpenAI-compatible endpoint) lalu simpan.
+4. Pastikan status indikator berubah menjadi aktif/terhubung.
+
+<Callout type="warn">
+  Untuk menggunakan fitur **Knowledge Base (RAG)**, pastikan Anda juga mengonfigurasi **Text Embedding Model** di menu *Model Provider* atau menggunakan penyedia yang mendukung embedding seperti OpenAI (`text-embedding-3-small`) atau Ollama (`nomic-embed-text`).
+</Callout>
+
+## 3. Membuat Aplikasi Pertama
+
+Sebagai latihan awal, mari buat aplikasi **Chatflow** sederhana di Studio:
+
+1. Masuk ke tab **Studio**, lalu klik **Create from Blank**.
+2. Pilih tipe aplikasi **Chatflow** (ideal untuk asisten tanya-jawab multi-putaran dengan kontrol visual).
+3. Beri nama aplikasi, misalnya `Asisten Dokumentasi`, lalu klik **Create**.
+4. Di kanvas visual, Anda akan melihat alur bawaan:
+   - **Start** → **LLM** → **Answer**
+5. Klik node **LLM**, pilih model yang sudah Anda hubungkan, dan isi *System Prompt* berikut:
+   ```text
+   Anda adalah asisten teknis yang menjawab pertanyaan pengguna dengan ringkas, jelas, dan berbahasa Indonesia.
+   ```
+6. Klik tombol **Preview** di kanan atas untuk menguji percakapan secara langsung.
+
+## Langkah Berikutnya
+
+Setelah berhasil menjalankan aplikasi pertama, pelajari perbedaan tiap tipe aplikasi di Dify agar Anda tidak salah memilih arsitektur:
+
+- [Jenis Aplikasi Dify](/docs/jenis-aplikasi)
+- [Cara Kerja Visual Node & Variabel](/docs/arsitektur-workflow)
