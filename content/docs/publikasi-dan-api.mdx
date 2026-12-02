@@ -1,6 +1,7 @@
 ---
 title: Publikasi, Service API & Monitoring
 description: Cara memublikasikan aplikasi Dify sebagai WebApp instan, mengintegrasikan Service API ke frontend/backend, dan memantau log eksekusi.
+icon: Globe
 ---
 
 Setelah alur node selesai diuji di *Preview*, klik tombol **Publish** di pojok kanan atas Studio untuk merilis versi terbaru aplikasi Anda.
@@ -17,18 +18,66 @@ Untuk menghubungkan aplikasi Dify ke backend, aplikasi mobile, atau frontend kus
 
 ### Contoh Pemanggilan Chatflow / Agent API
 
-```bash
-curl -X POST 'https://api.dify.ai/v1/chat-messages' \
-  --header 'Authorization: Bearer YOUR_API_KEY' \
-  --header 'Content-Type: application/json' \
-  --data-raw '{
-    "inputs": {},
-    "query": "Bagaimana cara kerja node IF/ELSE di Dify?",
-    "response_mode": "streaming",
-    "conversation_id": "",
-    "user": "user-123"
-  }'
-```
+<Tabs items={['cURL', 'TypeScript', 'Python']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST 'https://api.dify.ai/v1/chat-messages' \
+      --header 'Authorization: Bearer YOUR_API_KEY' \
+      --header 'Content-Type: application/json' \
+      --data-raw '{
+        "inputs": {},
+        "query": "Bagaimana cara kerja node IF/ELSE di Dify?",
+        "response_mode": "streaming",
+        "conversation_id": "",
+        "user": "user-123"
+      }'
+    ```
+  </Tab>
+  <Tab value="TypeScript">
+    ```ts
+    const response = await fetch('https://api.dify.ai/v1/chat-messages', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.DIFY_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        inputs: {},
+        query: 'Bagaimana cara kerja node IF/ELSE di Dify?',
+        response_mode: 'blocking',
+        conversation_id: '',
+        user: 'user-123',
+      }),
+    });
+
+    const data = await response.json();
+    console.log(data.answer);
+    ```
+  </Tab>
+  <Tab value="Python">
+    ```python
+    import os
+    import requests
+
+    res = requests.post(
+        "https://api.dify.ai/v1/chat-messages",
+        headers={
+            "Authorization": f"Bearer {os.environ['DIFY_API_KEY']}",
+            "Content-Type": "application/json",
+        },
+        json={
+            "inputs": {},
+            "query": "Bagaimana cara kerja node IF/ELSE di Dify?",
+            "response_mode": "blocking",
+            "conversation_id": "",
+            "user": "user-123",
+        },
+        timeout=30,
+    )
+    print(res.json()["answer"])
+    ```
+  </Tab>
+</Tabs>
 
 ### Contoh Pemanggilan Workflow API
 

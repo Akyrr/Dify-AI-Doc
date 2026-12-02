@@ -1,6 +1,7 @@
 ---
 title: Knowledge Base & RAG
 description: Cara kerja Retrieval-Augmented Generation (RAG) di Dify.ai — mulai dari ingestion dokumen, chunking, indexing, hingga retrieval dan reranking.
+icon: Database
 ---
 
 **Knowledge Base** adalah fitur di Dify yang memungkinkan aplikasi AI Anda menjawab pertanyaan berdasarkan dokumen pribadi atau pengetahuan domain spesifik (*Retrieval-Augmented Generation* / RAG), sehingga mengurangi halusinasi LLM.
@@ -12,9 +13,13 @@ description: Cara kerja Retrieval-Augmented Generation (RAG) di Dify.ai — mula
 
 ## Alur Kerja Pipeline RAG di Dify
 
-```text
-[Dokumen Sumber] ──▶ [Extract & Clean] ──▶ [Chunking] ──▶ [Embedding / Indexing] ──▶ [Retrieval & Rerank]
-```
+<Mermaid
+  chart={`flowchart LR
+    A["Dokumen Sumber"] --> B["Extract & Clean"]
+    B --> C["Chunking"]
+    C --> D["Embedding & Indexing"]
+    D --> E["Retrieval & Rerank"]`}
+/>
 
 ### 1. Sumber Data yang Didukung
 - Unggah file lokal: `PDF`, `DOCX`, `TXT`, `MD`, `HTML`, `CSV`, `XLSX`, `PPTX`.

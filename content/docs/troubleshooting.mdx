@@ -1,0 +1,31 @@
+---
+title: Troubleshooting & FAQ
+description: Solusi cepat untuk kendala yang sering ditemui saat membangun dan menjalankan workflow di Dify.ai.
+icon: Wrench
+---
+
+Berikut adalah daftar kendala paling umum saat mengembangkan aplikasi di Dify.ai beserta cara mengatasinya.
+
+<Accordions type="single" collapsible>
+  <Accordion title="Model Provider gagal terhubung atau error API Key">
+    1. Pastikan API Key yang dimasukkan di **Settings > Model Provider** masih aktif dan memiliki kuota/saldo.
+    2. Jika menggunakan **Ollama** di mesin lokal sedangkan Dify berjalan di Docker, gunakan alamat `http://host.docker.internal:11434` (bukan `localhost:11434`).
+  </Accordion>
+
+  <Accordion title="Hasil Knowledge Retrieval kosong atau jawaban LLM melenceng">
+    1. Periksa pengaturan **Score Threshold** pada node *Knowledge Retrieval*—nilai yang terlalu tinggi (misal `0.85`) sering menyaring semua *chunk*. Coba turunkan ke `0.4`–`0.55`.
+    2. Aktifkan **Hybrid Search** (Vector + Full-Text) dan **Rerank Model** di pengaturan Knowledge Base.
+    3. Pastikan **Chunk Length** tidak terlalu kecil agar konteks paragraf tidak terpotong.
+  </Accordion>
+
+  <Accordion title="Node HTTP Request mengalami timeout atau error 401/403">
+    1. Periksa header `Authorization` dan pastikan *Secret* disimpan di **Environment Variables (`env.*`)**, bukan diketik sebagai teks biasa yang terpotong.
+    2. Naikkan nilai **Timeout** pada tab pengaturan node *HTTP Request* jika API eksternal membutuhkan waktu proses lebih dari 10 detik.
+    3. Cek tab **Logs** untuk melihat payload request dan `status_code` mentah yang dikembalikan server tujuan.
+  </Accordion>
+
+  <Accordion title="Error pada node Code (Python / JavaScript)">
+    1. Pastikan nama fungsi utama tetap `main(...)` dan tipe nilai kembaliannya berupa objek/`dict` yang kunci-kuncinya persis sama dengan daftar **Output Variables** di panel kanan node.
+    2. Ingat bahwa node *Code* berjalan di *sandbox* tanpa akses jaringan; pindahkan pemanggilan API eksternal ke node **HTTP Request**.
+  </Accordion>
+</Accordions>

@@ -1,6 +1,7 @@
 ---
 title: Mulai Cepat
 description: Langkah awal menyiapkan Dify.ai (Cloud atau Self-Hosted), mengonfigurasi Model Provider, dan menjalankan aplikasi pertama.
+icon: Rocket
 ---
 
 Panduan ini membantu Anda memulai menggunakan Dify.ai dari nol hingga memiliki satu aplikasi AI yang berjalan dan siap diuji.
@@ -42,16 +43,27 @@ Sebelum membuat aplikasi, Dify memerlukan minimal satu **LLM** (dan opsional **E
 
 Sebagai latihan awal, mari buat aplikasi **Chatflow** sederhana di Studio:
 
-1. Masuk ke tab **Studio**, lalu klik **Create from Blank**.
-2. Pilih tipe aplikasi **Chatflow** (ideal untuk asisten tanya-jawab multi-putaran dengan kontrol visual).
-3. Beri nama aplikasi, misalnya `Asisten Dokumentasi`, lalu klik **Create**.
-4. Di kanvas visual, Anda akan melihat alur bawaan:
-   - **Start** → **LLM** → **Answer**
-5. Klik node **LLM**, pilih model yang sudah Anda hubungkan, dan isi *System Prompt* berikut:
-   ```text
-   Anda adalah asisten teknis yang menjawab pertanyaan pengguna dengan ringkas, jelas, dan berbahasa Indonesia.
-   ```
-6. Klik tombol **Preview** di kanan atas untuk menguji percakapan secara langsung.
+<Steps>
+  <Step>
+    ### Buka Dify Studio
+    Masuk ke tab **Studio**, lalu klik **Create from Blank**.
+  </Step>
+  <Step>
+    ### Pilih Tipe Chatflow
+    Pilih tipe aplikasi **Chatflow** (ideal untuk asisten tanya-jawab multi-putaran dengan kontrol visual), beri nama `Asisten Dokumentasi`, lalu klik **Create**.
+  </Step>
+  <Step>
+    ### Konfigurasi Node LLM
+    Di kanvas visual, Anda akan melihat alur bawaan **Start** → **LLM** → **Answer**. Klik node **LLM**, pilih model yang sudah Anda hubungkan, dan isi *System Prompt* berikut:
+    ```text
+    Anda adalah asisten teknis yang menjawab pertanyaan pengguna dengan ringkas, jelas, dan berbahasa Indonesia.
+    ```
+  </Step>
+  <Step>
+    ### Uji di Preview
+    Klik tombol **Preview** di kanan atas untuk menguji percakapan secara langsung.
+  </Step>
+</Steps>
 
 ## Langkah Berikutnya
 

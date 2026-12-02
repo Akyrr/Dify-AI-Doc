@@ -1,6 +1,7 @@
 ---
 title: Arsitektur Visual Node & Aliran Data
 description: Bagaimana Dify mengeksekusi kanvas node secara berurutan maupun paralel, serta bagaimana variabel mengalir antar-node.
+icon: Workflow
 ---
 
 Inti dari Dify.ai adalah **kanvas visual berbasis node** (*Directed Acyclic Graph* dengan dukungan sub-alur iterasi/loop). Memahami cara data bergerak dari satu node ke node lainnya adalah kunci utama untuk merancang aplikasi Dify yang rapi dan bebas error.
@@ -17,9 +18,13 @@ Setiap node di kanvas Dify memiliki tiga bagian utama:
 
 Berikut adalah pola alur data standar pada sebuah **Chatflow** berbasis RAG (Retrieval-Augmented Generation):
 
-```text
-[Start] ──(sys.query)──▶ [Knowledge Retrieval] ──(result)──▶ [LLM] ──(text)──▶ [Answer]
-```
+<Mermaid
+  chart={`flowchart LR
+    A["Start (sys.query)"] --> B["Knowledge Retrieval"]
+    B -->|"result (chunks)"| C["LLM Node"]
+    A -->|"sys.query"| C
+    C -->|"text"| D["Answer"]`}
+/>
 
 1. **Start** menangkap pesan pengguna ke dalam variabel sistem `sys.query`.
 2. **Knowledge Retrieval** membaca `sys.query`, mencari potongan dokumen yang relevan di Knowledge Base, dan menghasilkan variabel output `result`.

@@ -1,0 +1,56 @@
+---
+title: "Studi Kasus: Chatbot Customer Support (RAG)"
+description: Tutorial langkah demi langkah membangun chatbot layanan pelanggan berbasis Knowledge Base dan Question Classifier di Dify.ai.
+icon: Headset
+---
+
+Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow Customer Support** yang mampu membedakan pertanyaan teknis, pertanyaan tagihan/produk, dan sapaan umum secara otomatis sebelum mencari jawaban di dokumen Knowledge Base.
+
+## Arsitektur Alur Kerja
+
+<Mermaid
+  chart={`flowchart TD
+    S["Start (sys.query)"] --> QC["Question Classifier"]
+    QC -->|"Pertanyaan Produk & FAQ"| KR["Knowledge Retrieval"]
+    QC -->|"Keluhan / Eskalasi"| HTTP["HTTP Request (Buat Tiket)"]
+    QC -->|"Sapaan Umum"| LLM2["LLM (Balasan Ramah)"]
+    KR -->|"result"| LLM1["LLM + Context"]
+    LLM1 --> A1["Answer"]
+    HTTP --> A2["Answer (Konfirmasi Tiket)"]
+    LLM2 --> A3["Answer"]`}
+/>
+
+## Langkah Pembuatan
+
+<Steps>
+  <Step>
+    ### Siapkan Knowledge Base Produk
+    Buka menu **Knowledge** di Dify, lalu buat Knowledge Base baru bernama `FAQ Produk`. Unggah dokumen PDF atau Markdown berisi daftar fitur, harga, dan kebijakan garansi. Pilih mode **Hybrid Search** serta aktifkan **Rerank Model** agar hasil pencarian akurat.
+  </Step>
+  <Step>
+    ### Buat Aplikasi Chatflow Baru
+    Masuk ke **Studio > Create from Blank**, pilih **Chatflow**, lalu beri nama `Support Assistant`.
+  </Step>
+  <Step>
+    ### Tambahkan Node Question Classifier
+    Hubungkan node **Start** ke **Question Classifier**. Pilih model LLM yang cepat (seperti `gpt-4o-mini` atau `gemini-2.5-flash`) dan buat 3 kelas kategori:
+    1. `Pertanyaan Produk & FAQ`: Pertanyaan tentang fitur, cara pakai, atau harga.
+    2. `Keluhan & Eskalasi`: Pengguna melaporkan bug kritis atau meminta bantuan staf.
+    3. `Sapaan Umum`: Ucapan halo, terima kasih, atau obrolan ringan.
+  </Step>
+  <Step>
+    ### Hubungkan Cabang Knowledge Retrieval + LLM
+    Pada cabang **Pertanyaan Produk & FAQ**:
+    - Tambahkan node **Knowledge Retrieval** dengan Query `sys.query` dan pilih Knowledge Base `FAQ Produk`.
+    - Hubungkan ke node **LLM**, masukkan output `result` ke kolom **Context**, lalu tulis *System Prompt*:
+      ```text
+      Jawab pertanyaan pengguna hanya berdasarkan Context yang diberikan.
+      Jika informasi tidak tersedia di Context, katakan dengan jujur bahwa Anda belum memiliki datanya.
+      ```
+    - Akhiri dengan node **Answer** yang menampilkan variabel `LLM.text`.
+  </Step>
+  <Step>
+    ### Uji Coba di Preview & Publish
+    Klik **Preview**, uji ketiga skenario pertanyaan (sapaan, pertanyaan produk, dan keluhan), lalu klik **Publish** jika seluruh cabang berjalan sesuai harapan.
+  </Step>
+</Steps>
