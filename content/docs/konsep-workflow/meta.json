@@ -1,0 +1,11 @@
+{
+  "title": "Arsitektur & Kolaborasi",
+  "icon": "Workflow",
+  "pages": [
+    "arsitektur-visual-node",
+    "aliran-data-variabel",
+    "version-control",
+    "snippets",
+    "kolaborasi-dan-hotkeys"
+  ]
+}

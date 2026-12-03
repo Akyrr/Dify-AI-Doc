@@ -7,7 +7,7 @@ const highlights = [
     title: 'Visual Node Orchestration',
     description:
       'Rangkai alur kerja AI secara visual dari Start, LLM, IF/ELSE, hingga Output tanpa boilerplate backend.',
-    href: '/docs/arsitektur-workflow',
+    href: '/docs/konsep-workflow/arsitektur-visual-node',
   },
   {
     icon: BookOpen,

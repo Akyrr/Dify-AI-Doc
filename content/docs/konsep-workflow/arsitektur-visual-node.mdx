@@ -1,0 +1,26 @@
+---
+title: Arsitektur Visual Node
+description: Memahami anatomi node dan cara Dify mengeksekusi kanvas workflow secara berurutan maupun paralel.
+icon: Workflow
+---
+
+Inti dari Dify.ai adalah **kanvas visual berbasis node** (*Directed Acyclic Graph* dengan dukungan sub-alur iterasi/loop).
+
+## Anatomi Sebuah Node
+
+Setiap node di kanvas Dify memiliki tiga bagian utama:
+1. **Input (Masukan)**: Data yang diambil dari node sebelumnya (atau dari input awal pengguna) melalui referensi variabel.
+2. **Konfigurasi / Proses**: Logika internal node—misalnya prompt pada node *LLM*, skrip Python pada node *Code*, atau kondisi pada node *IF/ELSE*.
+3. **Output (Keluaran)**: Variabel baru yang dihasilkan oleh node tersebut setelah selesai dieksekusi.
+
+## Alur Eksekusi Dasar
+
+<Mermaid
+  chart={`flowchart LR
+    A["Start (sys.query)"] --> B["Knowledge Retrieval"]
+    B -->|"result (chunks)"| C["LLM Node"]
+    A -->|"sys.query"| C
+    C -->|"text"| D["Answer"]`}
+/>
+
+Dify juga mendukung **eksekusi paralel**: satu node dapat dihubungkan ke dua atau lebih node sekaligus jika cabang-cabang tersebut tidak saling bergantung.

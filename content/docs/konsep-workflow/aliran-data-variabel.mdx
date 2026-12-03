@@ -1,0 +1,15 @@
+---
+title: Aliran Data & Variabel
+description: Cara kerja sistem variabel di Dify—Input Variables, System Variables, Node Output, Environment Variables, dan Conversation Variables.
+icon: ArrowLeftRight
+---
+
+Di dalam konfigurasi node mana pun, Anda dapat mengetik garis miring **`/`** atau **`{`** untuk membuka daftar variabel yang tersedia dari node sebelumnya.
+
+## Jenis Variabel di Dify
+
+- **Input Variables (dari node Start)**: Parameter kustom yang Anda definisikan di node Start, misalnya `bahasa_target` atau `dokumen_pdf`.
+- **System Variables (`sys.*`)**: Variabel bawaan Dify seperti `sys.query` (pesan pengguna), `sys.files` (lampiran), `sys.conversation_id`, dan `sys.user_id`.
+- **Node Output Variables**: Variabel hasil eksekusi node sebelumnya, misalnya `LLM.text`, `Code.result`, atau `HTTP Request.body`.
+- **Environment Variables (`env.*`)**: Variabel statis atau rahasia (*Secret*) tingkat aplikasi untuk menyimpan API key pihak ketiga agar aman saat ekspor DSL.
+- **Conversation Variables**: Variabel *mutable* (khusus Chatflow) yang nilainya dapat diperbarui selama percakapan berlangsung menggunakan node **Variable Assigner**.
