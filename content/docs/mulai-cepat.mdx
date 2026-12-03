@@ -4,10 +4,8 @@ description: Panduan lengkap dari nol untuk mendaftar Dify Cloud, menghubungkan 
 icon: Rocket
 ---
 
-Panduan ini dirancang khusus untuk Anda yang **belum pernah menggunakan Dify atau membuat aplikasi AI sebelumnya**. Kita akan menggunakan **Dify Cloud** langsung dari browser, jadi Anda tidak perlu menginstal software apa pun di komputer.
-
 <Callout type="info">
-  **Apa yang perlu disiapkan?** Hanya browser (Chrome/Edge), alamat email atau akun Google/GitHub, serta satu **API Key** dari penyedia model AI (panduan mendapatkannya dijelaskan di Langkah 3 di bawah).
+  **Apa yang perlu disiapkan?** browser (Chrome/Edge), alamat email atau akun Google/GitHub, serta satu **API Key** dari penyedia model AI (panduan mendapatkannya dijelaskan di Langkah 3 di bawah).
 </Callout>
 
 ---
@@ -54,56 +52,9 @@ Sebelum membuat aplikasi, kenali dulu 4 menu utama yang ada di bagian kiri halam
 
 ---
 
-## Langkah 3: Hubungkan "Otak AI" (Model Provider)
+## Langkah 3: Buat Chatbot Pertama Anda (Dari Kosong)
 
-Dify adalah "wadah dan perangkai alur", sedangkan kecerdasan AI-nya berasal dari penyedia model seperti **OpenAI (ChatGPT)**, **Google (Gemini)**, atau **Anthropic (Claude)**. Agar Dify bisa berbicara dengan AI tersebut, Anda perlu memasukkan **API Key**.
-
-> **Apa itu API Key?** Anggap saja API Key seperti "kunci akses" atau "kartu tol" rahasia agar akun Dify Anda diizinkan memakai otak AI milik OpenAI/Google.
-
-<Steps>
-  <Step>
-    ### Siapkan API Key (Contoh: Google Gemini — Gratis untuk Belajar)
-    Jika Anda belum punya API Key sama sekali, pilihan paling mudah adalah **Google Gemini**:
-    1. Buka **[https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)** di tab browser baru dan login dengan akun Google Anda.
-    2. Klik tombol **Create API key**, pilih proyek baru atau yang sudah ada, lalu klik **Create**.
-    3. Salin (*Copy*) kode teks panjang yang muncul dan simpan sementara (jangan bagikan kode ini ke orang lain).
-    *(Jika Anda sudah punya API Key OpenAI, Anthropic, atau DeepSeek, Anda juga bisa menggunakannya.)*
-  </Step>
-  <Step>
-    ### Buka Menu Model Provider di Dify
-    Kembali ke tab Dify Anda:
-    1. Klik **nama/ikon profil Anda di pojok kanan atas**.
-    2. Pilih menu **Settings**.
-    3. Di jendela pop-up Settings, klik tab **Model Provider** di sisi kiri.
-
-    <ScreenshotPlaceholder
-      file="mulai-cepat/03-menu-settings-provider.png"
-      caption="Jendela Settings dengan menu Model Provider yang menampilkan daftar penyedia AI seperti OpenAI, Gemini, Anthropic, dll."
-    />
-  </Step>
-  <Step>
-    ### Masukkan API Key Anda
-    1. Cari kartu **Gemini** (atau penyedia lain yang Anda pilih, misalnya **OpenAI**).
-    2. Arahkan mouse ke kartu tersebut lalu klik tombol **Setup** (atau ikon pengaturan).
-    3. Tempel (*Paste*) **API Key** yang sudah Anda salin tadi ke kolom yang tersedia.
-    4. Klik tombol **Save**.
-
-    <ScreenshotPlaceholder
-      file="mulai-cepat/04-input-api-key.png"
-      caption="Pop-up pengisian API Key pada salah satu Model Provider dan tombol Save."
-    />
-  </Step>
-  <Step>
-    ### Pastikan Statusnya Aktif
-    Jika API Key valid, kartu provider tersebut akan berpindah ke bagian atas daftar (**Configured** / aktif) dengan indikator titik hijau atau daftar model yang siap dipakai.
-  </Step>
-</Steps>
-
----
-
-## Langkah 4: Buat Chatbot Pertama Anda (Dari Kosong)
-
-Sekarang otak AI sudah terhubung. Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
+Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
 
 <Steps>
   <Step>
@@ -179,3 +130,11 @@ Setelah berhasil di tahap ini, Anda bisa melanjutkan ke bagian berikutnya untuk 
 
 - [Memilih Jenis Aplikasi di Dify](/docs/jenis-aplikasi) — Kapan memakai *Chatflow*, *Workflow*, atau *Agent*.
 - [Cara Kerja Kanvas Node & Variabel](/docs/konsep-workflow/arsitektur-visual-node) — Cara menambah node baru dan menghubungkan data antar-node.
+
+<Callout type="info">
+  **Catatan: Menghubungkan Model Provider & Mengambil API Key**  
+  Jika Anda ingin menggunakan model AI milik sendiri (seperti OpenAI, Anthropic, DeepSeek, atau Google Gemini):
+  1. **Ambil API Key** (contoh gratis: buka **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)**, klik **Create API key**, lalu salin kodenya).
+  2. **Buka Model Provider**: Klik ikon profil Anda di pojok kanan atas Dify → pilih **Settings** → klik tab **Model Provider** di sisi kiri.
+  3. **Masukkan API Key**: Cari kartu provider (misal **Gemini** atau **OpenAI**), klik **Setup**, tempelkan (*Paste*) API Key Anda, lalu klik **Save** hingga statusnya aktif (**Configured**).
+</Callout>
