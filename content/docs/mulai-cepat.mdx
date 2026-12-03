@@ -1,73 +1,181 @@
 ---
-title: Mulai Cepat
-description: Langkah awal menyiapkan Dify.ai (Cloud atau Self-Hosted), mengonfigurasi Model Provider, dan menjalankan aplikasi pertama.
+title: Mulai Cepat 
+description: Panduan lengkap dari nol untuk mendaftar Dify Cloud, menghubungkan Model AI, dan membuat chatbot pertama Anda langkah demi langkah.
 icon: Rocket
 ---
 
-Panduan ini membantu Anda memulai menggunakan Dify.ai dari nol hingga memiliki satu aplikasi AI yang berjalan dan siap diuji.
+Panduan ini dirancang khusus untuk Anda yang **belum pernah menggunakan Dify atau membuat aplikasi AI sebelumnya**. Kita akan menggunakan **Dify Cloud** langsung dari browser, jadi Anda tidak perlu menginstal software apa pun di komputer.
 
-## 1. Memilih Lingkungan Dify
-
-Anda dapat menjalankan Dify dengan dua cara utama:
-
-| Opsi | Cocok Untuk | Kelebihan |
-| :--- | :--- | :--- |
-| **Dify Cloud** (`cloud.dify.ai`) | Eksperimen cepat, prototipe, dan tim yang tidak ingin mengelola server | Instan, tanpa setup Docker, pembaruan otomatis |
-| **Self-Hosted (Docker)** | Privasi data internal, kontrol penuh infrastruktur, integrasi model lokal (Ollama) | Data tetap di jaringan sendiri, bebas kustomisasi |
-
-Jika Anda memilih **Self-Hosted** menggunakan Docker Compose:
-
-```bash
-git clone https://github.com/langgenius/dify.git
-cd dify/docker
-cp .env.example .env
-docker compose up -d
-```
-
-Setelah seluruh *container* berjalan, buka `http://localhost/install` di browser untuk membuat akun admin pertama.
-
-## 2. Menghubungkan Model Provider
-
-Sebelum membuat aplikasi, Dify memerlukan minimal satu **LLM** (dan opsional **Embedding Model** jika Anda akan menggunakan Knowledge Base).
-
-1. Klik ikon profil di pojok kanan atas, lalu buka **Settings > Model Provider**.
-2. Pilih penyedia model yang ingin digunakan (misalnya **OpenAI**, **Anthropic**, **Google Gemini**, **DeepSeek**, atau **Ollama** untuk model lokal).
-3. Masukkan **API Key** (atau *Base URL* untuk Ollama/OpenAI-compatible endpoint) lalu simpan.
-4. Pastikan status indikator berubah menjadi aktif/terhubung.
-
-<Callout type="warn">
-  Untuk menggunakan fitur **Knowledge Base (RAG)**, pastikan Anda juga mengonfigurasi **Text Embedding Model** di menu *Model Provider* atau menggunakan penyedia yang mendukung embedding seperti OpenAI (`text-embedding-3-small`) atau Ollama (`nomic-embed-text`).
+<Callout type="info">
+  **Apa yang perlu disiapkan?** Hanya browser (Chrome/Edge), alamat email atau akun Google/GitHub, serta satu **API Key** dari penyedia model AI (panduan mendapatkannya dijelaskan di Langkah 3 di bawah).
 </Callout>
 
-## 3. Membuat Aplikasi Pertama
+---
 
-Sebagai latihan awal, mari buat aplikasi **Chatflow** sederhana di Studio:
+## Langkah 1: Daftar dan Masuk ke Dify Cloud
 
 <Steps>
   <Step>
-    ### Buka Dify Studio
-    Masuk ke tab **Studio**, lalu klik **Create from Blank**.
+    ### Buka Situs Dify Cloud
+    Buka browser Anda, lalu kunjungi alamat **[https://cloud.dify.ai](https://cloud.dify.ai)**.
   </Step>
   <Step>
-    ### Pilih Tipe Chatflow
-    Pilih tipe aplikasi **Chatflow** (ideal untuk asisten tanya-jawab multi-putaran dengan kontrol visual), beri nama `Asisten Dokumentasi`, lalu klik **Create**.
+    ### Buat Akun Gratis
+    Di halaman utama login, Anda bisa memilih **Continue with Google** atau **Continue with GitHub** agar lebih cepat, atau daftar menggunakan email biasa lalu klik **Get Started**.
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/01-halaman-login.png"
+      caption="Halaman login/pendaftaran Dify Cloud dengan tombol Continue with Google, GitHub, dan form email."
+    />
   </Step>
   <Step>
-    ### Konfigurasi Node LLM
-    Di kanvas visual, Anda akan melihat alur bawaan **Start** → **LLM** → **Answer**. Klik node **LLM**, pilih model yang sudah Anda hubungkan, dan isi *System Prompt* berikut:
-    ```text
-    Anda adalah asisten teknis yang menjawab pertanyaan pengguna dengan ringkas, jelas, dan berbahasa Indonesia.
-    ```
-  </Step>
-  <Step>
-    ### Uji di Preview
-    Klik tombol **Preview** di kanan atas untuk menguji percakapan secara langsung.
+    ### Masuk ke Halaman Awal (Workspace)
+    Setelah berhasil login, Anda akan langsung masuk ke halaman utama Dify. Secara otomatis Dify membuatkan satu ruang kerja (*Workspace*) pribadi untuk Anda.
   </Step>
 </Steps>
 
-## Langkah Berikutnya
+---
 
-Setelah berhasil menjalankan aplikasi pertama, pelajari perbedaan tiap tipe aplikasi di Dify agar Anda tidak salah memilih arsitektur:
+## Langkah 2: Kenali Tampilan Atas Dify
 
-- [Jenis Aplikasi Dify](/docs/jenis-aplikasi)
-- [Cara Kerja Visual Node & Variabel](/docs/arsitektur-workflow)
+Sebelum membuat aplikasi, kenali dulu 4 menu utama yang ada di bagian kiri halaman utama Dify:
+
+- **Studio**: **Tempat utama kita bekerja**. Di sinilah Anda membuat, mengedit, dan menguji aplikasi AI Anda.
+- **Knowledge**: Tempat mengunggah dokumen (PDF, Word, teks) agar AI bisa membaca data milik Anda sendiri.
+- **Integrations**: Mengubungkan aplikasi AI Anda ke model, tools, data source, dan service eksternal.
+- **Marketplace**: Merupakan pusat utama dimana pengguna dapat menemukan plugin dan template workflow untuk memperluas aplikasi dan agent AI tanpa harus memulai dari nol.
+
+
+<ScreenshotPlaceholder
+  file="mulai-cepat/02-navigasi-utama.png"
+  caption="Tampilan halaman Studio Dify dengan sorotan pada menu atas (Explore, Studio, Knowledge, Tools) dan menu profil di pojok kanan atas."
+  hint="Lingkari atau tandai bagian menu atas dan pojok kanan atas agar pemula langsung tahu posisinya."
+/>
+
+---
+
+## Langkah 3: Hubungkan "Otak AI" (Model Provider)
+
+Dify adalah "wadah dan perangkai alur", sedangkan kecerdasan AI-nya berasal dari penyedia model seperti **OpenAI (ChatGPT)**, **Google (Gemini)**, atau **Anthropic (Claude)**. Agar Dify bisa berbicara dengan AI tersebut, Anda perlu memasukkan **API Key**.
+
+> **Apa itu API Key?** Anggap saja API Key seperti "kunci akses" atau "kartu tol" rahasia agar akun Dify Anda diizinkan memakai otak AI milik OpenAI/Google.
+
+<Steps>
+  <Step>
+    ### Siapkan API Key (Contoh: Google Gemini — Gratis untuk Belajar)
+    Jika Anda belum punya API Key sama sekali, pilihan paling mudah adalah **Google Gemini**:
+    1. Buka **[https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)** di tab browser baru dan login dengan akun Google Anda.
+    2. Klik tombol **Create API key**, pilih proyek baru atau yang sudah ada, lalu klik **Create**.
+    3. Salin (*Copy*) kode teks panjang yang muncul dan simpan sementara (jangan bagikan kode ini ke orang lain).
+    *(Jika Anda sudah punya API Key OpenAI, Anthropic, atau DeepSeek, Anda juga bisa menggunakannya.)*
+  </Step>
+  <Step>
+    ### Buka Menu Model Provider di Dify
+    Kembali ke tab Dify Anda:
+    1. Klik **nama/ikon profil Anda di pojok kanan atas**.
+    2. Pilih menu **Settings**.
+    3. Di jendela pop-up Settings, klik tab **Model Provider** di sisi kiri.
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/03-menu-settings-provider.png"
+      caption="Jendela Settings dengan menu Model Provider yang menampilkan daftar penyedia AI seperti OpenAI, Gemini, Anthropic, dll."
+    />
+  </Step>
+  <Step>
+    ### Masukkan API Key Anda
+    1. Cari kartu **Gemini** (atau penyedia lain yang Anda pilih, misalnya **OpenAI**).
+    2. Arahkan mouse ke kartu tersebut lalu klik tombol **Setup** (atau ikon pengaturan).
+    3. Tempel (*Paste*) **API Key** yang sudah Anda salin tadi ke kolom yang tersedia.
+    4. Klik tombol **Save**.
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/04-input-api-key.png"
+      caption="Pop-up pengisian API Key pada salah satu Model Provider dan tombol Save."
+    />
+  </Step>
+  <Step>
+    ### Pastikan Statusnya Aktif
+    Jika API Key valid, kartu provider tersebut akan berpindah ke bagian atas daftar (**Configured** / aktif) dengan indikator titik hijau atau daftar model yang siap dipakai.
+  </Step>
+</Steps>
+
+---
+
+## Langkah 4: Buat Chatbot Pertama Anda (Dari Kosong)
+
+Sekarang otak AI sudah terhubung. Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
+
+<Steps>
+  <Step>
+    ### Buka Studio dan Buat Aplikasi Baru
+    1. Tutup jendela *Settings*, lalu pastikan Anda berada di tab **Studio**.
+    2. Klik tombol **Create from Blank** (Buat dari Kosong).
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/05-create-from-blank.png"
+      caption="Halaman Studio dengan tombol Create from Blank yang disorot."
+    />
+  </Step>
+  <Step>
+    ### Pilih Tipe "Chatflow" dan Beri Nama
+    Di jendela pembuatan aplikasi:
+    1. Pilih tipe **Chatflow** (tipe ini cocok untuk membuat chatbot yang alurnya bisa kita atur lewat kotak-kotak visual).
+    2. Pada kolom **App Name**, ketik nama bebas, misalnya: `Asisten Pertamaku`.
+    3. Klik tombol **Create** di kanan bawah.
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/06-pilih-chatflow.png"
+      caption="Dialog Create App saat memilih tipe Chatflow dan mengisi App Name."
+    />
+  </Step>
+  <Step>
+    ### Kenali 3 Kotak Bawaan di Kanvas
+    Setelah klik *Create*, Anda akan masuk ke **kanvas kerja visual**. Di tengah layar, sudah ada 3 kotak (node) yang terhubung oleh garis:
+    1. **Start**: Titik masuk tempat pesan pengguna diterima.
+    2. **LLM**: Otak AI yang membaca pesan pengguna dan menyusun balasan.
+    3. **Answer**: Titik keluar yang menampilkan balasan ke layar chat.
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/07-kanvas-awal.png"
+      caption="Tampilan kanvas awal Chatflow yang memperlihatkan node Start → LLM → Answer."
+    />
+  </Step>
+  <Step>
+    ### Atur Kotak "LLM" (Pilih Model & Tulis Instruksi)
+    1. **Klik kotak LLM** di tengah kanvas. Panel pengaturan akan terbuka di sisi kanan layar.
+    2. Pada bagian **Model** di paling atas panel kanan, klik dropdown lalu pilih model AI dari provider yang sudah Anda aktifkan di Langkah 3 (misalnya `gemini-2.5-flash` atau `gpt-4o-mini`).
+    3. Scroll sedikit ke bawah ke bagian **SYSTEM** (ini adalah instruksi peran untuk AI Anda). Ketik kalimat berikut ke dalam kotak *SYSTEM*:
+       ```text
+       Kamu adalah asisten ramah yang selalu menjawab pertanyaan dengan bahasa Indonesia yang sederhana, singkat, dan mudah dipahami oleh pemula.
+       ```
+    4. Perhatikan bagian **USER** di bawahnya—secara bawaan sudah terisi variabel `sys.query` (artinya pesan yang diketik pengguna otomatis diteruskan ke AI). Biarkan seperti itu.
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/08-konfigurasi-node-llm.png"
+      caption="Panel pengaturan kanan pada node LLM: pilihan Model di atas, kotak teks SYSTEM untuk instruksi, dan variabel sys.query di bagian USER."
+    />
+  </Step>
+  <Step>
+    ### Uji Coba Chatbot Anda di Preview!
+    1. Klik tombol **Preview** di pojok kanan atas kanvas.
+    2. Jendela chat uji coba akan muncul di sebelah kanan.
+    3. Ketik pesan percobaan, misalnya: `Halo, jelaskan apa itu AI dalam 2 kalimat sederhana`, lalu tekan **Enter**.
+    4. Lihat bagaimana kotak **Start → LLM → Answer** menyala berurutan saat memproses pesan, dan AI membalas sesuai instruksi Anda!
+
+    <ScreenshotPlaceholder
+      file="mulai-cepat/09-uji-preview.png"
+      caption="Tampilan mode Preview di kanan layar yang menampilkan hasil percakapan pertama dengan asisten."
+    />
+  </Step>
+</Steps>
+
+<Callout type="tip">
+  **Selamat!** Anda baru saja membuat aplikasi AI visual pertama Anda di Dify. Jika Anda ingin membagikan chatbot ini ke orang lain lewat tautan web, Anda cukup klik tombol **Publish** di pojok kanan atas lalu pilih **Run App**.
+</Callout>
+
+## Langkah Belajar Selanjutnya
+
+Setelah berhasil di tahap ini, Anda bisa melanjutkan ke bagian berikutnya untuk memahami konsep di balik kotak-kotak visual tadi:
+
+- [Memilih Jenis Aplikasi di Dify](/docs/jenis-aplikasi) — Kapan memakai *Chatflow*, *Workflow*, atau *Agent*.
+- [Cara Kerja Kanvas Node & Variabel](/docs/arsitektur-workflow) — Cara menambah node baru dan menghubungkan data antar-node.

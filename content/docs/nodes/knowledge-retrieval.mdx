@@ -1,0 +1,12 @@
+---
+title: Knowledge Retrieval
+description: Mengambil potongan informasi relevan dari Knowledge Base untuk dijadikan konteks bagi node LLM.
+icon: Database
+---
+
+Node **Knowledge Retrieval** menghubungkan alur kerja Anda dengan basis pengetahuan (*vector database*) di Dify.
+
+- **Query Variable**: Biasanya diisi `sys.query` atau teks hasil pemrosesan node sebelumnya.
+- **Knowledge Base**: Pilih satu atau lebih Knowledge Base yang relevan.
+- **Retrieval Settings**: Atur **Top K** (jumlah potongan teks yang diambil), **Score Threshold** (ambang batas kemiripan minimum), dan **Rerank Model**.
+- **Metadata Filtering**: Saring dokumen berdasarkan atribut metadata (misal `kategori = "keuangan"`).

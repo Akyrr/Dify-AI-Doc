@@ -1,0 +1,14 @@
+---
+title: Template
+description: Memformat dan menggabungkan beberapa variabel menjadi satu teks menggunakan sintaks Jinja2.
+icon: FileText
+---
+
+Node **Template** berguna untuk memformat atau menggabungkan beberapa variabel menjadi satu string menggunakan sintaks **Jinja2** (mendukung *looping* `{% for %}` dan kondisi `{% if %}`).
+
+```text
+Ringkasan Laporan untuk {{ nama_klien }}:
+{% for item in daftar_temuan %}
+- {{ item }}
+{% endfor %}
+```

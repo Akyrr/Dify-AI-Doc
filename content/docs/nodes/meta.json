@@ -1,0 +1,27 @@
+{
+  "title": "Panduan Node",
+  "icon": "Blocks",
+  "pages": [
+    "start",
+    "trigger",
+    "llm",
+    "knowledge-retrieval",
+    "agent",
+    "answer",
+    "output",
+    "if-else",
+    "question-classifier",
+    "human-input",
+    "iteration",
+    "loop",
+    "code",
+    "http-request",
+    "template",
+    "parameter-extractor",
+    "document-extractor",
+    "list-operator",
+    "variable-aggregator",
+    "variable-assigner",
+    "tools"
+  ]
+}

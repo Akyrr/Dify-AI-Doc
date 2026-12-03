@@ -6,16 +6,20 @@
     "---Konsep Inti---",
     "jenis-aplikasi",
     "arsitektur-workflow",
+    "fitur-kolaborasi-dan-versi",
     "---Panduan Node Visual---",
-    "node-dasar",
-    "node-logika",
-    "node-integrasi",
+    "nodes",
     "---Knowledge, Agent & Ekosistem---",
     "knowledge-base",
     "agent-dan-tools",
-    "---Tutorial Praktik & Produksi---",
+    "---Tutorial Praktik---",
     "studi-kasus-rag",
+    "---Publikasi & Pengelolaan---",
     "publikasi-dan-api",
-    "troubleshooting"
+    "workspace-dan-tim",
+    "keamanan-dan-kuota",
+    "troubleshooting",
+    "---Lanjutan (Advanced)---",
+    "self-hosted-docker"
   ]
 }

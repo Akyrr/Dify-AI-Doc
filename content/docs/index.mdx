@@ -1,46 +1,80 @@
 ---
-title: Pengenalan Dify.ai
-description: Memahami apa itu Dify.ai, cara kerjanya sebagai platform orkestrasi AI berbasis visual node, dan kapan menggunakannya.
+title: Menggunakan Dify
+description: Workspace Anda adalah tempat semuanya berjalan. Bangun aplikasi AI, hubungkan ke data Anda sendiri, lalu publikasikan dan pantau hasilnya.
 icon: BookOpen
 ---
 
-**Dify.ai** adalah platform pengembangan aplikasi AI (*LLMOps platform*) berbasis *open-source* yang menggabungkan **Backend-as-a-Service (BaaS)** dengan **kanvas visual berbasis node** (*visual workflow builder*). Dengan Dify, Anda dapat merancang, menguji, dan memublikasikan aplikasi AI—mulai dari chatbot sederhana hingga sistem agen otonom yang terhubung ke basis data dan API eksternal—tanpa harus menulis infrastruktur orkestrasi dari nol.
+**Workspace** Anda di Dify adalah pusat tempat seluruh pengembangan aplikasi AI berlangsung: mulai dari merancang alur kerja AI, menghubungkannya ke basis data/dokumen Anda sendiri, hingga memublikasikan dan memantau performanya.
 
 <Callout type="info">
-  Secara singkat, Dify menjembatani jarak antara **eksperimen prompt** dan **aplikasi AI siap produksi** melalui antarmuka visual (*drag-and-drop node*), manajemen Knowledge Base (RAG), serta API yang otomatis tersedia.
+  Panduan dasar di dokumentasi ini menggunakan **Dify Cloud (`cloud.dify.ai`)** agar Anda bisa langsung praktik di browser. Jika Anda ingin menginstal Dify di server sendiri, lihat bagian lanjutan [Instalasi Self-Hosted (Docker)](/docs/self-hosted-docker).
 </Callout>
 
-## Mengapa Menggunakan Dify.ai?
+## Orchestrate
 
-Dalam pengembangan aplikasi AI tradisional, developer harus menyusun sendiri koneksi ke berbagai penyedia LLM, pipeline *Retrieval-Augmented Generation* (RAG), *state* percakapan, *logging*, hingga manajemen *API key*. Dify menyederhanakan seluruh siklus tersebut:
-
-- **Orkestrasi Visual Berbasis Node**: Setiap langkah logika (pemanggilan LLM, pencarian dokumen, percabangan `IF/ELSE`, eksekusi kode Python/JS, hingga panggilan HTTP) direpresentasikan sebagai **node** yang saling terhubung.
-- **Model-Agnostic**: Mendukung ratusan model dari berbagai penyedia seperti OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, hingga model lokal melalui Ollama atau vLLM.
-- **RAG Pipeline Bawaan**: Anda dapat mengunggah PDF, DOCX, Markdown, atau melakukan *sync* dari Notion/Web, lalu langsung menggunakannya di dalam alur kerja tanpa menyiapkan *vector database* secara manual.
-- **Ekstensibilitas Tinggi**: Mendukung *custom tools* melalui spesifikasi OpenAPI/Swagger, integrasi **Model Context Protocol (MCP)** dua arah, serta *Workflow-as-a-Tool*.
-- **Siap Produksi**: Setiap aplikasi langsung memiliki halaman WebApp siap pakai, widget *embed*, serta **Service API** berbasis REST (mendukung mode *streaming* maupun *blocking*).
-
-## Peta Dokumentasi
+Rancang cara kerja aplikasi AI Anda secara visual maupun terstruktur sesuai kebutuhan:
 
 <Cards>
   <Card
-    title="Mulai Cepat"
-    description="Siapkan workspace Dify, hubungkan Model Provider, dan buat aplikasi pertama Anda."
-    href="/docs/mulai-cepat"
-  />
-  <Card
-    title="Jenis Aplikasi Dify"
-    description="Perbedaan Chatbot, Agent, Chatflow, Workflow, dan Text Generator."
-    href="/docs/jenis-aplikasi"
-  />
-  <Card
-    title="Arsitektur Visual Node"
-    description="Cara kerja kanvas node, aliran data, dan sistem variabel antar-node."
+    title="Workflow & Chatflow"
+    description="Bangun alur kerja AI berbasis visual node untuk proses otomatis satu kali jalan (Workflow) maupun percakapan multi-putaran (Chatflow)."
     href="/docs/arsitektur-workflow"
   />
   <Card
-    title="Panduan Node Dasar"
-    description="Pelajari node Start, LLM, Knowledge Retrieval, dan Output/Answer."
-    href="/docs/node-dasar"
+    title="Agent"
+    description="Berikan kebebasan pada AI untuk memilih dan menggunakan berbagai tools secara otonom dalam menyelesaikan tugas."
+    href="/docs/agent-dan-tools"
+  />
+  <Card
+    title="Basic Apps"
+    description="Buat aplikasi Chatbot sederhana atau Text Generator dengan cepat menggunakan editor prompt."
+    href="/docs/jenis-aplikasi"
+  />
+  <Card
+    title="App Toolkit"
+    description="Gunakan fitur pendukung seperti variabel percakapan, manajemen prompt, dan pengujian interaktif di Preview."
+    href="/docs/nodes/start"
   />
 </Cards>
+
+## Knowledge Base
+
+Hubungkan aplikasi AI Anda dengan dokumen dan sumber data milik Anda sendiri agar jawaban tetap akurat dan relevan (*grounding*):
+
+- **Agent Knowledge Base**: Pencarian pengetahuan berbasis penalaran AI yang mendukung penelusuran mendalam secara otomatis.
+- **Classic Knowledge Base**: Unggah dokumen (PDF, Word, Markdown, teks) dengan kontrol penuh atas pemecahan teks (*chunking*), *indexing*, dan *reranking*.
+
+Pelajari selengkapnya di panduan [Knowledge Base & RAG](/docs/knowledge-base).
+
+## Publish 
+
+Setelah aplikasi siap diuji, bagikan ke pengguna atau integrasikan ke sistem lain:
+
+- **Web App**: Bagikan aplikasi langsung melalui tautan web instan atau sematkan sebagai widget di situs web Anda.
+- **MCP Server**: Ekspos aplikasi atau workflow Dify Anda sebagai *endpoint* Model Context Protocol (MCP) agar dapat dipanggil dari klien AI lain.
+- **Service API & Marketplace**: Integrasikan lewat REST API ke backend/frontend Anda, atau bagikan ke ekosistem Dify.
+
+Pelajari selengkapnya di panduan [Publikasi, Service API & Monitoring](/docs/publikasi-dan-api).
+
+## Monitor 
+
+Pantau kualitas, penggunaan, dan performa aplikasi Anda setelah dirilis:
+
+- **Dashboard**: Lihat ringkasan statistik pengguna aktif, jumlah pesan, dan estimasi penggunaan token.
+- **Logs**: Telusuri riwayat eksekusi hingga ke level masing-masing node untuk memudahkan pelacakan masalah.
+- **Annotation System**: Koreksi jawaban AI yang kurang tepat agar respons berikutnya menjadi lebih akurat.
+
+## Integrations 
+
+Perluas kemampuan workspace Dify Anda dengan berbagai layanan eksternal:
+
+- **Model Providers**: Hubungkan penyedia model AI seperti OpenAI, Google Gemini, Anthropic, DeepSeek, maupun model lokal.
+- **Tools**: Gunakan alat bawaan Dify, plugin dari Marketplace, atau impor API eksternal melalui spesifikasi OpenAPI/Swagger.
+- **Custom Endpoint**: Sambungkan *endpoint* kustom sesuai kebutuhan infrastruktur tim Anda.
+
+## Bantuan
+
+Jika Anda menemui kendala saat membangun atau menjalankan aplikasi:
+
+- Periksa daftar solusi cepat di halaman [Troubleshooting & FAQ](/docs/troubleshooting).
+- Mulai praktik langkah demi langkah dari nol di halaman [Mulai Cepat](/docs/mulai-cepat).

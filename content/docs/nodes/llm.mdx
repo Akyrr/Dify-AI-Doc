@@ -1,0 +1,13 @@
+---
+title: LLM
+description: Mengirimkan prompt dan konteks ke model AI (GPT-4o, Gemini, Claude, DeepSeek, dll.) untuk menghasilkan teks atau JSON terstruktur.
+icon: Sparkles
+---
+
+Node **LLM** (*Large Language Model*) adalah otak pemrosesan bahasa di dalam workflow Anda.
+
+- **Model & Parameter**: Pilih model AI serta atur *Temperature*, *Top P*, dan *Max Tokens*.
+- **Context**: Hubungkan variabel output dari node *Knowledge Retrieval* agar LLM memiliki referensi faktual.
+- **System & User Prompt**: Gunakan `/` untuk menyisipkan variabel dari node sebelumnya.
+- **Memory** *(Chatflow)*: Aktifkan agar LLM mengingat beberapa putaran percakapan terakhir.
+- **Structured Output**: Mendukung skema JSON agar output LLM langsung terpecah menjadi field terstruktur.

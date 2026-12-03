@@ -1,0 +1,11 @@
+---
+title: Start & User Input
+description: Titik awal masuknya data atau pesan pengguna ke dalam Workflow dan Chatflow di Dify.ai.
+icon: Play
+---
+
+Node **Start** adalah gerbang masuk wajib pada setiap Workflow maupun Chatflow.
+
+- **Fungsi**: Mendefinisikan data apa saja yang dibutuhkan aplikasi sebelum alur berjalan.
+- **Input Fields**: Anda dapat menambahkan field bertipe *Short Text*, *Paragraph*, *Select* (dropdown), *Number*, atau *File / File List* (gambar, PDF, audio, dll.).
+- **Variabel Bawaan (Chatflow)**: Otomatis menyediakan `sys.query` (pesan teks terbaru pengguna) dan `sys.files` (lampiran file).

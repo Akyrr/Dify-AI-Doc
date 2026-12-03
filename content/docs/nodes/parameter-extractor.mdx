@@ -1,0 +1,9 @@
+---
+title: Parameter Extractor
+description: Menggunakan LLM untuk mengekstrak teks bebas menjadi variabel terstruktur sebelum dikirim ke node lain.
+icon: Filter
+---
+
+Node **Parameter Extractor** memanfaatkan LLM untuk mengubah teks bebas yang tidak terstruktur menjadi **variabel terstruktur** sebelum dikirim ke node *HTTP Request*, *Tool*, atau *IF/ELSE*.
+
+- **Contoh**: Teks *"Jadwalkan rapat dengan Budi besok jam 10 pagi tentang desain UI"* diekstrak menjadi `peserta = "Budi"`, `waktu = "besok 10:00"`, dan `topik = "desain UI"`.

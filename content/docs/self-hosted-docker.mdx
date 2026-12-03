@@ -1,0 +1,64 @@
+---
+title: Instalasi Self-Hosted (Docker)
+description: Panduan lanjutan untuk menginstal dan menjalankan Dify.ai di komputer atau server pribadi menggunakan Docker Compose.
+icon: Server
+---
+
+<Callout type="warn">
+  **Bagian Lanjutan (Advanced):** Halaman ini ditujukan bagi pengguna atau tim teknis yang ingin menjalankan Dify di server sendiri (lokal/VPS). Jika Anda baru belajar membuat aplikasi AI di Dify, Anda **tidak perlu** mengikuti halaman ini—cukup gunakan **Dify Cloud** di panduan [Mulai Cepat](/docs/mulai-cepat).
+</Callout>
+
+## Kapan Memilih Self-Hosted?
+
+Menjalankan Dify secara *self-hosted* cocok jika Anda membutuhkan:
+- **Privasi Data Penuh**: Dokumen perusahaan dan riwayat percakapan tetap berada di server internal Anda sendiri.
+- **Integrasi Model Lokal**: Menghubungkan Dify dengan model AI yang berjalan offline di mesin lokal menggunakan **Ollama** atau **vLLM**.
+- **Kontrol Infrastruktur**: Bebas mengatur batas penyimpanan, jaringan internal, maupun modifikasi kode sumber (*open-source*).
+
+## Prasyarat Sistem
+
+Pastikan server atau komputer Anda memenuhi kebutuhan minimal berikut:
+- **CPU**: Minimal 2 Core
+- **RAM**: Minimal 4 GiB (disarankan 8 GiB ke atas)
+- **Software Terpasang**: **Docker**, **Docker Compose**, dan **Git**
+
+## Langkah Instalasi dengan Docker Compose
+
+<Steps>
+  <Step>
+    ### Unduh Repositori Resmi Dify
+    Buka terminal (Command Prompt, PowerShell, atau Bash) lalu jalankan perintah berikut untuk menyalin kode sumber Dify:
+    ```bash
+    git clone https://github.com/langgenius/dify.git
+    ```
+  </Step>
+  <Step>
+    ### Masuk ke Folder Docker & Salin Konfigurasi
+    Masuk ke direktori `dify/docker` dan buat file `.env` dari template bawaan:
+    ```bash
+    cd dify/docker
+    cp .env.example .env
+    ```
+    *(Di Windows PowerShell, gunakan `copy .env.example .env`.)*
+  </Step>
+  <Step>
+    ### Jalankan Seluruh Layanan Dify
+    Jalankan perintah berikut agar Docker mengunduh dan menyalakan seluruh komponen Dify (API, Web, Worker, PostgreSQL, Redis, dan Vector DB):
+    ```bash
+    docker compose up -d
+    ```
+    Tunggu hingga seluruh *container* berstatus `Running` / `Healthy` (bisa dicek dengan `docker compose ps`).
+  </Step>
+  <Step>
+    ### Selesaikan Pengaturan Awal di Browser
+    Buka browser lalu kunjungi alamat:
+    ```text
+    http://localhost/install
+    ```
+    Isi email, nama, dan kata sandi untuk membuat akun **Admin** pertama pada server Dify Anda. Setelah selesai, Anda akan langsung diarahkan ke halaman login Dify lokal Anda.
+  </Step>
+</Steps>
+
+<Callout type="info">
+  Jika Anda ingin menghubungkan **Ollama** yang berjalan di mesin host yang sama ke Dify di dalam Docker, gunakan URL `http://host.docker.internal:11434` pada menu **Settings > Model Provider > Ollama** (bukan `localhost`).
+</Callout>

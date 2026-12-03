@@ -1,0 +1,11 @@
+---
+title: HTTP Request
+description: Memanggil API eksternal atau webhook melalui protokol HTTP/HTTPS langsung dari dalam Workflow.
+icon: Globe
+---
+
+Node **HTTP Request** menghubungkan workflow Dify dengan layanan eksternal, *webhook*, maupun backend internal Anda.
+
+- **Metode**: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`.
+- **Autentikasi**: Mendukung `Bearer Token`, `API Key`, dan *Basic Auth* (disarankan mengambil token dari `env.*`).
+- **Variabel Output**: `body`, `status_code`, `headers`, dan `files`.

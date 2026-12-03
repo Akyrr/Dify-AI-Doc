@@ -1,0 +1,38 @@
+---
+title: Workspace, Anggota & Billing
+description: Mengelola ruang kerja (Workspace) di Dify—mulai dari Export/Import DSL, manajemen anggota tim, pengaturan pribadi, hingga Billing.
+icon: Users
+---
+
+Di Dify, **Workspace** adalah ruang kerja bersama tempat seluruh aplikasi (*Studio*), basis pengetahuan (*Knowledge*), dan *Model Providers* dikelola.
+
+## 1. Export & Import Aplikasi (DSL)
+
+Setiap aplikasi di Dify dapat diekspor menjadi satu file **DSL (`.yml`)** yang berisi seluruh konfigurasi kanvas node, prompt, dan pengaturan alur kerja:
+
+- **Export DSL**: Buka aplikasi di **Studio**, klik ikon titik tiga (`...`) di pojok kanan atas atau menu pengaturan aplikasi, lalu pilih **Export DSL**.
+- **Import DSL**: Di halaman utama **Studio**, klik **Import DSL File** untuk mengunggah file `.yml` dari komputer Anda atau dari URL, lalu langsung membuat salinan aplikasi tersebut.
+
+<Callout type="info">
+  Saat mengekspor DSL, nilai **Environment Variables** bertipe `Secret` (seperti API Key) tidak ikut diekspor demi keamanan. Anda perlu mengisinya kembali setelah mengimpor di workspace baru.
+</Callout>
+
+## 2. Mengelola Anggota (Manage Members)
+
+Untuk berkolaborasi dalam satu Workspace, Anda dapat mengundang anggota tim melalui **Settings > Members**:
+
+| Peran (*Role*) | Hak Akses Utama |
+| :--- | :--- |
+| **Owner** | Kontrol penuh atas workspace, termasuk penghapusan workspace dan pengaturan billing |
+| **Admin** | Mengelola anggota, Model Providers, serta seluruh aplikasi dan Knowledge Base |
+| **Editor** | Membuat, mengedit, dan memublikasikan aplikasi di Studio serta mengelola Knowledge Base |
+| **Member / Normal** | Melihat dan menggunakan aplikasi yang tersedia sesuai izin workspace |
+
+## 3. Pengaturan Pribadi & Billing
+
+- **Personal Settings**: Melalui ikon profil di pojok kanan atas (**Account**), Anda dapat mengubah nama tampilan, bahasa antarmuka Dify, serta kata sandi akun.
+- **Billing & Paket**: Pada menu **Settings > Billing**, Anda dapat memantau kuota *Message Credits*, kapasitas penyimpanan Knowledge Base, jumlah anggota, serta melakukan *upgrade* paket Dify Cloud sesuai kebutuhan tim.
+
+## 4. Navigasi Cepat: Go to Anything
+
+Saat bekerja di dalam Dify Studio atau halaman mana pun di workspace, Anda dapat menekan pintasan keyboard **`Ctrl + K`** (Windows/Linux) atau **`Cmd + K`** (Mac) untuk membuka **Go to Anything**—pencarian cepat untuk langsung melompat ke aplikasi, Knowledge Base, atau menu pengaturan tertentu.

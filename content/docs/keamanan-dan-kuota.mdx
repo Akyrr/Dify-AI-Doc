@@ -1,0 +1,27 @@
+---
+title: Keamanan, Kontrol Akses & Kuota
+description: Mengamankan WebApp dengan IP Access Control, memahami Request Rate Limit, kuota penyimpanan Knowledge Base, dan File Security Scan.
+icon: ShieldCheck
+---
+
+Saat aplikasi AI Anda mulai dipakai oleh tim atau publik, Dify menyediakan berbagai lapisan kontrol keamanan dan batasan kuota agar penggunaan tetap aman dan terkendali.
+
+## 1. IP Access Control (Kontrol Akses IP)
+
+Untuk aplikasi yang dipublikasikan sebagai **WebApp**, Anda dapat membatasi siapa saja yang boleh mengaksesnya berdasarkan alamat IP:
+
+- Buka menu pengaturan WebApp pada aplikasi Anda, lalu aktifkan **IP Access Control**.
+- Masukkan daftar alamat IP atau rentang **CIDR** yang diizinkan (misalnya IP kantor atau VPN perusahaan).
+- Permintaan dari alamat IP di luar daftar tersebut akan otomatis ditolak.
+
+## 2. Keamanan & Kuota pada Knowledge Base
+
+Saat mengelola dokumen di menu **Knowledge**, perhatikan tiga mekanisme perlindungan berikut:
+
+- **File Security Scan**: Setiap file yang diunggah ke Knowledge Base dapat dipindai keamanannya untuk mendeteksi potensi konten berbahaya sebelum diproses ke tahap *chunking* dan *indexing*.
+- **Storage & Document Quotas**: Setiap paket Dify Cloud memiliki batas jumlah dokumen dan kapasitas penyimpanan vektor. Anda dapat memantau sisa kuota penyimpanan langsung di halaman **Knowledge** atau **Settings > Billing**.
+- **Request Rate Limit**: Untuk mencegah penyalahgunaan atau lonjakan trafik mendadak pada API maupun WebApp, Dify menerapkan pembatasan jumlah permintaan per menit (*rate limit*) sesuai paket workspace Anda.
+
+<Callout type="tip">
+  Jika Anda membutuhkan kapasitas penyimpanan tanpa batas atau kontrol jaringan internal penuh, pertimbangkan menjalankan Dify di server sendiri melalui panduan [Instalasi Self-Hosted (Docker)](/docs/self-hosted-docker).
+</Callout>

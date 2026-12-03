@@ -1,0 +1,21 @@
+---
+title: Code
+description: Menjalankan skrip Python 3 atau JavaScript (Node.js) di sandbox terisolasi di dalam Workflow.
+icon: Code
+---
+
+Node **Code** memungkinkan Anda menjalankan skrip **Python 3** atau **JavaScript** untuk pemrosesan data deterministik (parsing JSON, regex, perhitungan matematis).
+
+```python
+def main(raw_text: str, multiplier: int) -> dict:
+    cleaned = raw_text.strip().lower()
+    words = cleaned.split()
+    return {
+        "word_count": len(words),
+        "weighted_score": len(words) * multiplier
+    }
+```
+
+<Callout type="warn">
+  Node **Code** berjalan di *sandbox* tanpa akses jaringan. Untuk memanggil API eksternal, gunakan node **HTTP Request**.
+</Callout>
