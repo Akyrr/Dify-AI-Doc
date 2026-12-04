@@ -1,28 +1,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ImageIcon } from 'lucide-react';
+import { ZoomableImage } from '@/components/zoomable-image';
 
 interface ScreenshotPlaceholderProps {
   /** Nama file relatif terhadap folder `public/images/`, contoh: `mulai-cepat/01-login-dify.png` */
   file: string;
+  /** Judul gambar yang ditampilkan di bagian atas sebelum gambar */
+  title?: string;
   /** Penjelasan singkat tentang tampilan apa yang harus ada di screenshot ini */
   caption: string;
   /** Panduan tambahan bagian mana yang perlu disorot (opsional) */
   hint?: string;
 }
 
-export function ScreenshotPlaceholder({ file, caption, hint }: ScreenshotPlaceholderProps) {
+export function ScreenshotPlaceholder({ file, title, caption, hint }: ScreenshotPlaceholderProps) {
   const normalized = file.replace(/^\/+/, '');
   const fullPath = path.join(process.cwd(), 'public', 'images', normalized);
   const exists = fs.existsSync(fullPath);
 
   if (exists) {
     return (
-      <figure className="my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
-        <img
+      <figure className="my-6 w-fit max-w-full overflow-hidden rounded-xl border border-fd-border bg-fd-card">
+        <ZoomableImage
           src={`/images/${normalized}`}
-          alt={caption}
-          className="w-full h-auto object-contain"
+          alt={title ?? caption}
+          title={title}
+          caption={caption}
         />
         <figcaption className="border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
           {caption}

@@ -9,6 +9,7 @@
 :root {
   --color-fd-primary: #0033ff;
   --color-fd-primary-foreground: #ffffff;
+  --fd-layout-width: 100%;
 }
 
 .dark {
@@ -22,5 +23,10 @@ html {
 
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
+  padding-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+#nd-sidebar [data-open] > div {
+  padding-inline-start: 0.5rem;
 }
