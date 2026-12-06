@@ -18,8 +18,8 @@ icon: Rocket
     Buka browser Anda, lalu kunjungi alamat **[https://cloud.dify.ai](https://cloud.dify.ai)**.
   </Step>
   <Step>
-    ### Buat Akun Gratis
-    Di halaman utama login, Anda bisa memilih **Continue with Google** atau **Continue with GitHub** agar lebih cepat, atau daftar menggunakan email biasa lalu klik **Get Started**.
+    ### Buat Akun
+    Di halaman utama login, Anda bisa memilih **Continue with Google** atau **Continue with GitHub**, atau daftar menggunakan alamat email.
 
     <ScreenshotPlaceholder
       file="mulai-cepat/01-halaman-login.png"
@@ -29,7 +29,7 @@ icon: Rocket
   </Step>
   <Step>
     ### Masuk ke Halaman Awal (Workspace)
-    Setelah berhasil login, Anda akan langsung masuk ke halaman utama Dify. Secara otomatis Dify membuatkan satu ruang kerja (*Workspace*) pribadi untuk Anda.
+    Setelah berhasil login, Anda akan langsung masuk ke halaman utama Dify (Workspace).
 
     <ScreenshotPlaceholder
       file="mulai-cepat/02-halaman-utama.png"
@@ -54,20 +54,20 @@ Sebelum membuat aplikasi, kenali dulu 4 menu utama yang ada di bagian kiri halam
 <ScreenshotPlaceholder
   file="mulai-cepat/03-halaman-navigasi.png"
   title="3. Menu Navigasi Utama Dify"
-  caption="Tampilan halaman Studio Dify dengan sorotan pada menu atas (Explore, Studio, Knowledge, Tools) dan menu profil di pojok kanan atas."
+  caption="Tampilan halaman Studio Dify dengan sorotan pada menu atas (Studio, Knowledge, Integrations, Marketplace) dan menu profil di pojok kanan bawah."
 />
 
 ---
 
-## Langkah 3: Buat Chatbot Pertama Anda (Dari Kosong)
+## Langkah 3: Buat Chatbot Pertama Anda
 
-Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
+Mari buat asisten chat pertama dan lihat cara kerjanya
 
 <Steps>
   <Step>
     ### Buka Studio dan Buat Aplikasi Baru
-    1. Tutup jendela *Settings*, lalu pastikan Anda berada di tab **Studio**.
-    2. Klik tombol **Create from Blank** (Buat dari Kosong).
+    1. Klik **Studio** yang ada di tab kiri.
+    2. Klik **Create** di pojok kanan atas, lalu klik **Create from Blank**.
 
     <ScreenshotPlaceholder
       file="mulai-cepat/04-create-from-blank.png"
@@ -91,7 +91,7 @@ Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
   <Step>
     ### Kenali 3 Kotak Bawaan di Kanvas
     Setelah klik *Create*, Anda akan masuk ke **kanvas kerja visual**. Di tengah layar, sudah ada 3 kotak (node) yang terhubung oleh garis:
-    1. **Start**: Titik masuk tempat pesan pengguna diterima.
+    1. **Start** (*User Input*): Titik masuk tempat pesan pengguna diterima.
     2. **LLM**: Otak AI yang membaca pesan pengguna dan menyusun balasan.
     3. **Answer**: Titik keluar yang menampilkan balasan ke layar chat.
 
@@ -105,11 +105,11 @@ Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
     ### Atur Kotak "LLM" (Pilih Model & Tulis Instruksi)
     1. **Klik kotak LLM** di tengah kanvas. Panel pengaturan akan terbuka di sisi kanan layar.
     2. Pada bagian **Model** di paling atas panel kanan, klik dropdown lalu pilih model bawaan yang tersedia menggunakan **200 kredit gratis** akun baru Dify Cloud (atau pilih model dari provider pribadi Anda jika sudah menghubungkan API Key pada catatan di akhir halaman).
-    3. Scroll sedikit ke bawah ke bagian **SYSTEM** (ini adalah instruksi peran untuk AI Anda). Ketik kalimat berikut ke dalam kotak *SYSTEM*:
+    3. Scroll sedikit ke bawah ke bagian **SYSTEM**, ini adalah instruksi peran untuk AI Anda. Ketik kalimat berikut ke dalam kotak *SYSTEM*:
        ```text
        Kamu adalah asisten ramah yang selalu menjawab pertanyaan dengan bahasa Indonesia yang sederhana, singkat, dan mudah dipahami oleh pemula.
        ```
-    4. Perhatikan bagian **USER** di bawahnya—secara bawaan sudah terisi variabel `sys.query` (artinya pesan yang diketik pengguna otomatis diteruskan ke AI). Biarkan seperti itu.
+    4. Perhatikan bagian **USER** di bawahnya. Secara bawaan sudah terisi variabel `sys.query`, artinya pesan yang diketik pengguna otomatis diteruskan ke AI.
 
     <ScreenshotCarousel
       items={[
@@ -128,9 +128,9 @@ Mari buat asisten chat pertama Anda dan lihat cara kerjanya secara langsung!
   </Step>
   <Step>
     ### Uji Coba Chatbot Anda di Preview!
-    1. Klik tombol **Preview** di pojok kanan atas kanvas.
-    2. Jendela chat uji coba akan muncul di sebelah kanan.
-    3. Ketik pesan percobaan, misalnya: `Halo, jelaskan apa itu AI dalam 2 kalimat sederhana`, lalu tekan **Enter**.
+    1. Klik tombol **Preview** di pojok kanan atas.
+    2. Jendela chat preview akan muncul di sebelah kanan.
+    3. Ketik pesan ke AI. Misalnya: `Halo, jelaskan apa itu AI dalam 2 kalimat sederhana`.
     4. Lihat bagaimana kotak **Start → LLM → Answer** menyala berurutan saat memproses pesan, dan AI membalas sesuai instruksi Anda!
 
     <ScreenshotPlaceholder
