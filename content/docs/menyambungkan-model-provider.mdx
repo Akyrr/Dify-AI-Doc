@@ -4,7 +4,7 @@ description: Panduan langkah demi langkah mengambil API Key (Google Gemini & Ope
 icon: KeyRound
 ---
 
-Saat pertama kali mendaftar di **Dify Cloud**, Anda mendapatkan **200 kredit gratis** untuk mencoba membuat chatbot. Namun, jika kredit tersebut habis—atau Anda ingin memilih model AI tertentu secara bebas—Anda perlu menghubungkan **Model Provider** milik Anda sendiri.
+Saat pertama kali mendaftar di **Dify Cloud**, Anda mendapatkan **200 kredit gratis** untuk mencoba membuat chatbot. Namun, jika kredit tersebut habis atau Anda ingin memilih model AI tertentu secara bebas, Anda perlu menghubungkan **Model Provider** milik Anda sendiri.
 
 ## Apa itu Model Provider & API Key?
 
@@ -15,20 +15,66 @@ Saat pertama kali mendaftar di **Dify Cloud**, Anda mendapatkan **200 kredit gra
 
 ## Langkah 1: Mengambil API Key
 
-Pilih salah satu penyedia berikut yang menyediakan kuota AI gratis:
+Pilih salah satu model provider berikut yang menyediakan kuota AI gratis:
 
-<Tabs items={['Google Gemini (Gratis)', 'OpenRouter (Gratis Multi-Model)']}>
-  <Tab value="Google Gemini (Gratis)">
+<Tabs items={['Google Gemini', 'OpenRouter']}>
+  <Tab value="Google Gemini">
+    > **Google Gemini** menyediakan *free tier* AI Gemini secara gratis, respons cepat, serta mendukung *context window* besar dan input multimodal (teks, gambar, dokumen).
+
     1. Buka **[https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)** di browser dan login dengan akun Google Anda.
     2. Klik tombol **Create API key**.
-    3. Beri nama bebas misalnya `Dify.ai`, lalu klik **Create**.
+
+    <ScreenshotPlaceholder
+      file="model-provider/gemini/1-page-api-key.png"
+      title="1. Halaman API Key Google AI Studio"
+    />
+
+    3. Beri nama bebas misalnya `Dify.ai`, lalu klik **Create Key**.
+
+    <ScreenshotPlaceholder
+      file="model-provider/gemini/2-nama-api-key.png"
+      title="2. Memberi Nama API Key"
+    />
     4. Salin API Key yang muncul dan simpan sementara di catatan Anda.
+
+    <ScreenshotPlaceholder
+      file="model-provider/gemini/3-salin-api-key.png"
+      title="3. Salin Kode API Key"
+    />
   </Tab>
-  <Tab value="OpenRouter (Multi-Model)">
+  <Tab value="OpenRouter">
+    > **OpenRouter** menyediakan **satu API Key** untuk mengakses puluhan model AI gratis seperti Llama, DeepSeek, Qwen, Claude, OpenAI, termasuk banyak model gratis berlabel `free` dan memiliki fitur *Credit Limit* untuk membatasi pemakaian.
+
     1. Buka **[https://openrouter.ai/keys](https://openrouter.ai/keys)** dan daftar/login menggunakan akun Google atau GitHub.
     2. Klik tombol **Create Key**.
+
+    <ScreenshotPlaceholder
+      file="model-provider/openrouter/1-create-api-key.png"
+      title="1. Halaman API Keys OpenRouter"
+    />
+
     3. Beri nama bebas misalnya `Dify.ai`, lalu klik **Create**.
-    4. Salin API Key yang muncul (kode ini hanya ditampilkan satu kali).
+
+    <ScreenshotPlaceholder
+      file="model-provider/openrouter/2-nama-api-key.png"
+      title="2. Memberi Nama API Key OpenRouter"
+    />
+    
+    <Callout type="info">
+      *Untuk Expiration, Credit Limit, Reset Limit Every. . ., bisa disamakan seperti di gambar atau bisa kalian kustom sendiri*
+    </Callout>
+    
+    4. Salin API Key yang muncul.
+
+    <ScreenshotPlaceholder
+      file="model-provider/openrouter/3-copy-api-key.png"
+      title="3. Salin Kode API Key OpenRouter"
+    />
+
+      <Callout type="info">
+      *Jangan lupa untuk meng-copy API key dan simpan di catatan yang aman. Karena kalian tidak akan bisa meng-copy API key kalian lagi setelah jendela ini ditutup*
+    </Callout>
+
   </Tab>
 </Tabs>
 

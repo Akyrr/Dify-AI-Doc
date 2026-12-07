@@ -121,23 +121,19 @@ export function ZoomableImage({
       <button
         type="button"
         onClick={handleOpen}
-        className="group relative block max-w-full overflow-hidden cursor-zoom-in focus:outline-none"
+        className="group relative isolate block max-w-full overflow-hidden rounded-xl cursor-zoom-in focus:outline-none"
         aria-label={`Perbesar gambar: ${title ?? alt}`}
       >
         <img
           src={src}
           alt={alt}
-          className="m-0! block max-w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
+          className="m-0! block max-w-full h-auto rounded-xl transition-transform duration-200 group-hover:scale-[1.01]"
         />
         {title ? (
-          <div className="pointer-events-none absolute inset-x-0 top-0 bg-black/65 px-4 py-2 text-left text-sm font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-x-0 top-0 rounded-t-xl bg-black/65 px-4 py-2 text-left text-sm font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
             {title}
           </div>
         ) : null}
-        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-black/65 px-2.5 py-1 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
-          <ZoomIn className="size-3.5" />
-          Klik untuk perbesar
-        </span>
       </button>
 
       {open ? (
@@ -206,9 +202,8 @@ export function ZoomableImage({
 
           <div
             ref={viewportRef}
-            className={`relative flex flex-1 items-center justify-center overflow-hidden p-6 select-none ${
-              dragging ? 'cursor-grabbing' : 'cursor-grab'
-            }`}
+            className={`relative flex flex-1 items-center justify-center overflow-hidden p-6 select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
             onClick={() => {
               if (!dragging) setOpen(false);
             }}
@@ -242,9 +237,8 @@ export function ZoomableImage({
               style={{
                 transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
               }}
-              className={`max-h-[82vh] max-w-[90vw] object-contain ${
-                dragging ? '' : 'transition-transform duration-150'
-              }`}
+              className={`max-h-[82vh] max-w-[90vw] object-contain ${dragging ? '' : 'transition-transform duration-150'
+                }`}
             />
 
             {onPrev ? (

@@ -8,8 +8,8 @@ interface ScreenshotPlaceholderProps {
   file: string;
   /** Judul gambar yang ditampilkan di bagian atas sebelum gambar */
   title?: string;
-  /** Penjelasan singkat tentang tampilan apa yang harus ada di screenshot ini */
-  caption: string;
+  /** Penjelasan singkat tentang tampilan apa yang harus ada di screenshot ini (opsional) */
+  caption?: string;
   /** Panduan tambahan bagian mana yang perlu disorot (opsional) */
   hint?: string;
 }
@@ -24,13 +24,15 @@ export function ScreenshotPlaceholder({ file, title, caption, hint }: Screenshot
       <figure className="my-6 w-fit max-w-full overflow-hidden rounded-xl border border-fd-border bg-fd-card">
         <ZoomableImage
           src={`/images/${normalized}`}
-          alt={title ?? caption}
+          alt={title ?? caption ?? normalized}
           title={title}
           caption={caption}
         />
-        <figcaption className="border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
-          {caption}
-        </figcaption>
+        {caption ? (
+          <figcaption className="border-t border-fd-border bg-fd-muted/40 px-4 py-2.5 text-xs text-fd-muted-foreground">
+            {caption}
+          </figcaption>
+        ) : null}
       </figure>
     );
   }
