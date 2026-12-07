@@ -51,10 +51,34 @@ Sebelum membuat aplikasi, kenali dulu 4 menu utama yang ada di bagian kiri halam
 - **Marketplace**: Merupakan pusat utama dimana pengguna dapat menemukan plugin dan template workflow untuk memperluas aplikasi dan agent AI tanpa harus memulai dari nol.
 
 
-<ScreenshotPlaceholder
-  file="mulai-cepat/03-halaman-navigasi.png"
-  title="3. Menu Navigasi Utama Dify"
-  caption="Tampilan halaman Studio Dify dengan sorotan pada menu atas (Studio, Knowledge, Integrations, Marketplace) dan menu profil di pojok kanan bawah."
+<ScreenshotCarousel
+  items={[
+    {
+      src: '/images/mulai-cepat/03-halaman-navigasi.png',
+      title: '3. Menu Navigasi Utama Dify',
+      caption: 'Tampilan halaman Studio Dify dengan sorotan pada menu (Studio, Knowledge, Integrations, Marketplace) dan menu profil di pojok kanan bawah.',
+    },
+    {
+      src: '/images/mulai-cepat/04-halaman-studio.png',
+      title: '4. Halaman Studio',
+      caption: 'Tampilan halaman Studio tempat Anda membuat, mengedit, dan menguji aplikasi AI Anda.',
+    },
+    {
+      src: '/images/mulai-cepat/05-halaman-knowlede.png',
+      title: '5. Halaman Knowledge',
+      caption: 'Tampilan halaman Knowledge untuk mengunggah dokumen (PDF, Word, teks) agar AI bisa membaca data milik Anda sendiri.',
+    },
+    {
+      src: '/images/mulai-cepat/06-halaman-integration.png',
+      title: '6. Halaman Integrations',
+      caption: 'Tampilan halaman Integrations untuk menghubungkan aplikasi AI Anda ke model, tools, data source, dan service eksternal.',
+    },
+    {
+      src: '/images/mulai-cepat/07-halaman-marketplace.png',
+      title: '7. Halaman Marketplace',
+      caption: 'Tampilan halaman Marketplace untuk menemukan plugin dan template workflow siap pakai.',
+    },
+  ]}
 />
 
 ---
@@ -70,8 +94,8 @@ Mari buat asisten chat pertama dan lihat cara kerjanya
     2. Klik **Create** di pojok kanan atas, lalu klik **Create from Blank**.
 
     <ScreenshotPlaceholder
-      file="mulai-cepat/04-create-from-blank.png"
-      title="4. Tombol Create from Blank di Studio"
+      file="mulai-cepat/08-create-from-blank.png"
+      title="8. Tombol Create from Blank di Studio"
       caption="Halaman Studio dengan tombol Create from Blank yang disorot."
     />
   </Step>
@@ -83,8 +107,8 @@ Mari buat asisten chat pertama dan lihat cara kerjanya
     3. Klik tombol **Create** di kanan bawah.
 
     <ScreenshotPlaceholder
-      file="mulai-cepat/05-pilih-chatflow.png"
-      title="5. Memilih Tipe Chatflow & Mengisi Nama Aplikasi"
+      file="mulai-cepat/09-pilih-chatflow.png"
+      title="9. Memilih Tipe Chatflow & Mengisi Nama Aplikasi"
       caption="Dialog Create App saat memilih tipe Chatflow dan mengisi App Name."
     />
   </Step>
@@ -96,8 +120,8 @@ Mari buat asisten chat pertama dan lihat cara kerjanya
     3. **Answer**: Titik keluar yang menampilkan balasan ke layar chat.
 
     <ScreenshotPlaceholder
-      file="mulai-cepat/06-kanvas-awal.png"
-      title="6. Tampilan Kanvas Awal (Start → LLM → Answer)"
+      file="mulai-cepat/10-kanvas-awal.png"
+      title="10. Tampilan Kanvas Awal (Start → LLM → Answer)"
       caption="Tampilan kanvas awal Chatflow yang memperlihatkan node Start → LLM → Answer."
     />
   </Step>
@@ -114,13 +138,13 @@ Mari buat asisten chat pertama dan lihat cara kerjanya
     <ScreenshotCarousel
       items={[
         {
-          src: '/images/mulai-cepat/07-model-highlight.png',
-          title: '7. Memilih Model AI di Panel Kanan',
+          src: '/images/mulai-cepat/11-model-highlight.png',
+          title: '11. Memilih Model AI di Panel Kanan',
           caption: 'Klik dropdown Model di bagian paling atas panel kanan node LLM untuk memilih model AI.',
         },
         {
-          src: '/images/mulai-cepat/08-system-highlight.png',
-          title: '8. Mengisi Instruksi System Prompt',
+          src: '/images/mulai-cepat/12-system-highlight.png',
+          title: '12. Mengisi Instruksi System Prompt',
           caption: 'Isi instruksi peran AI Anda pada kotak SYSTEM di panel kanan node LLM.',
         },
       ]}
@@ -134,8 +158,8 @@ Mari buat asisten chat pertama dan lihat cara kerjanya
     4. Lihat bagaimana kotak **Start → LLM → Answer** menyala berurutan saat memproses pesan, dan AI membalas sesuai instruksi Anda!
 
     <ScreenshotPlaceholder
-      file="mulai-cepat/09-uji-preview.png"
-      title="9. Hasil Uji Coba Chatbot di Mode Preview"
+      file="mulai-cepat/13-uji-preview.png"
+      title="13. Hasil Uji Coba Chatbot di Mode Preview"
       caption="Tampilan mode Preview di kanan layar yang menampilkan hasil percakapan pertama dengan asisten."
     />
   </Step>
