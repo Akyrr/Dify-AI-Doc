@@ -27,6 +27,9 @@ export function ScreenshotCarousel({ items }: { items: CarouselItem[] }) {
           alt={current.title}
           title={current.title}
           caption={current.caption}
+          onPrev={items.length > 1 ? prev : undefined}
+          onNext={items.length > 1 ? next : undefined}
+          counter={items.length > 1 ? `${index + 1} / ${items.length}` : undefined}
         />
 
         <button

@@ -1,0 +1,89 @@
+---
+title: Menyambungkan Model Provider
+description: Panduan langkah demi langkah mengambil API Key (Google Gemini & OpenRouter) dan menghubungkannya ke Dify agar aplikasi AI Anda bisa berjalan tanpa batas 200 kredit gratis.
+icon: KeyRound
+---
+
+Saat pertama kali mendaftar di **Dify Cloud**, Anda mendapatkan **200 kredit gratis** untuk mencoba membuat chatbot. Namun, jika kredit tersebut habis—atau Anda ingin memilih model AI tertentu secara bebas—Anda perlu menghubungkan **Model Provider** milik Anda sendiri.
+
+## Apa itu Model Provider & API Key?
+
+- **Model Provider**: Penyedia "otak AI" seperti **Google (Gemini)**, **OpenRouter**, **OpenAI**, atau **Anthropic**.
+- **API Key**: Kode rahasia yang berfungsi seperti **"kunci akses"** agar akun Dify Anda diizinkan memanggil otak AI dari penyedia tersebut.
+
+---
+
+## Langkah 1: Mengambil API Key
+
+Pilih salah satu penyedia berikut yang menyediakan kuota AI gratis:
+
+<Tabs items={['Google Gemini (Gratis)', 'OpenRouter (Gratis Multi-Model)']}>
+  <Tab value="Google Gemini (Gratis)">
+    1. Buka **[https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)** di browser dan login dengan akun Google Anda.
+    2. Klik tombol **Create API key**.
+    3. Beri nama bebas misalnya `Dify.ai`, lalu klik **Create**.
+    4. Salin API Key yang muncul dan simpan sementara di catatan Anda.
+  </Tab>
+  <Tab value="OpenRouter (Multi-Model)">
+    1. Buka **[https://openrouter.ai/keys](https://openrouter.ai/keys)** dan daftar/login menggunakan akun Google atau GitHub.
+    2. Klik tombol **Create Key**.
+    3. Beri nama bebas misalnya `Dify.ai`, lalu klik **Create**.
+    4. Salin API Key yang muncul (kode ini hanya ditampilkan satu kali).
+  </Tab>
+</Tabs>
+
+<Callout type="warn">
+  **Jangan bagikan API Key Anda ke siapa pun** karena siapa saja yang memiliki API key tersebut bisa memakai kuota AI Anda.
+</Callout>
+
+---
+
+## Langkah 2: Memasang API Key di Dify
+
+<Steps>
+  <Step>
+    ### Buka Menu Settings > Model Provider
+    1. Masuk ke akun Dify Anda, lalu klik **ikon profil / nama Workspace** di pojok kanan bawah (atau pojok kanan atas pada tampilan lama).
+    2. Pilih menu **Settings**.
+    3. Pada jendela *Settings*, klik tab **Model Provider** di sisi kiri.
+
+    <ScreenshotPlaceholder
+      file="model-provider/01-settings-provider.png"
+      title="1. Menu Settings > Model Provider di Dify"
+      caption="Tampilan daftar Model Provider di dalam menu Settings Dify."
+    />
+  </Step>
+  <Step>
+    ### Masukkan API Key ke Provider Pilihan Anda
+    1. Cari kartu **Google Gemini** (atau **OpenRouter**).
+    2. Arahkan kursor ke kartu tersebut, lalu klik tombol **Setup** (atau ikon pengaturan).
+    3. Tempel (*Paste*) **API Key** yang sudah Anda salin di Langkah 1 ke kolom **API Key**.
+    4. Klik **Save**.
+
+    <ScreenshotPlaceholder
+      file="model-provider/02-input-api-key.png"
+      title="2. Memasukkan API Key pada Model Provider"
+      caption="Pop-up pengisian API Key pada salah satu Model Provider dan tombol Save."
+    />
+  </Step>
+  <Step>
+    ### Pastikan Statusnya Aktif
+    Jika API Key valid, kartu provider tersebut akan berpindah ke bagian atas daftar (**Configured** / aktif) dan siap dipilih di dalam node **LLM** pada Studio.
+  </Step>
+</Steps>
+
+---
+
+## Langkah 3: Mengatur Default Model (Opsional)
+
+Agar setiap kali membuat node **LLM** atau **Knowledge Base** baru Anda tidak perlu memilih model secara manual terus-menerus:
+
+1. Di halaman **Model Provider**, klik tombol **System Model Settings** di pojok kanan atas.
+2. Pilih **System Reasoning Model** (untuk teks/chat, misalnya `gemini-2.5-flash`) dan **Embedding Model** (jika menggunakan Knowledge Base).
+3. Klik **Save**.
+
+<ScreenshotPlaceholder
+  file="model-provider/03-default-model.png"
+  title="3. Pengaturan System Model Settings"
+  caption="Dialog System Model Settings untuk menentukan model bawaan (LLM & Embedding)."
+/>

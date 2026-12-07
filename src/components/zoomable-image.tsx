@@ -1,19 +1,30 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
 
 interface ZoomableImageProps {
   src: string;
   alt: string;
   title?: string;
   caption?: string;
+  onPrev?: () => void;
+  onNext?: () => void;
+  counter?: string;
 }
 
 const MIN_SCALE = 1;
 const MAX_SCALE = 3;
 
-export function ZoomableImage({ src, alt, title, caption }: ZoomableImageProps) {
+export function ZoomableImage({
+  src,
+  alt,
+  title,
+  caption,
+  onPrev,
+  onNext,
+  counter,
+}: ZoomableImageProps) {
   const [open, setOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -50,6 +61,18 @@ export function ZoomableImage({ src, alt, title, caption }: ZoomableImageProps) 
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'ArrowLeft' && onPrev) {
+        e.preventDefault();
+        setScale(1);
+        setOffset({ x: 0, y: 0 });
+        onPrev();
+      }
+      if (e.key === 'ArrowRight' && onNext) {
+        e.preventDefault();
+        setScale(1);
+        setOffset({ x: 0, y: 0 });
+        onNext();
+      }
       if (e.key === '+' || e.key === '=') updateScale(scale + 0.25);
       if (e.key === '-') updateScale(scale - 0.25);
       if (e.key === '0') {
@@ -63,7 +86,7 @@ export function ZoomableImage({ src, alt, title, caption }: ZoomableImageProps) 
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, scale, updateScale]);
+  }, [open, scale, updateScale, onPrev, onNext]);
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -129,7 +152,14 @@ export function ZoomableImage({ src, alt, title, caption }: ZoomableImageProps) 
             className="flex items-center justify-between gap-4 border-b border-white/10 bg-black/60 px-4 py-3 text-white"
             onClick={(e) => e.stopPropagation()}
           >
-            <span className="truncate text-sm font-medium">{title ?? alt}</span>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="truncate text-sm font-medium">{title ?? alt}</span>
+              {counter ? (
+                <span className="shrink-0 rounded bg-white/15 px-2 py-0.5 text-xs tabular-nums text-white/90">
+                  {counter}
+                </span>
+              ) : null}
+            </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -176,7 +206,7 @@ export function ZoomableImage({ src, alt, title, caption }: ZoomableImageProps) 
 
           <div
             ref={viewportRef}
-            className={`flex flex-1 items-center justify-center overflow-hidden p-6 select-none ${
+            className={`relative flex flex-1 items-center justify-center overflow-hidden p-6 select-none ${
               dragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             onClick={() => {
@@ -216,6 +246,38 @@ export function ZoomableImage({ src, alt, title, caption }: ZoomableImageProps) 
                 dragging ? '' : 'transition-transform duration-150'
               }`}
             />
+
+            {onPrev ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setScale(1);
+                  setOffset({ x: 0, y: 0 });
+                  onPrev();
+                }}
+                aria-label="Gambar sebelumnya"
+                className="absolute left-4 top-1/2 -translate-y-1/2 inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
+              >
+                <ChevronLeft className="size-5" />
+              </button>
+            ) : null}
+
+            {onNext ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setScale(1);
+                  setOffset({ x: 0, y: 0 });
+                  onNext();
+                }}
+                aria-label="Gambar berikutnya"
+                className="absolute right-4 top-1/2 -translate-y-1/2 inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80"
+              >
+                <ChevronRight className="size-5" />
+              </button>
+            ) : null}
           </div>
 
           {caption ? (
