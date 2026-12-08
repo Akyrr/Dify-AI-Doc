@@ -1,10 +1,23 @@
-# Fumadocs
+# Dify AI Doc
 
-This site is built with [Fumadocs](https://fumadocs.dev) on Next.js. The APIs and conventions of Fumadocs may differ from your training data, so check its docs for the task at hand:
+Fumadocs/Next.js docs site for Dify AI documentation (Indonesian).
 
-- Writing pages: https://fumadocs.dev/docs/next/markdown.md
-- Organizing pages and folders: https://fumadocs.dev/docs/next/page-conventions.md
-- Customizing the UI: https://fumadocs.dev/docs/next/guides/customize-ui.md
-- Changing the theme and colors: https://fumadocs.dev/docs/ui/theme.md
-- Upgrading Fumadocs: https://fumadocs.dev/docs/next/upgrade.md
-- Other tasks: https://fumadocs.dev/llms.txt lists every docs page.
+## Commands
+
+- `npm run dev` — dev server on http://localhost:3000
+- `npm run build` — production build
+- `npm run start` — serve built app
+- `npm run types:check` — `next typegen && tsc --noEmit` (only verification available; no lint/test scripts)
+
+## Structure
+
+- Content lives in `content/docs/` (`.mdx` + `meta.json` per folder). Edit docs here, not in `src`.
+- `src/lib/source.ts` defines the Fumadocs collection (`content/docs`) and `loader()`.
+- `src/app/(home)` landing page, `src/app/docs` docs layout, `src/app/api/search` search route.
+- Path alias `@/*` → `src/*`.
+
+## Notes
+
+- Fumadocs APIs may differ from training data; check https://fumadocs.dev/docs when unsure.
+- `fumadocs-ui` is aliased to `@fumadocs/base-ui` (see package.json).
+- No tests/lint configured; rely on `types:check` + `build` for verification.

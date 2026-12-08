@@ -19,13 +19,16 @@ icon: Rocket
   </Step>
   <Step>
     ### Buat Akun
-    Di halaman utama login, Anda bisa memilih **Continue with Google** atau **Continue with GitHub**, atau daftar menggunakan alamat email.
+    Di halaman login pilih **Continue with Google**.
 
     <ScreenshotPlaceholder
       file="mulai-cepat/01-halaman-login.png"
       title="1. Halaman Login Dify Cloud"
       caption="Halaman login/pendaftaran Dify Cloud dengan tombol Continue with Google, GitHub, dan form email."
     />
+    <Callout type="info">
+      **Note**: Tentunya Anda bisa menggunakan metode lain seperti **Continue with GitHub** atau **daftar menggunakan alamat email**. 
+    </Callout>
   </Step>
   <Step>
     ### Masuk ke Halaman Awal (Workspace)
@@ -175,6 +178,23 @@ Mari buat asisten chat pertama dan lihat cara kerjanya
     1. **Ambil API Key** (contoh gratis: buka **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)**, klik **Create API key**, lalu salin kodenya).
     2. **Buka Model Provider**: Klik ikon profil Anda di pojok kanan atas Dify → pilih **Settings** → klik tab **Model Provider** di sisi kiri.
     3. **Masukkan API Key**: Cari kartu provider (misal **Gemini** atau **OpenAI**), klik **Setup**, tempelkan (*Paste*) API Key Anda, lalu klik **Save** hingga statusnya aktif (**Configured**).
+  </Accordion>
+</Accordions>
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="Email verifikasi tidak masuk">
+    Cek folder spam, tunggu beberapa menit, atau gunakan login Google/GitHub.
+  </Accordion>
+  <Accordion title="Preview chatbot tidak merespons">
+    Pastikan model AI sudah dipilih di node LLM dan kredit gratis 200 belum habis.
+  </Accordion>
+  <Accordion title="Model tidak tersedia">
+    Coba model lain; beberapa model dibatasi berdasarkan wilayah atau akun.
+  </Accordion>
+  <Accordion title="Web app yang dipublish tidak bisa dibuka">
+    Pastikan aplikasi sudah dipublish dan browser tidak memblokir pop-up.
   </Accordion>
 </Accordions>
 

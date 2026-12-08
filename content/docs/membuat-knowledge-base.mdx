@@ -10,10 +10,6 @@ Sebelum membangun chatbot yang bisa menjawab pertanyaan berdasarkan data perusah
 
 Bayangkan **Knowledge Base** seperti **"buku panduan pribadi"** atau **"perpustakaan mini"** yang Anda berikan kepada AI. Tanpa Knowledge Base, AI hanya menjawab berdasarkan pengetahuan umumnya (dan kadang bisa mengarang). Dengan Knowledge Base, AI akan **membaca isi dokumen Anda terlebih dahulu** sebelum menyusun jawaban.
 
-<Callout type="info">
-  **Format file yang didukung:** HTM, XLS, HTML, MARKDOWN, PROPERTIES, MDX, PDF, MSG, DOC, CSV, XLSX, PPT, DOCX, PPTX, EPUB, XML, ODT, EML, MD, VTT, TXT.
-</Callout>
-
 ---
 
 ## Langkah 1: Buat Knowledge Base Baru
@@ -26,7 +22,6 @@ Bayangkan **Knowledge Base** seperti **"buku panduan pribadi"** atau **"perpusta
        <ScreenshotPlaceholder
          file="knowledge-base/1-menu-knwoledge.png"
          title="1. Menu Knowledge pada Navigasi Kiri"
-         caption="Menu Knowledge berada di navigasi kiri halaman utama Dify."
        />
 
     2. Klik tombol **Create** di kanan atas, lalu pilih **Create a ready-to-use knowledge base**.
@@ -36,13 +31,17 @@ Bayangkan **Knowledge Base** seperti **"buku panduan pribadi"** atau **"perpusta
            { file: 'knowledge-base/2-klik-create.png', title: '2. Klik Tombol Create' },
            { file: 'knowledge-base/3-klik-create-ready-to-use.png', title: '3. Pilih Create a Ready-to-Use Knowledge Base' },
          ]}
-         caption="Klik tombol Create, lalu pilih opsi Create a ready-to-use knowledge base."
        />
   </Step>
-  <Step>
-    ### Pilih Sumber Data
-    Pilih **Import from file** untuk mengunggah dokumen langsung dari komputer Anda.
-  </Step>
+   <Step>
+     ### Pilih Sumber Data
+     Pilih **Import from file** untuk mengunggah dokumen langsung dari komputer Anda.
+
+     <ScreenshotPlaceholder
+       file="knowledge-base/4-klik-import-from-file.png"
+       title="4. Pilih Import from File"
+     />
+   </Step>
 </Steps>
 
 ---
@@ -52,63 +51,94 @@ Bayangkan **Knowledge Base** seperti **"buku panduan pribadi"** atau **"perpusta
 <Steps>
   <Step>
     ### Pilih atau Tarik File ke Area Upload
-    1. Klik area unggah (atau tarik dan lepas file PDF/Word/TXT Anda ke dalam kotak tersebut).
-    2. Tunggu hingga proses unggah selesai (ditandai dengan nama file dan ukuran file muncul di daftar).
+    1. Unggah file Anda.
+    2. Tunggu hingga proses unggah selesai.
     3. Klik tombol **Next** di bagian bawah.
 
     <ScreenshotPlaceholder
-      file="knowledge-base/02-upload-file.png"
-      title="2. Mengunggah Dokumen ke Knowledge Base"
+      file="knowledge-base/5-tambahkan-file.png"
+      title="5. Menambahkan File ke Knowledge Base"
     />
   </Step>
+
+  <Callout type="info">
+  **Format file yang didukung:** HTM, XLS, HTML, MARKDOWN, PROPERTIES, MDX, PDF, MSG, DOC, CSV, XLSX, PPT, DOCX, PPTX, EPUB, XML, ODT, EML, MD, VTT, TXT.
+</Callout>
+
 </Steps>
 
 ---
 
-## Langkah 3: Atur Pemecahan Teks (Chunking) & Pencarian
+## Langkah 3: Mengatur Chunking & Pencarian
 
-Setelah file diunggah, Dify akan memecah dokumen panjang menjadi potongan-potongan kecil (*chunks*)—analoginya seperti **memotong buku tebal menjadi kartu-kartu catatan** agar AI bisa menemukan bagian yang relevan dengan cepat.
+Setelah file diunggah, Dify akan memecah dokumen panjang menjadi potongan-potongan kecil (*chunks*) analoginya seperti **memotong buku tebal menjadi kartu-kartu catatan** agar AI bisa menemukan bagian yang relevan dengan cepat.
+
+{/*Bisa ditambahkan visual/ilustrasi untuk analogi chunking itu*/}
 
 <Steps>
-  <Step>
-    ### Pilih Pengaturan Chunking
-    - Untuk pemula, pilih **Automatic** agar Dify mengatur panjang potongan teks secara otomatis.
-    - *(Opsional)* Jika ingin mengatur sendiri, pilih **Custom** untuk menentukan pemisah paragraf dan panjang maksimal tiap potongan.
-  </Step>
+   <Step>
+     ### Pilih Pengaturan Chunking
+     - Untuk pemula, biarkan pengaturannya secara default atau seperti di gambar.
+
+     <ScreenshotPlaceholder
+       file="knowledge-base/6-chunking.png"
+       title="6. Pengaturan Chunking"
+     />
+   </Step>
   <Step>
     ### Pilih Metode Pencarian (Retrieval Setting)
-    1. Pada bagian **Index Method**, pilih **High Quality** (menggunakan *Embedding Model* untuk memahami makna kalimat).
-    2. Pada **Retrieval Setting**, disarankan memilih **Hybrid Search** (menggabungkan pencarian makna + pencarian kata kunci persis) agar hasilnya paling akurat.
-    3. Klik **Save & Process**.
+    1. Pada **Retrieval Setting**, disarankan memilih **Hybrid Search** (menggabungkan pencarian makna + pencarian kata kunci persis) agar hasilnya paling akurat.
+    2. Klik **Save & Process**.
 
     <ScreenshotPlaceholder
-      file="knowledge-base/03-chunk-dan-retrieval.png"
-      title="3. Pengaturan Chunking & Retrieval Setting"
+      file="knowledge-base/7-retrieval-setting.png"
+      title="7. Pengaturan Retrieval"
     />
   </Step>
-  <Step>
-    ### Tunggu Proses Indexing Selesai
-    Dify akan memproses dokumen Anda. Jika status sudah berubah menjadi **Available** (hijau), berarti Knowledge Base sudah siap digunakan.
-  </Step>
+   <Step>
+     ### Tunggu Proses Indexing Selesai
+     1. Tunggu sampai proses indexingnya selesai, ditandai dengan adanya centang hijau di sebelah nama dokumen yang diproses.
+     2. Klik **Go to document** untuk melihat knowlede base Anda.
+
+     <ScreenshotPlaceholder
+        file="knowledge-base/8-tunggu-proses-selesai.png"
+        title="8. Proses Indexing"
+     />
+
+     3. **Status** di bagian kanan menunjukan status tersedia atau tidaknya file knwoledge base Anda.
+
+      <ScreenshotPlaceholder
+        file="knowledge-base\9-halaman-knowledge-selesai.png"
+        title="9. Halaman Knowledge Base"
+     />
+
+   </Step>
 </Steps>
 
 ---
 
-## Langkah 4: Uji Coba Pencarian (Retrieval Testing)
+## Troubleshooting
 
-Sebelum menghubungkan Knowledge Base ini ke chatbot di Studio, biasakan mengujinya terlebih dahulu untuk memastikan AI bisa menemukan jawaban dari dokumen Anda:
-
-1. Buka Knowledge Base yang baru saja Anda buat, lalu klik tab **Retrieval Testing** di menu kiri.
-2. Ketik pertanyaan uji coba yang jawabannya ada di dalam dokumen Anda pada kolom **Source Text**, lalu klik **Test**.
-3. Periksa daftar potongan teks (*chunks*) yang muncul di sisi kanan—pastikan informasi yang relevan berhasil ditemukan dengan skor kemiripan yang baik.
-
-<ScreenshotPlaceholder
-  file="knowledge-base/04-retrieval-testing.png"
-  title="4. Uji Coba Pencarian di Tab Retrieval Testing"
-/>
+<Accordions>
+  <Accordion title="Upload gagal">
+    Format file tidak didukung atau ukuran terlalu besar; bagi atau kompres dokumen.
+  </Accordion>
+  <Accordion title="Indexing macet atau gagal">
+    PDF mungkin terproteksi password atau hasil scan; gunakan PDF berbasis teks lalu coba lagi.
+  </Accordion>
+  <Accordion title="Chatbot tidak menemukan jawaban">
+    Pastikan Knowledge Base sudah dihubungkan ke konteks aplikasi.
+  </Accordion>
+  <Accordion title="Hasil jawaban kurang baik">
+    Sesuaikan ukuran chunk, gunakan Hybrid Search, dan rapikan struktur dokumen.
+  </Accordion>
+  <Accordion title="High Quality indexing gagal">
+    Pastikan embedding model sudah dikonfigurasi di Model Provider.
+  </Accordion>
+</Accordions>
 
 ## Langkah Selanjutnya
 
-Knowledge Base Anda sudah siap! Sekarang Anda bisa langsung menghubungkannya ke dalam alur kerja chatbot pada tutorial berikutnya:
+Sekarang Anda bisa langsung menghubungkannya ke dalam alur kerja chatbot pada tutorial berikutnya:
 
 - [Studi Kasus: Chatbot Customer Support (RAG)](/docs/studi-kasus-rag)
