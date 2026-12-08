@@ -89,47 +89,48 @@ Pilih salah satu model provider berikut yang menyediakan kuota AI gratis:
 <Steps>
   <Step>
     ### Buka Menu Integrations > Model Provider
-    1. Masuk ke akun Dify Anda, lalu klik **ikon profil / nama Workspace** di pojok kanan bawah (atau pojok kanan atas pada tampilan lama).
-    2. Pilih menu **Settings**.
-    3. Pada jendela *Settings*, klik tab **Model Provider** di sisi kiri.
-
+    1. Masuk ke Dify, lalu klik **Integrations** di tab kiri.
+    2. Pilih menu **Model Provider**.
+    
     <ScreenshotPlaceholder
-      file="model-provider/01-settings-provider.png"
-      title="1. Menu Settings > Model Provider di Dify"
-      caption="Tampilan daftar Model Provider di dalam menu Settings Dify."
+      file="model-provider/langkah-2/1-halaman-integration.png"
+      title="1. Menu Integrations > Model Provider di Dify"
     />
   </Step>
   <Step>
     ### Masukkan API Key ke Provider Pilihan Anda
-    1. Cari kartu **Google Gemini** (atau **OpenRouter**).
-    2. Arahkan kursor ke kartu tersebut, lalu klik tombol **Setup** (atau ikon pengaturan).
-    3. Tempel (*Paste*) **API Key** yang sudah Anda salin di Langkah 1 ke kolom **API Key**.
-    4. Klik **Save**.
+    1. Cari **Gemini** atau **OpenRouter** tergantung kalian sudah mempunyai API key dari provider mana.
+    2. Klik **Add API Key** di provider yang sesuai.
+
+    
+    <ScreenshotCarousel
+      items={[
+        {
+          src: '/images/model-provider/langkah-2/2-masukan-api-gemini.png',
+          title: '2. Pilih Provider (Google Gemini / OpenRouter)',
+        },
+        {
+          src: '/images/model-provider/langkah-2/3-tombol-add-api-key.png',
+          title: '3. Klik Tombol Add API Key / Setup',
+        }]}
+      />
+
+    3. Beri nama **API Key** di kolom **Authorization Name**, nama bisa terserah atau mengikut seperti di gambar.
+    4. Tempel **API Key** yang sudah Anda salin di Langkah 1 ke kolom **API Key**.
+    5. Klik **Save**.
 
     <ScreenshotPlaceholder
-      file="model-provider/02-input-api-key.png"
-      title="2. Memasukkan API Key pada Model Provider"
-      caption="Pop-up pengisian API Key pada salah satu Model Provider dan tombol Save."
+      file="model-provider/langkah-2/4-mengisi-data-api-key.png"
+      title="4. Tempel API Key dan Klik Save"
     />
-  </Step>
-  <Step>
-    ### Pastikan Statusnya Aktif
-    Jika API Key valid, kartu provider tersebut akan berpindah ke bagian atas daftar (**Configured** / aktif) dan siap dipilih di dalam node **LLM** pada Studio.
+
+    <Callout type="info">
+      Untuk **Base URL**, **Files URL**, dan **Enable request metadata** bisa dibiarkan saja seperti di gambar.
+    </Callout>
+
   </Step>
 </Steps>
 
+Untuk Anda yang menggunakan model provider lain, cara memasang API key nya ke Dify itu sama saja.
+
 ---
-
-## Langkah 3: Mengatur Default Model (Opsional)
-
-Agar setiap kali membuat node **LLM** atau **Knowledge Base** baru Anda tidak perlu memilih model secara manual terus-menerus:
-
-1. Di halaman **Model Provider**, klik tombol **System Model Settings** di pojok kanan atas.
-2. Pilih **System Reasoning Model** (untuk teks/chat, misalnya `gemini-2.5-flash`) dan **Embedding Model** (jika menggunakan Knowledge Base).
-3. Klik **Save**.
-
-<ScreenshotPlaceholder
-  file="model-provider/03-default-model.png"
-  title="3. Pengaturan System Model Settings"
-  caption="Dialog System Model Settings untuk menentukan model bawaan (LLM & Embedding)."
-/>

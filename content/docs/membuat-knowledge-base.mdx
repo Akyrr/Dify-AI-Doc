@@ -1,0 +1,114 @@
+---
+title: Membuat Knowledge Base
+description: Panduan langkah demi langkah mengunggah dokumen pribadi (PDF, Word, teks) ke Knowledge Base Dify dan menguji pencariannya sebelum dihubungkan ke chatbot.
+icon: FolderPlus
+---
+
+Sebelum membangun chatbot yang bisa menjawab pertanyaan berdasarkan data perusahaan atau dokumen pribadi Anda, langkah pertama adalah menyiapkan **Knowledge Base**.
+
+## Apa itu Knowledge Base?
+
+Bayangkan **Knowledge Base** seperti **"buku panduan pribadi"** atau **"perpustakaan mini"** yang Anda berikan kepada AI. Tanpa Knowledge Base, AI hanya menjawab berdasarkan pengetahuan umumnya (dan kadang bisa mengarang). Dengan Knowledge Base, AI akan **membaca isi dokumen Anda terlebih dahulu** sebelum menyusun jawaban.
+
+<Callout type="info">
+  **Format file yang didukung:** HTM, XLS, HTML, MARKDOWN, PROPERTIES, MDX, PDF, MSG, DOC, CSV, XLSX, PPT, DOCX, PPTX, EPUB, XML, ODT, EML, MD, VTT, TXT.
+</Callout>
+
+---
+
+## Langkah 1: Buat Knowledge Base Baru
+
+<Steps>
+  <Step>
+    ### Buka Menu Knowledge
+    1. Di halaman utama Dify, klik menu **Knowledge** pada navigasi kiri.
+
+       <ScreenshotPlaceholder
+         file="knowledge-base/1-menu-knwoledge.png"
+         title="1. Menu Knowledge pada Navigasi Kiri"
+         caption="Menu Knowledge berada di navigasi kiri halaman utama Dify."
+       />
+
+    2. Klik tombol **Create** di kanan atas, lalu pilih **Create a ready-to-use knowledge base**.
+
+       <ScreenshotCarousel
+         items={[
+           { file: 'knowledge-base/2-klik-create.png', title: '2. Klik Tombol Create' },
+           { file: 'knowledge-base/3-klik-create-ready-to-use.png', title: '3. Pilih Create a Ready-to-Use Knowledge Base' },
+         ]}
+         caption="Klik tombol Create, lalu pilih opsi Create a ready-to-use knowledge base."
+       />
+  </Step>
+  <Step>
+    ### Pilih Sumber Data
+    Pilih **Import from file** untuk mengunggah dokumen langsung dari komputer Anda.
+  </Step>
+</Steps>
+
+---
+
+## Langkah 2: Unggah Dokumen Anda
+
+<Steps>
+  <Step>
+    ### Pilih atau Tarik File ke Area Upload
+    1. Klik area unggah (atau tarik dan lepas file PDF/Word/TXT Anda ke dalam kotak tersebut).
+    2. Tunggu hingga proses unggah selesai (ditandai dengan nama file dan ukuran file muncul di daftar).
+    3. Klik tombol **Next** di bagian bawah.
+
+    <ScreenshotPlaceholder
+      file="knowledge-base/02-upload-file.png"
+      title="2. Mengunggah Dokumen ke Knowledge Base"
+    />
+  </Step>
+</Steps>
+
+---
+
+## Langkah 3: Atur Pemecahan Teks (Chunking) & Pencarian
+
+Setelah file diunggah, Dify akan memecah dokumen panjang menjadi potongan-potongan kecil (*chunks*)—analoginya seperti **memotong buku tebal menjadi kartu-kartu catatan** agar AI bisa menemukan bagian yang relevan dengan cepat.
+
+<Steps>
+  <Step>
+    ### Pilih Pengaturan Chunking
+    - Untuk pemula, pilih **Automatic** agar Dify mengatur panjang potongan teks secara otomatis.
+    - *(Opsional)* Jika ingin mengatur sendiri, pilih **Custom** untuk menentukan pemisah paragraf dan panjang maksimal tiap potongan.
+  </Step>
+  <Step>
+    ### Pilih Metode Pencarian (Retrieval Setting)
+    1. Pada bagian **Index Method**, pilih **High Quality** (menggunakan *Embedding Model* untuk memahami makna kalimat).
+    2. Pada **Retrieval Setting**, disarankan memilih **Hybrid Search** (menggabungkan pencarian makna + pencarian kata kunci persis) agar hasilnya paling akurat.
+    3. Klik **Save & Process**.
+
+    <ScreenshotPlaceholder
+      file="knowledge-base/03-chunk-dan-retrieval.png"
+      title="3. Pengaturan Chunking & Retrieval Setting"
+    />
+  </Step>
+  <Step>
+    ### Tunggu Proses Indexing Selesai
+    Dify akan memproses dokumen Anda. Jika status sudah berubah menjadi **Available** (hijau), berarti Knowledge Base sudah siap digunakan.
+  </Step>
+</Steps>
+
+---
+
+## Langkah 4: Uji Coba Pencarian (Retrieval Testing)
+
+Sebelum menghubungkan Knowledge Base ini ke chatbot di Studio, biasakan mengujinya terlebih dahulu untuk memastikan AI bisa menemukan jawaban dari dokumen Anda:
+
+1. Buka Knowledge Base yang baru saja Anda buat, lalu klik tab **Retrieval Testing** di menu kiri.
+2. Ketik pertanyaan uji coba yang jawabannya ada di dalam dokumen Anda pada kolom **Source Text**, lalu klik **Test**.
+3. Periksa daftar potongan teks (*chunks*) yang muncul di sisi kanan—pastikan informasi yang relevan berhasil ditemukan dengan skor kemiripan yang baik.
+
+<ScreenshotPlaceholder
+  file="knowledge-base/04-retrieval-testing.png"
+  title="4. Uji Coba Pencarian di Tab Retrieval Testing"
+/>
+
+## Langkah Selanjutnya
+
+Knowledge Base Anda sudah siap! Sekarang Anda bisa langsung menghubungkannya ke dalam alur kerja chatbot pada tutorial berikutnya:
+
+- [Studi Kasus: Chatbot Customer Support (RAG)](/docs/studi-kasus-rag)
