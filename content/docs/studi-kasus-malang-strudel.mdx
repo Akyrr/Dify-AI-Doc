@@ -1,0 +1,254 @@
+---
+title: "Studi Kasus: Chatbot FAQ Malang Strudel"
+description: "Tutorial langkah demi langkah membangun chatbot FAQ Malang Strudel"
+icon: MessageCircleQuestionMark
+---
+
+Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Stella – AI FAQ Malang Strudel**. Chatbot ini membantu menjawab pertanyaan berulang pelanggan toko oleh-oleh Malang Strudel, seperti varian produk, harga, pengiriman, dan outlet, lalu mengarahkan komplain ke customer service bila diperlukan.
+
+## Arsitektur Alur Kerja
+
+<Mermaid
+  chart={`flowchart LR
+    S["Start (sys.query)"] --> QC["Question Classifier"]
+    QC -->|"FAQ Produk & Layanan"| KR["Knowledge Retrieval"]
+    QC -->|"Sapaan / Obrolan"| LLM2["LLM (Small Talk)"]
+    QC -->|"Komplain / Butuh Admin"| A2["Answer (Kontak CS)"]
+    KR -->|"result"| LLM1["LLM Stella + Context"]
+    LLM1 --> A1["Answer"]
+    LLM2 --> A3["Answer"]`}
+/>
+
+| Node | Peran |
+| --- | --- |
+| Start | Menerima pertanyaan pengguna dari `sys.query`. |
+| Question Classifier | Memilih cabang jawaban yang paling sesuai. |
+| Knowledge Retrieval | Mencari potongan dokumen FAQ yang relevan. |
+| LLM Stella + Context | Menyusun jawaban hanya dari konteks FAQ. |
+| LLM Small Talk | Menjawab sapaan dan obrolan ringan. |
+| Answer | Menampilkan jawaban akhir ke pengguna. |
+
+## Prasyarat
+
+- Akun Dify yang sudah aktif.
+- Model provider yang sudah disambungkan. Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider).
+- File FAQ Malang Strudel dalam format Markdown atau PDF. Anda dapat menyiapkan file sendiri; contoh file unduhan akan ditaruh di `public/documents/malang-strudel/faq-malang-strudel.md`.
+
+## Langkah 1: Siapkan Knowledge Base "FAQ Malang Strudel"
+
+1. Buka menu **Knowledge**, lalu buat Knowledge Base baru bernama `FAQ Malang Strudel`.
+2. Unggah file FAQ Anda.
+3. Gunakan pengaturan chunking default.
+4. Pilih **Hybrid Search**, aktifkan **Rerank**, lalu klik **Save & Process**.
+5. Pastikan status dokumen menjadi **Available**.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/1-knowledgebase.png"
+  title="1. Knowledge Base FAQ Malang Strudel"
+/>
+
+Untuk detail langkah, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base).
+
+## Langkah 2: Buat Aplikasi Chatflow
+
+1. Buka **Studio > Create from Blank**.
+2. Pilih **Chatflow**.
+3. Beri nama `Stella – AI FAQ Malang Strudel`.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/2-nama-chatflow.png"
+  title="2. Membuat Chatflow Baru"
+/>
+
+## Langkah 3: Node Start
+
+Node **Start** otomatis menyediakan variabel `sys.query` yang berisi pertanyaan pengguna. Untuk obrolan multi-putaran, Anda juga dapat menggunakan **Conversation Variables** agar Stella mengingat konteks percakapan sebelumnya.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/3-node-start.png"
+  title="3. Node Start dan sys.query"
+/>
+
+## Langkah 4: Question Classifier
+
+1. Hubungkan node **Start** ke **Question Classifier** dengan cara arahkan cursor ke Node **Start**, lalu klik **+** dan klik **Question Classifier**.
+2. Pilih model `gemini-3.5-flash-lite`.
+3. Buat tiga kelas:
+
+| Kelas | Deskripsi | Contoh Kalimat |
+| --- | --- | --- |
+| FAQ Produk & Layanan | Pertanyaan tentang produk, harga, pengiriman, outlet, dan layanan. | "Varian strudel apa yang tersedia?" |
+| Sapaan / Obrolan | Ucapan halo, terima kasih, atau obrolan ringan. | "Halo Stella" |
+| Komplain / Butuh Admin | Keluhan, masalah pesanan, atau permintaan bantuan staf. | "Pesanan saya belum sampai" |
+
+<ScreenshotCarousel
+  items={[
+    { file: 'malang-strudel/4.tanda-plus.png', title: '4. Arahkan ke Start Node' },
+    { file: 'malang-strudel/5.pilih-question.png', title: '5. Pilih Question Classifier' },
+    { file: 'malang-strudel/6.isi-classifier.png', title: '6. Isi Classifier' }
+  ]}
+/>
+
+<Callout type="info">
+  *Untuk 2 Node default bisa kalian hapus dengan klik 3 titik di Nodenya, lalu klik **Delete** atau klik Nodenya lalu klik **Delete** di keyboard*
+</Callout>
+
+<ScreenshotPlaceholder
+  file="malang-strudel/7.hapus-node.png"
+  title="7. Hapus node"
+/>
+
+## Langkah 5: Cabang FAQ
+
+Pada cabang **FAQ Produk & Layanan**:
+
+1. Tambahkan node **Knowledge Retrieval** dan klik tanda plus di **Knowledge Base**.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/8-tambah-retrieval.png"
+  title="Tambah Node Knowledge Retrieval"
+/>
+
+2. Pilih Knowledge Base `FAQ Malang Strudel`.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/9-pilih-knowledge.png"
+  title="9. Pilih Knowledge Base"
+/>
+
+3. Hubungkan ke node **LLM** dan ubah model nya ke `gemini-3.5-flash-lite` dan sistem prompt berikut:.
+
+```text
+Anda adalah Stella, asisten virtual Malang Strudel.
+Jawab pertanyaan pengguna hanya berdasarkan Context yang diberikan.
+Jika informasi tidak tersedia di Context, katakan dengan jujur bahwa Anda belum memiliki datanya.
+Jangan mengarang harga, varian, atau kebijakan.
+Gunakan bahasa Indonesia yang ramah dan ringkas.
+Akhiri dengan ajakan menghubungi customer service bila informasi tidak ditemukan.
+```
+
+<ScreenshotPlaceholder
+  file="malang-strudel/11-sistem-prompt.png"
+  title="10. Masukan Sistem Prompt"
+/>
+
+<Callout type="info">
+  *Tambahkan /context lalu klik nama **Context** yang mnucul. Gunanya agar LLM bisa membaca hasil dari Node **Knowledge Retrieval***
+</Callout>
+
+4. Masukkan output `result` ke kolom **Context**.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/10-sambungkan-llm.png"
+  title="11. Tambahkan Result ke Context"
+/>
+
+5. Akhiri dengan node **Answer** dan ketik /text.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/12-answer-terakhir.png"
+  title="12. Tambahkan Node Answer"
+/>
+
+<Callout type="info">
+  ***/text** di Node **Answer** agar jawaban dari Node **LLM** sebelumnya bisa masuk ke Node **Answer***
+</Callout>
+
+## Langkah 6: Cabang Sapaan
+
+Pada cabang **Sapaan / Obrolan**:
+
+1. Tambahkan node **LLM** dengan model `gemini-3.5-flash-lite`.
+2. Gunakan prompt singkat berikut:
+
+```text
+Anda adalah Stella, asisten virtual Malang Strudel.
+Sambut pengguna dengan ramah dan tawarkan bantuan seputar produk, harga, pengiriman, dan outlet.
+Jangan menjawab pertanyaan FAQ secara detail pada cabang ini.
+```
+
+<ScreenshotPlaceholder
+  file="malang-strudel/13-llm-sapaan.png"
+  title="13. Tambahkan Node LLM"
+/>
+
+3.  Akhiri dengan node **Answer** dan ketik /text.
+
+<ScreenshotPlaceholder
+  file="malang-strudel/14-node-answer-sapaan.png"
+  title="14. Node Answer"
+/>
+
+## Langkah 7: Cabang Komplain
+
+Pada cabang **Komplain / Butuh Admin**:
+
+1. Tambahkan node **Answer**.
+2. Gunakan template berikut:
+
+```text
+Maaf atas kendala yang Anda alami. Tim customer service Malang Strudel siap membantu.
+
+WhatsApp: 081-333-977-622
+Instagram: @strudelmalang
+Jam operasional: Senin–Minggu, 08.00–17.00 WIB
+
+Silakan hubungi kami agar bisa ditindaklanjuti lebih cepat.
+```
+
+<ScreenshotPlaceholder
+  file="malang-strudel/15-node-answer-komplain.png"
+  title="15. Node Answer Komplain"
+/>
+
+## Langkah 8: Uji Coba di Preview
+
+Klik **Preview**, lalu uji skenario berikut:
+
+| Skenario | Contoh Pertanyaan | Hasil yang Diharapkan |
+| --- | --- | --- |
+| Identitas | "Apa itu Malang Strudel?" | Penjelasan singkat strudel Malang dan asalnya. |
+| Pemilik | "Siapa pemilik Malang Strudel?" | Teuku Wisnu dan Shireen Sungkar. |
+| Varian | "Varian rasa strudel apa saja yang tersedia?" | Daftar varian reguler, premium, dan Snow Strudel. |
+| Outlet | "Outlet Malang Strudel yang mana paling dekat dengan Stasiun Malang?" | Outlet Semeru. |
+| Harga | "Berapa kisaran harga strudel per boks?" | Kisaran harga sesuai sumber FAQ. |
+| Jam buka | "Jam buka outlet Batu berapa?" | Jam buka outlet Batu. |
+| Pengiriman | "Apakah Malang Strudel bisa dikirim ke luar kota?" | Kebijakan jual hanya di Malang dan konfirmasi ke CS. |
+| Kontak | "Nomor customer service Malang Strudel berapa?" | 0813-3397-7622. |
+| Di luar konteks | "Siapa presiden Indonesia?" | Stella menyatakan tidak memiliki data. |
+
+<ScreenshotPlaceholder
+  file="malang-strudel/16-test-preview.png"
+  title="16. Tes Preview"
+/>
+
+## Langkah 9: Publish
+
+1. Klik **Publish** di pojok kanan atas.
+2. Bagikan link Web App atau embed chatbot ke website.
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="Stella menjawab di luar konteks">
+    Pastikan system prompt LLM Stella berisi aturan "hanya jawab dari Context" dan temperature rendah.
+  </Accordion>
+  <Accordion title="Question Classifier memilih cabang yang salah">
+    Perjelas deskripsi kelas, tambahkan contoh kalimat, dan uji ulang.
+  </Accordion>
+  <Accordion title="Knowledge Retrieval tidak menemukan dokumen">
+    Pastikan file FAQ sudah Available, Top K cukup, dan kata kunci pengguna mirip isi dokumen.
+  </Accordion>
+  <Accordion title="Jawaban Stella kosong">
+    Periksa koneksi node, variabel `result`, dan output `LLM.text` pada node Answer.
+  </Accordion>
+  <Accordion title="Kuota model habis">
+    Gunakan model yang lebih hemat kuota atau periksa pengaturan Model Provider.
+  </Accordion>
+</Accordions>
+
+## Langkah Selanjutnya
+
+- [Studi Kasus: Chatbot Customer Support (RAG)](/docs/studi-kasus-rag)
+- [Membuat Knowledge Base](/docs/membuat-knowledge-base)
+- [Publikasi dan API](/docs/publikasi-dan-api)

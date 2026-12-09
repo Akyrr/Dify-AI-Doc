@@ -14,7 +14,7 @@ interface ZoomableImageProps {
 }
 
 const MIN_SCALE = 1;
-const MAX_SCALE = 3;
+const MAX_SCALE = 8;
 
 export function ZoomableImage({
   src,

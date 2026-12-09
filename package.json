@@ -3,10 +3,10 @@
   "version": "0.0.70",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "start": "next start",
-    "types:check": "next typegen && tsc --noEmit"
+    "build": "node --max-old-space-size=1024 node_modules/next/dist/bin/next build",
+    "dev": "node --max-old-space-size=1024 node_modules/next/dist/bin/next dev",
+    "start": "node --max-old-space-size=1024 node_modules/next/dist/bin/next start",
+    "types:check": "node --max-old-space-size=1024 node_modules/next/dist/bin/next typegen && node --max-old-space-size=1024 node_modules/typescript/bin/tsc --noEmit"
   },
   "dependencies": {
     "cn": "^0.5.2",
