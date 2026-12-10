@@ -1,5 +1,187 @@
 ---
-title: "Studi Kasus Agent"
-description: "Tutorial langkah demi langkah membangun AI Agent '. . .' "
+title: "Studi Kasus: Customer Service Bluder Cokro"
+description: "Tutorial langkah demi langkah membangun AI Agent Bluder Cokro CS"
 icon: Bot
 ---
+
+Di tutorial praktik ini, Anda akan membangun **AI Agent** bernama **Bluder Cokro CS** yang berperan sebagai customer service toko roti Bluder Cokro. Agent ini menjawab pertanyaan pelanggan berdasarkan Knowledge Base Bluder Cokro dan menyusun jawaban sesuai standar layanan mitra.
+
+## Konsep AI Agent
+
+Tutorial sebelumnya (Malang Strudel) menggunakan **Chatflow** dengan alur yang tetap dan ditentukan sebelumnya. AI Agent di sini lebih fleksibel: Anda memberikan **sistem prompt** yang mengatur perilaku agent, lalu agent menentukan sendiri tools dan urutan langkah yang relevan untuk menjawab setiap pertanyaan pelanggan.
+
+### Manfaat Menggunakan AI Agent
+
+Dengan menggunakan AI Agent, Anda mendapatkan beberapa keuntungan dibandingkan Chatflow alur tetap:
+
+- **Fleksibel**, Agent menentukan sendiri urutan langkah yang relevan, tidak terikat pada alur yang sudah dirancang sebelumnya.
+- **Menggunakan Tools**,  Agent dapat menggunakan berbagai tools misalnya Knowledge Base, pencarian, API eksternal sesuai kebutuhan untuk menjawab pertanyaan.
+- **Mengakomodasi Variasi Pertanyaan**,  Pelanggan bisa menanyakan hal yang sama dengan cara berbeda, dan agent tetap mampu memberikan jawaban yang relevan.
+- **Dapat Dikembangkan**, Anda bisa menambahkan tools dan fitur baru ke agent tanpa harus merancang ulang seluruh alur percakapan dari nol.
+
+## Prasyarat
+
+- Akun Dify yang sudah aktif.
+- File Knowledge Base Bluder Cokro: [v6_bluder_knowladgebase.txt](/documents/bluder-cokro/v6_bluder_knowladgebase.txt).
+- Sistem prompt untuk agent Belva: [sistem_prompt_bluder_cokro.txt](/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt).
+
+## Langkah 1: Upload Knowledge Base Bluder Cokro
+
+1. Buka menu **Knowledge**.
+2. Klik tombol untuk menambahkan Knowledge Base baru, lalu unggah file `v6_bluder_knowladgebase.txt`.
+4. Pilih mode pencarian **Hybrid Search**.
+5. Klik **Save**.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/1-status-knowledge.png"
+     title="1. Save dan Status Aktif"
+   />
+
+<Callout type="info">
+  pastikan status knowledge basenya aktif
+</Callout>
+
+Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base).
+
+## Langkah 2: Membuat AI
+
+1. Buka tab **Agents** di sebelah kiri.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/2-pilih-agent.png"
+     title="2. Buka Tab Agents"
+   />
+
+2. Klik **Create from Blank**.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/3-klik-create-from-blank.png"
+     title="3. Create from Blank"
+   />
+
+3. Beri nama `Bluder Cokro CS`.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/4-beri-nama.png"
+     title="4. Beri Nama AI"
+   />
+
+  <Callout type="info">
+    (Opsional) Isi Role dengan `Customer Service`, lalu klik **Create**
+  </Callout>
+
+## Langkah 3: Membangun AI
+
+1. Pilih model `Gemini 3.5 Flash`.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/5-pilih-gemini.png"
+     title="5. Pilih Model Gemini"
+   />
+
+    <Callout type="info">
+      Anda bisa menggunakan model AI lain, tetapi disini selalu menggunakan model yang rendah untuk menghemat token AI.
+    </Callout>
+
+2. Masukkan sistem prompt. Isi sistem prompt lengkap dapat dilihat di [sistem_prompt_bluder_cokro.txt](/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt).
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/6-masukan-sistem-prompt.png"
+     title="6. Masukkan Sistem Prompt"
+   />
+
+    <Callout type="info">
+      Mungkin Anda bertanya-tanya kenapa ada kode-kode di sistem promptnya. Itu adalah API Tools, akan kita bahas di tutorial selanjutnya "Menyambungkan AI ke Nobox.ai".
+    </Callout>
+
+3. Tambahkan Knowledge Base `v6_bluder_knowladgebase`.
+
+   <ScreenshotCarousel
+    items={[
+      { file: 'bluder-cokro/7-tambahkan-knowledge.png', title:'7. Tambahkan Knowledge' },
+      { file: 'bluder-cokro/8-tambahkan-knowledge2.png', title:'8. Tambahkan Knowledge' }
+    ]}
+   />
+
+4. Klik **Publish Update**, lalu coba tes di tab **Preview**.
+
+   <ScreenshotCarousel
+    items={[
+      { file: 'bluder-cokro/9-klik-publish.png', title:'9. Publish Update' },
+      { file: 'bluder-cokro/10-tes-preview.png', title:'10. Preview AI' }
+    ]}
+   />
+
+## Langkah 4: Fitur Opsional
+
+Di pojok kanan atas ada **Chat Features** yang berisi beberapa fitur yang bisa diaktifkan:
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/11-chat-features.png"
+     title="11. Chat Features"
+   />
+
+1. **Conversation Opener**.
+    
+    Pesan awal AI ketika pengguna memulai chat. Juga bisa di tambahkan **Opening Question** untuk membantu pengguna melanjutkan percakapan.
+
+    <ScreenshotCarousel
+      items={[
+        {file: 'bluder-cokro/12-konfigurasi-conversation-opener.png', title: '12. Konfigurasi Conversation Opener'},
+        {file: 'bluder-cokro/13-preview-conversation-opener.png', title: '13. Preview Conversation Opener'}
+      ]}
+    />
+
+2. **Follow-up**.
+
+    Tindaklanjutan dari aktivitas AI. Secara default Dify akan mengatur follow up berdasarkan sistem prompt, atau bisa Anda kustom sendiri untuk follow up nya.
+
+    <ScreenshotPlaceholder
+      file="bluder-cokro/14-konfigurasi-follow-up.png"
+      title="14. Konfigurasi Follow Up"
+    />  
+
+3. **File Upload**.
+
+    Agar pengguna dapat mengunggah file (foto, audio, video, dokumen, lainnya) ke percakapan AI. Bisa di atur sumber file hanya dari local, url, atau keduanya. Bisa di atur maksimal file yang diunggah. Juga tipe file yang diperbolehkan.
+
+    <ScreenshotCarousel
+      items={[
+        { file: 'bluder-cokro/15-konfigurasi-file-upload.png', title: '15. Konfigurasi File Opener' },
+        { file: 'bluder-cokro/16-preview-file-upload.png', title: '16. Preview File Upload' }
+      ]}
+    />
+
+4. **Citations and Attributions**.
+
+    menunjukkan sumber jawaban dari Knowledge Base.
+
+5. **Show Thinking**
+
+    menampilkan proses berpikir AI Agent.
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="Jawaban agent berasal dari asumsi, bukan dari KB">
+    Sistem prompt Belva melarang menjawab dari asumsi sendiri. Pastikan Knowledge Base sudah ditambahkan ke agent dan instruksi "Panggil Knowledge Base dulu dan jadikan acuan jawaban" sudah diterapkan.
+  </Accordion>
+  <Accordion title="Kode-kode di sistem prompt tidak berfungsi">
+    Kode dalam sistem prompt adalah API Tools untuk tools eksternal (Nobox.ai). Fitur ini akan dijelaskan di tutorial selanjutnya "Menyambungkan AI ke Nobox.ai".
+  </Accordion>
+  <Accordion title="Agent menjawab dalam bahasa yang berbeda">
+    Pastikan agent selalu membalas dalam bahasa yang sama dengan pesan terakhir pengguna, sesuai sistem prompt.
+  </Accordion>
+  <Accordion title="Kuota model habis cepat">
+    Gunakan model yang lebih hemat kuota seperti `Gemini 3.5 Flash` dan hindari percakapan terlalu panjang tanpa jeda.
+  </Accordion>
+  <Accordion title="AI gagal menjawab">
+    Ulangi lagi respon AI nya atau gunakan model AI lain atau provider lain.
+  </Accordion>
+</Accordions>
+
+## Langkah Selanjutnya
+
+Sistem prompt agent Bluder Cokro menggunakan API Tools untuk menangani pesanan, zona, dan pengiriman. Pelajari cara menyambungkan AI ke layanan eksternal di tutorial berikutnya:
+
+- [Menyambungkan AI ke Nobox.ai](/docs/menyambungkan-ke-nobox)

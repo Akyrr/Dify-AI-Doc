@@ -1,0 +1,59 @@
+Studi Kasus: Customer Service Bluder Cokro
+
+Konsep dify Agent
+Bedanya dari Chatflow AI sebelumnya
+
+step by step tutorial
+
+Langkah 1: Upload Knowledge Base Bluder cokro
+1. Buka Knowledge
+2. Upload Knowledge "v6_bluder_knowledgebase.txt"
+3. Gunakan hybrid search
+4. Save
+<screenshoot>
+info: pastikan status knowledge basenya aktif
+
+Langkah 2: Membuat AI
+1. Buka Agents di tab kiri
+<screenshoot>
+2. Create from blank
+<screenshoot>
+3. Beri nama "Bluder Cokro CS"
+4. Role (opsional) isi "Customer Service", lalu klik Create
+<screenshoot>
+
+Langkah 3: Membangun AI
+1. Model pilih `Gemini 3.5 Flash`
+<screenshoot>
+info: Tentunya kalian bisa pakai model AI lain. Tapi disini selalu menggunakan model yang rendah untuk menghemat token AI 
+2. Masukan sistem prompt
+`sistem prompt. . . `
+<screenshoot>
+info: Mungkin Anda bertanya-tanya kenapa ada kode-kode di sistem promptnya. Itu adalah API Tools, akan kita bahas di tutorial selanjutnya "Menyambungkan AI ke Nobox.ai"
+3. Tambahkan knowledge "v6_bluder_knowledgebase"
+<screenshoot>
+4. Publish Update lalu coba tes di tab Preview
+<screenshoot>
+
+Langkah 4: Fitur Opsional
+Di pojok kanan atas ada Chat Features berisi beberapa fitur yang bisa diaktifkan:
+- Conversation Opener
+- Follow-up
+- File Upload
+- Citations and Attributions
+- Show Thinking
+<screenshoot>
+
+1. Conversation Opener
+penjelasan dan konfigurasi conversation opener
+<screenshoot>
+2. Follow-up
+penjelasan dna konfigurasi Folow-up
+<screenshoot>
+3. File Upload
+penjelasan dan konfiurasi File Upload
+<screenshoot>
+4. Citations and Attributions
+penjelasan Citations and Attributions
+5. Show Thinking
+penjelasan Show Thinking
