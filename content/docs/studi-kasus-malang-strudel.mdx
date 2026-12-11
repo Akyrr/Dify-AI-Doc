@@ -42,10 +42,10 @@ Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Ste
 4. Pilih **Hybrid Search**, aktifkan **Rerank**, lalu klik **Save & Process**.
 5. Pastikan status dokumen menjadi **Available**.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/1-knowledgebase.png"
-  title="1. Knowledge Base FAQ Malang Strudel"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/1-knowledgebase.png"
+     title="1. Knowledge Base FAQ Malang Strudel"
+   />
 
 Untuk detail langkah, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base).
 
@@ -55,10 +55,10 @@ Untuk detail langkah, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-bas
 2. Pilih **Chatflow**.
 3. Beri nama `Stella – AI FAQ Malang Strudel`.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/2-nama-chatflow.png"
-  title="2. Membuat Chatflow Baru"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/2-nama-chatflow.png"
+     title="2. Membuat Chatflow Baru"
+   />
 
 ## Langkah 3: Node Start
 
@@ -75,28 +75,28 @@ Node **Start** otomatis menyediakan variabel `sys.query` yang berisi pertanyaan 
 2. Pilih model `gemini-3.5-flash-lite`.
 3. Buat tiga kelas:
 
-| Kelas | Deskripsi | Contoh Kalimat |
-| --- | --- | --- |
-| FAQ Produk & Layanan | Pertanyaan tentang produk, harga, pengiriman, outlet, dan layanan. | "Varian strudel apa yang tersedia?" |
-| Sapaan / Obrolan | Ucapan halo, terima kasih, atau obrolan ringan. | "Halo Stella" |
-| Komplain / Butuh Admin | Keluhan, masalah pesanan, atau permintaan bantuan staf. | "Pesanan saya belum sampai" |
+   | Kelas | Deskripsi | Contoh Kalimat |
+   | --- | --- | --- |
+   | FAQ Produk & Layanan | Pertanyaan tentang produk, harga, pengiriman, outlet, dan layanan. | "Varian strudel apa yang tersedia?" |
+   | Sapaan / Obrolan | Ucapan halo, terima kasih, atau obrolan ringan. | "Halo Stella" |
+   | Komplain / Butuh Admin | Keluhan, masalah pesanan, atau permintaan bantuan staf. | "Pesanan saya belum sampai" |
 
-<ScreenshotCarousel
-  items={[
-    { file: 'malang-strudel/4.tanda-plus.png', title: '4. Arahkan ke Start Node' },
-    { file: 'malang-strudel/5.pilih-question.png', title: '5. Pilih Question Classifier' },
-    { file: 'malang-strudel/6.isi-classifier.png', title: '6. Isi Classifier' }
-  ]}
-/>
+   <ScreenshotCarousel
+     items={[
+       { file: 'malang-strudel/4.tanda-plus.png', title: '4. Arahkan ke Start Node' },
+       { file: 'malang-strudel/5.pilih-question.png', title: '5. Pilih Question Classifier' },
+       { file: 'malang-strudel/6.isi-classifier.png', title: '6. Isi Classifier' }
+     ]}
+   />
 
-<Callout type="info">
-  *Untuk 2 Node default bisa kalian hapus dengan klik 3 titik di Nodenya, lalu klik **Delete** atau klik Nodenya lalu klik **Delete** di keyboard*
-</Callout>
+   <Callout type="info">
+     *Untuk 2 Node default bisa kalian hapus dengan klik 3 titik di Nodenya, lalu klik **Delete** atau klik Nodenya lalu klik **Delete** di keyboard*
+   </Callout>
 
-<ScreenshotPlaceholder
-  file="malang-strudel/7.hapus-node.png"
-  title="7. Hapus node"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/7.hapus-node.png"
+     title="7. Hapus node"
+   />
 
 ## Langkah 5: Cabang FAQ
 
@@ -104,55 +104,55 @@ Pada cabang **FAQ Produk & Layanan**:
 
 1. Tambahkan node **Knowledge Retrieval** dan klik tanda plus di **Knowledge Base**.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/8-tambah-retrieval.png"
-  title="Tambah Node Knowledge Retrieval"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/8-tambah-retrieval.png"
+     title="8. Tambah Node Knowledge Retrieval"
+   />
 
 2. Pilih Knowledge Base `FAQ Malang Strudel`.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/9-pilih-knowledge.png"
-  title="9. Pilih Knowledge Base"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/9-pilih-knowledge.png"
+     title="9. Pilih Knowledge Base"
+   />
 
 3. Hubungkan ke node **LLM** dan ubah model nya ke `gemini-3.5-flash-lite` dan sistem prompt berikut:.
 
-```text
-Anda adalah Stella, asisten virtual Malang Strudel.
-Jawab pertanyaan pengguna hanya berdasarkan Context yang diberikan.
-Jika informasi tidak tersedia di Context, katakan dengan jujur bahwa Anda belum memiliki datanya.
-Jangan mengarang harga, varian, atau kebijakan.
-Gunakan bahasa Indonesia yang ramah dan ringkas.
-Akhiri dengan ajakan menghubungi customer service bila informasi tidak ditemukan.
-```
+   ```text
+   Anda adalah Stella, asisten virtual Malang Strudel.
+   Jawab pertanyaan pengguna hanya berdasarkan Context yang diberikan.
+   Jika informasi tidak tersedia di Context, katakan dengan jujur bahwa Anda belum memiliki datanya.
+   Jangan mengarang harga, varian, atau kebijakan.
+   Gunakan bahasa Indonesia yang ramah dan ringkas.
+   Akhiri dengan ajakan menghubungi customer service bila informasi tidak ditemukan.
+   ```
 
-<ScreenshotPlaceholder
-  file="malang-strudel/11-sistem-prompt.png"
-  title="10. Masukan Sistem Prompt"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/11-sistem-prompt.png"
+     title="10. Masukan Sistem Prompt"
+   />
 
-<Callout type="info">
-  *Tambahkan /context lalu klik nama **Context** yang mnucul. Gunanya agar LLM bisa membaca hasil dari Node **Knowledge Retrieval***
-</Callout>
+   <Callout type="info">
+     *Tambahkan /context lalu klik nama **Context** yang mnucul. Gunanya agar LLM bisa membaca hasil dari Node **Knowledge Retrieval***
+   </Callout>
 
 4. Masukkan output `result` ke kolom **Context**.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/10-sambungkan-llm.png"
-  title="11. Tambahkan Result ke Context"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/10-sambungkan-llm.png"
+     title="11. Tambahkan Result ke Context"
+   />
 
 5. Akhiri dengan node **Answer** dan ketik /text.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/12-answer-terakhir.png"
-  title="12. Tambahkan Node Answer"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/12-answer-terakhir.png"
+     title="12. Tambahkan Node Answer"
+   />
 
-<Callout type="info">
-  ***/text** di Node **Answer** agar jawaban dari Node **LLM** sebelumnya bisa masuk ke Node **Answer***
-</Callout>
+   <Callout type="info">
+     ***/text** di Node **Answer** agar jawaban dari Node **LLM** sebelumnya bisa masuk ke Node **Answer***
+   </Callout>
 
 ## Langkah 6: Cabang Sapaan
 
@@ -161,23 +161,23 @@ Pada cabang **Sapaan / Obrolan**:
 1. Tambahkan node **LLM** dengan model `gemini-3.5-flash-lite`.
 2. Gunakan prompt singkat berikut:
 
-```text
-Anda adalah Stella, asisten virtual Malang Strudel.
-Sambut pengguna dengan ramah dan tawarkan bantuan seputar produk, harga, pengiriman, dan outlet.
-Jangan menjawab pertanyaan FAQ secara detail pada cabang ini.
-```
+   ```text
+   Anda adalah Stella, asisten virtual Malang Strudel.
+   Sambut pengguna dengan ramah dan tawarkan bantuan seputar produk, harga, pengiriman, dan outlet.
+   Jangan menjawab pertanyaan FAQ secara detail pada cabang ini.
+   ```
 
-<ScreenshotPlaceholder
-  file="malang-strudel/13-llm-sapaan.png"
-  title="13. Tambahkan Node LLM"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/13-llm-sapaan.png"
+     title="13. Tambahkan Node LLM"
+   />
 
-3.  Akhiri dengan node **Answer** dan ketik /text.
+3. Akhiri dengan node **Answer** dan ketik /text.
 
-<ScreenshotPlaceholder
-  file="malang-strudel/14-node-answer-sapaan.png"
-  title="14. Node Answer"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/14-node-answer-sapaan.png"
+     title="14. Node Answer"
+   />
 
 ## Langkah 7: Cabang Komplain
 
@@ -186,20 +186,20 @@ Pada cabang **Komplain / Butuh Admin**:
 1. Tambahkan node **Answer**.
 2. Gunakan template berikut:
 
-```text
-Maaf atas kendala yang Anda alami. Tim customer service Malang Strudel siap membantu.
+   ```text
+   Maaf atas kendala yang Anda alami. Tim customer service Malang Strudel siap membantu.
 
-WhatsApp: 081-333-977-622
-Instagram: @strudelmalang
-Jam operasional: Senin–Minggu, 08.00–17.00 WIB
+   WhatsApp: 081-333-977-622
+   Instagram: @strudelmalang
+   Jam operasional: Senin–Minggu, 08.00–17.00 WIB
 
-Silakan hubungi kami agar bisa ditindaklanjuti lebih cepat.
-```
+   Silakan hubungi kami agar bisa ditindaklanjuti lebih cepat.
+   ```
 
-<ScreenshotPlaceholder
-  file="malang-strudel/15-node-answer-komplain.png"
-  title="15. Node Answer Komplain"
-/>
+   <ScreenshotPlaceholder
+     file="malang-strudel/15-node-answer-komplain.png"
+     title="15. Node Answer Komplain"
+   />
 
 ## Langkah 8: Uji Coba di Preview
 

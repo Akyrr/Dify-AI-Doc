@@ -15,8 +15,8 @@ Tutorial sebelumnya (Malang Strudel) menggunakan **Chatflow** dengan alur yang t
 Dengan menggunakan AI Agent, Anda mendapatkan beberapa keuntungan dibandingkan Chatflow alur tetap:
 
 - **Fleksibel**, Agent menentukan sendiri urutan langkah yang relevan, tidak terikat pada alur yang sudah dirancang sebelumnya.
-- **Menggunakan Tools**,  Agent dapat menggunakan berbagai tools misalnya Knowledge Base, pencarian, API eksternal sesuai kebutuhan untuk menjawab pertanyaan.
-- **Mengakomodasi Variasi Pertanyaan**,  Pelanggan bisa menanyakan hal yang sama dengan cara berbeda, dan agent tetap mampu memberikan jawaban yang relevan.
+- **Menggunakan Tools**, Agent dapat menggunakan berbagai tools misalnya Knowledge Base, pencarian, API eksternal sesuai kebutuhan untuk menjawab pertanyaan.
+- **Mengakomodasi Variasi Pertanyaan**, Pelanggan bisa menanyakan hal yang sama dengan cara berbeda, dan agent tetap mampu memberikan jawaban yang relevan.
 - **Dapat Dikembangkan**, Anda bisa menambahkan tools dan fitur baru ke agent tanpa harus merancang ulang seluruh alur percakapan dari nol.
 
 ## Prasyarat
@@ -29,17 +29,17 @@ Dengan menggunakan AI Agent, Anda mendapatkan beberapa keuntungan dibandingkan C
 
 1. Buka menu **Knowledge**.
 2. Klik tombol untuk menambahkan Knowledge Base baru, lalu unggah file `v6_bluder_knowladgebase.txt`.
-4. Pilih mode pencarian **Hybrid Search**.
-5. Klik **Save**.
+3. Pilih mode pencarian **Hybrid Search**.
+4. Klik **Save**.
 
    <ScreenshotPlaceholder
      file="bluder-cokro/1-status-knowledge.png"
      title="1. Save dan Status Aktif"
    />
 
-    <Callout type="info">
-      pastikan status knowledge basenya aktif
-    </Callout>
+   <Callout type="info">
+     pastikan status knowledge basenya aktif
+   </Callout>
 
 Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base).
 
@@ -66,9 +66,9 @@ Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/m
      title="4. Beri Nama AI"
    />
 
-    <Callout type="info">
-      (Opsional) Isi Role dengan `Customer Service`, lalu klik **Create**
-    </Callout>
+   <Callout type="info">
+     (Opsional) Isi Role dengan `Customer Service`, lalu klik **Create**
+   </Callout>
 
 ## Langkah 3: Membangun AI
 
@@ -79,9 +79,9 @@ Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/m
      title="5. Pilih Model Gemini"
    />
 
-    <Callout type="info">
-      Anda bisa menggunakan model AI lain, tetapi disini selalu menggunakan model yang rendah untuk menghemat token AI.
-    </Callout>
+   <Callout type="info">
+     Anda bisa menggunakan model AI lain, tetapi disini selalu menggunakan model yang rendah untuk menghemat token AI.
+   </Callout>
 
 2. Masukkan sistem prompt. Isi sistem prompt lengkap dapat dilihat di [sistem_prompt_bluder_cokro.txt](/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt).
 
@@ -90,75 +90,75 @@ Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/m
      title="6. Masukkan Sistem Prompt"
    />
 
-    <Callout type="info">
-      Mungkin Anda bertanya-tanya kenapa ada kode-kode di sistem promptnya. Itu adalah API Tools, akan kita bahas di tutorial selanjutnya "Menyambungkan AI ke Nobox.ai".
-    </Callout>
+   <Callout type="info">
+     Mungkin Anda bertanya-tanya kenapa ada kode-kode di sistem promptnya. Itu adalah API Tools, akan kita bahas di tutorial selanjutnya "Menyambungkan AI ke Nobox.ai".
+   </Callout>
 
 3. Tambahkan Knowledge Base `v6_bluder_knowladgebase`.
 
    <ScreenshotCarousel
-    items={[
-      { file: 'bluder-cokro/7-tambahkan-knowledge.png', title:'7. Tambahkan Knowledge' },
-      { file: 'bluder-cokro/8-tambahkan-knowledge2.png', title:'8. Tambahkan Knowledge' }
-    ]}
+     items={[
+       { file: 'bluder-cokro/7-tambahkan-knowledge.png', title: '7. Tambahkan Knowledge' },
+       { file: 'bluder-cokro/8-tambahkan-knowledge2.png', title: '8. Tambahkan Knowledge' }
+     ]}
    />
 
 4. Klik **Publish Update**, lalu coba tes di tab **Preview**.
 
    <ScreenshotCarousel
-    items={[
-      { file: 'bluder-cokro/9-klik-publish.png', title:'9. Publish Update' },
-      { file: 'bluder-cokro/10-tes-preview.png', title:'10. Preview AI' }
-    ]}
+     items={[
+       { file: 'bluder-cokro/9-klik-publish.png', title: '9. Publish Update' },
+       { file: 'bluder-cokro/10-tes-preview.png', title: '10. Preview AI' }
+     ]}
    />
 
 ## Langkah 4: Fitur Opsional
 
 Di pojok kanan atas ada **Chat Features** yang berisi beberapa fitur yang bisa diaktifkan:
 
-   <ScreenshotPlaceholder
-     file="bluder-cokro/11-chat-features.png"
-     title="11. Chat Features"
-   />
+<ScreenshotPlaceholder
+  file="bluder-cokro/11-chat-features.png"
+  title="11. Chat Features"
+/>
 
 1. **Conversation Opener**.
-    
-    Pesan awal AI ketika pengguna memulai chat. Juga bisa di tambahkan **Opening Question** untuk membantu pengguna melanjutkan percakapan.
 
-    <ScreenshotCarousel
-      items={[
-        {file: 'bluder-cokro/12-konfigurasi-conversation-opener.png', title: '12. Konfigurasi Conversation Opener'},
-        {file: 'bluder-cokro/13-preview-conversation-opener.png', title: '13. Preview Conversation Opener'}
-      ]}
-    />
+   Pesan awal AI ketika pengguna memulai chat. Juga bisa di tambahkan **Opening Question** untuk membantu pengguna melanjutkan percakapan.
+
+   <ScreenshotCarousel
+     items={[
+       { file: 'bluder-cokro/12-konfigurasi-conversation-opener.png', title: '12. Konfigurasi Conversation Opener' },
+       { file: 'bluder-cokro/13-preview-conversation-opener.png', title: '13. Preview Conversation Opener' }
+     ]}
+   />
 
 2. **Follow-up**.
 
-    Tindaklanjutan dari aktivitas AI. Secara default Dify akan mengatur follow up berdasarkan sistem prompt, atau bisa Anda kustom sendiri untuk follow up nya.
+   Tindaklanjutan dari aktivitas AI. Secara default Dify akan mengatur follow up berdasarkan sistem prompt, atau bisa Anda kustom sendiri untuk follow up nya.
 
-    <ScreenshotPlaceholder
-      file="bluder-cokro/14-konfigurasi-follow-up.png"
-      title="14. Konfigurasi Follow Up"
-    />  
+   <ScreenshotPlaceholder
+     file="bluder-cokro/14-konfigurasi-follow-up.png"
+     title="14. Konfigurasi Follow Up"
+   />
 
 3. **File Upload**.
 
-    Agar pengguna dapat mengunggah file (foto, audio, video, dokumen, lainnya) ke percakapan AI. Bisa di atur sumber file hanya dari local, url, atau keduanya. Bisa di atur maksimal file yang diunggah. Juga tipe file yang diperbolehkan.
+   Agar pengguna dapat mengunggah file (foto, audio, video, dokumen, lainnya) ke percakapan AI. Bisa di atur sumber file hanya dari local, url, atau keduanya. Bisa di atur maksimal file yang diunggah. Juga tipe file yang diperbolehkan.
 
-    <ScreenshotCarousel
-      items={[
-        { file: 'bluder-cokro/15-konfigurasi-file-upload.png', title: '15. Konfigurasi File Opener' },
-        { file: 'bluder-cokro/16-preview-file-upload.png', title: '16. Preview File Upload' }
-      ]}
-    />
+   <ScreenshotCarousel
+     items={[
+       { file: 'bluder-cokro/15-konfigurasi-file-upload.png', title: '15. Konfigurasi File Opener' },
+       { file: 'bluder-cokro/16-preview-file-upload.png', title: '16. Preview File Upload' }
+     ]}
+   />
 
 4. **Citations and Attributions**.
 
-    menunjukkan sumber jawaban dari Knowledge Base.
+   menunjukkan sumber jawaban dari Knowledge Base.
 
 5. **Show Thinking**
 
-    menampilkan proses berpikir AI Agent.
+   menampilkan proses berpikir AI Agent.
 
 ## Troubleshooting
 
