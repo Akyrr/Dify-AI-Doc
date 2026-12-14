@@ -7,10 +7,15 @@ manfaat menggunakan Nobox
 penjelasan kita mau bikin apa dan gimana cara kerjanya
 
 Langkah 1: Buat akun Nobox
-1. pergi ke id.nobox.ai dan buat akun menggunakan google
-2. 
+1. Pergi ke id.nobox.ai dan buat akun menggunakan google
+<screenshoot>
+2. Pergi ke gmail untuk mendapatkan link aktivasi akun
+<screenshoot>
+<callout info> check Spam kalau email tidak ada 
+3. Buat tenant
+<screenshoot>
+4. Tunggu tenant Anda di approve oleh admin Nobox
 
-nb: langkah ini ku skip dulu karena terlalu lama untuk aprove approvenya, nanti ku koordinasi lebih lanjut sama mas wili terkait sign up, dan tenant
 
 Langkah 2: Setup Products
 1. Setelah sign up dan membuat Tenant pergi ke menu CRM
@@ -54,9 +59,7 @@ Langkah 4: Membuat Tools
 <screenshoot>
 7. Kolom key beri ganti ke x-api-key
 <screenshoot>
-
 Untuk kolom Value didapatkan di Nobox
-
 8. Klik settings di Nobox
 <screenshoot>
 9. Klik Tenant Profile
@@ -67,6 +70,7 @@ Untuk kolom Value didapatkan di Nobox
 <screenshoot>
 12. Ke AI Bluder Cokro, lalu di bagian tools tambahkan tool Nobox CRM Deal. Lalu publish update
 <screenshoot>
+
 
 Langkah 5: Menyambungkan AI ke Nobox
 Anda sudah membuat produk, membuat kanban deals baru, dan tools. Sekarang kita bisa mulai menyambungkan AI nya ke Nobox
@@ -90,10 +94,25 @@ Kalau Anda lihat di sistem prompt terdapat "boardid" id ini berfungsi sebagai ko
 
 Selamat anda berhasil menyambungkan AI dengan Nobox.
 
+
 Opsional tapi disarankan: Menambahkan produk tag dan kategori
 Untuk produk yang masih sedikit aman saja, tapi kalau produknya banyak dan beda beda kategori akan membuat produk berantakan, disinilah produk kategori dan tag berguna.
 
 1. Pergi ke menu Product Categories
+<screenshoot>
 2. Klik New Product Category
+<screenshoot>
+3. Beri nama "Bluder Cokro", lalu save
+<screenshoot>
+4. Ke Product Tags
+<screenshoot>
+5. Klik New Product tag
+<screenshoot>
+6. Beri nama tag ". . .", lalu save
+<screenshoot>
+7. Ke Products, lalu klik produk yang tadi dibuat
+<screenshoot>
+8. Di kolom Category dan Tags pilih Category dan Tags yang sudah Anda buat, lalu Save
+<screenshoot>
 
 troubleshoot
