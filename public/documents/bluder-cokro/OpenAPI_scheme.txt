@@ -1,0 +1,961 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Nobox CRM AI Integration API",
+    "version": "1.0.0",
+    "description": "Lightweight, token-efficient endpoints for AI integration to manage Deals and Kanban Stages in Nobox CRM."
+  },
+  "servers": [
+    {
+      "url": "https://id.nobox.ai",
+      "description": "Nobox CRM Production Server"
+    }
+  ],
+  "paths": {
+    "/Services/Nobox/Deals/GetStageList": {
+      "post": {
+        "summary": "Get stages based on Board ID",
+        "operationId": "getStageList",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiGetStageListRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiStageDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Deals/GetListDeals": {
+      "post": {
+        "summary": "Get deals by Board ID and Stage ID",
+        "operationId": "getListDeals",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiGetListDealsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiDealDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Deals/SearchContactByPhone": {
+      "post": {
+        "summary": "Search contact ID by phone number (NoHP)",
+        "operationId": "searchContactByPhone",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiSearchContactRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiSearchContactResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Deals/AddDeal": {
+      "post": {
+        "summary": "Add a new deal to a stage",
+        "operationId": "addDeal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiAddDealRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAddDealResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Deals/UpdateDeal": {
+      "post": {
+        "summary": "Update a deal (stage, price, currency, products, contacts, note)",
+        "operationId": "updateDeal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiUpdateDealRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiUpdateDealResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Deals/DeleteDeal": {
+      "post": {
+        "summary": "Delete a deal",
+        "operationId": "deleteDeal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiDeleteDealRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiDeleteDealResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Deals/CalculateShippingByPipeline": {
+      "post": {
+        "summary": "Calculate shipping rates and warehouses for a pipeline and destination",
+        "operationId": "calculateShippingByPipeline",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculateShippingByPipelineRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiShippingRateDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Products/GetListProducts": {
+      "post": {
+        "summary": "Get list of all products, optionally filtered by category or tag name/ID",
+        "operationId": "getListProducts",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiGetListProductsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AiProductDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Services/Nobox/Productdeals/UpdateProductDeal": {
+      "post": {
+        "summary": "Add, update, or remove a product from a deal",
+        "operationId": "updateProductDeal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiUpdateProductDealRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiUpdateProductDealResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AiGetStageListRequest": {
+        "type": "object",
+        "required": [
+          "boardId"
+        ],
+        "properties": {
+          "boardId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the board/pipeline."
+          }
+        }
+      },
+      "AiStageDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AiGetListDealsRequest": {
+        "type": "object",
+        "required": [
+          "boardId",
+          "stageId"
+        ],
+        "properties": {
+          "boardId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stageId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AiDealDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "isDone": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Done status (1 if done, 0/null otherwise)."
+          },
+          "lostReasonId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the lost reason."
+          },
+          "lostReason": {
+            "type": "string",
+            "description": "Lost reason description."
+          },
+          "source": {
+            "type": "string",
+            "description": "Lead/deal source (e.g. Chat, WhatsApp)."
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Priority: 1 (Low), 2 (Medium), 3 (High)."
+          },
+          "note": {
+            "type": "string",
+            "description": "User tracking summary/note."
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiDealProductDto"
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiDealContactDto"
+            }
+          }
+        }
+      },
+      "AiDealProductDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AiDealContactDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "AiAddDealRequest": {
+        "type": "object",
+        "required": [
+          "boardId",
+          "stageId",
+          "name",
+          "price"
+        ],
+        "properties": {
+          "boardId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stageId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string",
+            "default": "Rp"
+          },
+          "isDone": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lostReasonId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lostReason": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer",
+            "description": "1 (Low), 2 (Medium), 3 (High)."
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiAddDealProductDto"
+            }
+          },
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "contactId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "warehouseId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "layanan": {
+            "type": "string"
+          },
+          "shippingCost": {
+            "type": "number",
+            "format": "double"
+          },
+          "country": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "state": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "city": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "description": "Concise user tracking summary/note (e.g. 'User beli 3 item, masih dalam negosiasi')."
+          }
+        }
+      },
+      "AiAddDealProductDto": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AiAddDealResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "stageId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stageName": {
+            "type": "string"
+          },
+          "isDone": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "midtransToken": {
+            "type": "string"
+          },
+          "midtransRedirectUrl": {
+            "type": "string"
+          },
+          "paymentName": {
+            "type": "string"
+          },
+          "paymentInstruction": {
+            "type": "string"
+          }
+        }
+      },
+      "AiUpdateDealRequest": {
+        "type": "object",
+        "required": [
+          "dealId"
+        ],
+        "properties": {
+          "dealId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stageId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optional: stage/pipeline type ID to move the deal to."
+          },
+          "name": {
+            "type": "string",
+            "description": "Optional: updated deal name."
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "description": "Optional: updated deal price."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Optional: updated currency code."
+          },
+          "isDone": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional: updated done status (1 = done, 0 = active)."
+          },
+          "lostReasonId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optional: updated lost reason ID."
+          },
+          "lostReason": {
+            "type": "string",
+            "description": "Optional: updated lost reason text."
+          },
+          "source": {
+            "type": "string",
+            "description": "Optional: updated lead/deal source."
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Optional: updated priority. 1 (Low), 2 (Medium), 3 (High)."
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiAddDealProductDto"
+            },
+            "description": "Optional: updated list of products."
+          },
+          "contactIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Optional: updated list of contact IDs."
+          },
+          "contactId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optional: updated contact ID."
+          },
+          "paymentMethod": {
+            "type": "string",
+            "description": "Optional: Payment method used (e.g. Cash, Cheque, Credit Card, Debit Card, Transfer). Creating a payment method or attachment will auto-insert a Transaction."
+          },
+          "paymentAttachment": {
+            "type": "string",
+            "description": "Optional: Uploaded proof of payment file path/URL. Creating a payment method or attachment will auto-insert a Transaction."
+          },
+          "paymentAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Optional: Amount of the transaction. If omitted, defaults to the deal's price."
+          },
+          "paymentDesc": {
+            "type": "string",
+            "description": "Optional: Description/note for the transaction. If omitted, defaults to 'Pembayaran untuk Deal [Name]'."
+          },
+          "paymentReference": {
+            "type": "string",
+            "description": "Optional: Reference number/notes for the payment."
+          },
+          "paymentDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Optional: Transaction date. Defaults to current date-time."
+          },
+          "warehouseId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "layanan": {
+            "type": "string"
+          },
+          "shippingCost": {
+            "type": "number",
+            "format": "double"
+          },
+          "country": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "state": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "city": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "description": "Optional: updated user tracking summary/note (e.g. 'User beli 3 item, masih dalam negosiasi')."
+          }
+        }
+      },
+      "AiUpdateDealResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "dealId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "stageId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stageName": {
+            "type": "string"
+          },
+          "isDone": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lostReasonId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lostReason": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "transactionId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the auto-created transaction, if one was created."
+          },
+          "midtransToken": {
+            "type": "string"
+          },
+          "midtransRedirectUrl": {
+            "type": "string"
+          },
+          "paymentName": {
+            "type": "string"
+          },
+          "paymentInstruction": {
+            "type": "string"
+          }
+        }
+      },
+      "AiDeleteDealRequest": {
+        "type": "object",
+        "required": [
+          "dealId"
+        ],
+        "properties": {
+          "dealId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AiDeleteDealResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "dealId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AiGetListProductsRequest": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          }
+        }
+      },
+      "AiProductDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AiUpdateProductDealRequest": {
+        "type": "object",
+        "required": [
+          "dealId",
+          "productId",
+          "qty"
+        ],
+        "properties": {
+          "dealId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "productId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "discount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional discount percentage. If omitted, uses the product's base discount."
+          }
+        }
+      },
+      "AiUpdateProductDealResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "dealId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updatedDealPrice": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "AiSearchContactRequest": {
+        "type": "object",
+        "required": [
+          "phone"
+        ],
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Customer phone number (NoHP) to resolve contact ID."
+          }
+        }
+      },
+      "AiSearchContactResponse": {
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Resolved Contact ID (CtId), or null if not found."
+          }
+        }
+      },
+      "CalculateShippingByPipelineRequest": {
+        "type": "object",
+        "required": [
+          "pipelineId",
+          "tujuanText"
+        ],
+        "properties": {
+          "pipelineId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the pipeline/board."
+          },
+          "tujuanText": {
+            "type": "string",
+            "description": "Full address string to extract the destination location."
+          },
+          "tnId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optional tenant ID."
+          }
+        }
+      },
+      "AiShippingRateDto": {
+        "type": "object",
+        "properties": {
+          "namaGudang": {
+            "type": "string"
+          },
+          "idWarehouse": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "namaJasa": {
+            "type": "string"
+          },
+          "namaLayanan": {
+            "type": "string"
+          },
+          "harga": {
+            "type": "number",
+            "format": "double"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
