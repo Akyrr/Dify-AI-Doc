@@ -5,6 +5,8 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Mermaid } from '@/components/mermaid';
 import { ScreenshotPlaceholder } from '@/components/screenshot-placeholder';
 import { ScreenshotCarousel } from '@/components/screenshot-carousel';
+import { FileCard } from '@/components/file-card';
+import { FilePreviewLink } from '@/components/file-preview-link';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -19,6 +21,8 @@ export function getMDXComponents(components?: MDXComponents) {
     Mermaid,
     ScreenshotPlaceholder,
     ScreenshotCarousel,
+    FileCard,
+    FilePreviewLink,
     ...components,
   } satisfies MDXComponents;
 }

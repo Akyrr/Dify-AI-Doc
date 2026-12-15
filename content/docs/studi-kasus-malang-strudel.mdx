@@ -1,17 +1,17 @@
 ---
-title: "Studi Kasus: Chatbot FAQ Malang Strudel"
-description: "Tutorial langkah demi langkah membangun chatbot FAQ Malang Strudel"
+title: "Studi Kasus: Chatbot FaQ Malang Strudel"
+description: "Tutorial langkah demi langkah membangun chatbot FaQ Malang Strudel"
 icon: MessageCircleQuestionMark
 ---
 
-Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Stella – AI FAQ Malang Strudel**. Chatbot ini membantu menjawab pertanyaan berulang pelanggan toko oleh-oleh Malang Strudel, seperti varian produk, harga, pengiriman, dan outlet, lalu mengarahkan komplain ke customer service bila diperlukan.
+Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Stella - AI FaQ Malang Strudel**. Chatbot ini membantu menjawab pertanyaan berulang pelanggan toko oleh-oleh Malang Strudel, seperti varian produk, harga, pengiriman, dan outlet, lalu mengarahkan komplain ke customer service bila diperlukan.
 
 ## Arsitektur Alur Kerja
 
 <Mermaid
   chart={`flowchart LR
     S["Start (sys.query)"] --> QC["Question Classifier"]
-    QC -->|"FAQ Produk & Layanan"| KR["Knowledge Retrieval"]
+    QC -->|"FaQ Produk & Layanan"| KR["Knowledge Retrieval"]
     QC -->|"Sapaan / Obrolan"| LLM2["LLM (Small Talk)"]
     QC -->|"Komplain / Butuh Admin"| A2["Answer (Kontak CS)"]
     KR -->|"result"| LLM1["LLM Stella + Context"]
@@ -23,37 +23,37 @@ Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Ste
 | --- | --- |
 | Start | Menerima pertanyaan pengguna dari `sys.query`. |
 | Question Classifier | Memilih cabang jawaban yang paling sesuai. |
-| Knowledge Retrieval | Mencari potongan dokumen FAQ yang relevan. |
-| LLM Stella + Context | Menyusun jawaban hanya dari konteks FAQ. |
+| Knowledge Retrieval | Mencari potongan dokumen FaQ yang relevan. |
+| LLM Stella + Context | Menyusun jawaban hanya dari konteks FaQ. |
 | LLM Small Talk | Menjawab sapaan dan obrolan ringan. |
 | Answer | Menampilkan jawaban akhir ke pengguna. |
 
 ## Prasyarat
 
 - Akun Dify yang sudah aktif.
-- Model provider yang sudah disambungkan. Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider).
-- File FAQ Malang Strudel dalam format Markdown atau PDF. Anda dapat menyiapkan file sendiri; contoh file unduhan akan ditaruh di `public/documents/malang-strudel/faq-malang-strudel.md`.
+- Model provider yang sudah disambungkan. Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider)
+- File FaQ Malang Strudel dalam format Markdown atau PDF. Anda dapat menyiapkan file sendiri atau melihat contoh file berikut: <FilePreviewLink file="/documents/malang-strudel/FAQ_Malang_Strudel.md">FAQ_Malang_Strudel.md</FilePreviewLink>
 
-## Langkah 1: Siapkan Knowledge Base "FAQ Malang Strudel"
+## Langkah 1: Siapkan Knowledge Base "FaQ Malang Strudel"
 
-1. Buka menu **Knowledge**, lalu buat Knowledge Base baru bernama `FAQ Malang Strudel`.
-2. Unggah file FAQ Anda.
+1. Buka menu **Knowledge**, lalu buat Knowledge Base baru bernama `FaQ Malang Strudel`
+2. Unggah file FaQ Anda.
 3. Gunakan pengaturan chunking default.
 4. Pilih **Hybrid Search**, aktifkan **Rerank**, lalu klik **Save & Process**.
 5. Pastikan status dokumen menjadi **Available**.
 
    <ScreenshotPlaceholder
      file="malang-strudel/1-knowledgebase.png"
-     title="1. Knowledge Base FAQ Malang Strudel"
+     title="1. Knowledge Base FaQ Malang Strudel"
    />
 
-Untuk detail langkah, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base).
+Untuk detail langkah, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base)
 
 ## Langkah 2: Buat Aplikasi Chatflow
 
 1. Buka **Studio > Create from Blank**.
 2. Pilih **Chatflow**.
-3. Beri nama `Stella – AI FAQ Malang Strudel`.
+3. Beri nama `Stella – AI FaQ Malang Strudel`
 
    <ScreenshotPlaceholder
      file="malang-strudel/2-nama-chatflow.png"
@@ -72,12 +72,12 @@ Node **Start** otomatis menyediakan variabel `sys.query` yang berisi pertanyaan 
 ## Langkah 4: Question Classifier
 
 1. Hubungkan node **Start** ke **Question Classifier** dengan cara arahkan cursor ke Node **Start**, lalu klik **+** dan klik **Question Classifier**.
-2. Pilih model `gemini-3.5-flash-lite`.
+2. Pilih model `gemini-3.5-flash-lite`
 3. Buat tiga kelas:
 
    | Kelas | Deskripsi | Contoh Kalimat |
    | --- | --- | --- |
-   | FAQ Produk & Layanan | Pertanyaan tentang produk, harga, pengiriman, outlet, dan layanan. | "Varian strudel apa yang tersedia?" |
+   | FaQ Produk & Layanan | Pertanyaan tentang produk, harga, pengiriman, outlet, dan layanan. | "Varian strudel apa yang tersedia?" |
    | Sapaan / Obrolan | Ucapan halo, terima kasih, atau obrolan ringan. | "Halo Stella" |
    | Komplain / Butuh Admin | Keluhan, masalah pesanan, atau permintaan bantuan staf. | "Pesanan saya belum sampai" |
 
@@ -98,9 +98,9 @@ Node **Start** otomatis menyediakan variabel `sys.query` yang berisi pertanyaan 
      title="7. Hapus node"
    />
 
-## Langkah 5: Cabang FAQ
+## Langkah 5: Cabang FaQ
 
-Pada cabang **FAQ Produk & Layanan**:
+Pada cabang **FaQ Produk & Layanan**:
 
 1. Tambahkan node **Knowledge Retrieval** dan klik tanda plus di **Knowledge Base**.
 
@@ -109,7 +109,7 @@ Pada cabang **FAQ Produk & Layanan**:
      title="8. Tambah Node Knowledge Retrieval"
    />
 
-2. Pilih Knowledge Base `FAQ Malang Strudel`.
+2. Pilih Knowledge Base `FaQ Malang Strudel`
 
    <ScreenshotPlaceholder
      file="malang-strudel/9-pilih-knowledge.png"
@@ -164,7 +164,7 @@ Pada cabang **Sapaan / Obrolan**:
    ```text
    Anda adalah Stella, asisten virtual Malang Strudel.
    Sambut pengguna dengan ramah dan tawarkan bantuan seputar produk, harga, pengiriman, dan outlet.
-   Jangan menjawab pertanyaan FAQ secara detail pada cabang ini.
+   Jangan menjawab pertanyaan FaQ secara detail pada cabang ini.
    ```
 
    <ScreenshotPlaceholder
@@ -211,7 +211,7 @@ Klik **Preview**, lalu uji skenario berikut:
 | Pemilik | "Siapa pemilik Malang Strudel?" | Teuku Wisnu dan Shireen Sungkar. |
 | Varian | "Varian rasa strudel apa saja yang tersedia?" | Daftar varian reguler, premium, dan Snow Strudel. |
 | Outlet | "Outlet Malang Strudel yang mana paling dekat dengan Stasiun Malang?" | Outlet Semeru. |
-| Harga | "Berapa kisaran harga strudel per boks?" | Kisaran harga sesuai sumber FAQ. |
+| Harga | "Berapa kisaran harga strudel per boks?" | Kisaran harga sesuai sumber FaQ. |
 | Jam buka | "Jam buka outlet Batu berapa?" | Jam buka outlet Batu. |
 | Pengiriman | "Apakah Malang Strudel bisa dikirim ke luar kota?" | Kebijakan jual hanya di Malang dan konfirmasi ke CS. |
 | Kontak | "Nomor customer service Malang Strudel berapa?" | 0813-3397-7622. |
@@ -237,7 +237,7 @@ Klik **Preview**, lalu uji skenario berikut:
     Perjelas deskripsi kelas, tambahkan contoh kalimat, dan uji ulang.
   </Accordion>
   <Accordion title="Knowledge Retrieval tidak menemukan dokumen">
-    Pastikan file FAQ sudah Available, Top K cukup, dan kata kunci pengguna mirip isi dokumen.
+    Pastikan file FaQ sudah Available, Top K cukup, dan kata kunci pengguna mirip isi dokumen.
   </Accordion>
   <Accordion title="Jawaban Stella kosong">
     Periksa koneksi node, variabel `result`, dan output `LLM.text` pada node Answer.
