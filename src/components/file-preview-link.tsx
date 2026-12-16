@@ -16,6 +16,7 @@ export function FilePreviewLink({ file, children }: FilePreviewLinkProps) {
   const [copied, setCopied] = useState(false);
 
   const fileName = file.split('/').pop() ?? 'File';
+  const isImage = /\.(png|jpe?g|webp|gif|svg)$/i.test(file);
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +43,7 @@ export function FilePreviewLink({ file, children }: FilePreviewLinkProps) {
 
   async function handleOpen() {
     setOpen(true);
-    if (content !== null) return;
+    if (isImage || content !== null) return;
 
     setLoading(true);
     setError(false);
@@ -92,24 +93,26 @@ export function FilePreviewLink({ file, children }: FilePreviewLinkProps) {
                 </span>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  disabled={!content}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-fd-border bg-fd-background px-3 py-1.5 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-muted disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="size-3.5 text-green-500" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                {!isImage && (
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    disabled={!content}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-fd-border bg-fd-background px-3 py-1.5 text-xs font-medium text-fd-foreground transition-colors hover:bg-fd-muted disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="size-3.5 text-green-500" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                )}
                 <a
                   href={file}
                   download
@@ -130,18 +133,28 @@ export function FilePreviewLink({ file, children }: FilePreviewLinkProps) {
             </div>
 
             <div className="overflow-y-auto overscroll-contain p-4">
-              {loading && (
-                <p className="text-sm text-fd-muted-foreground">Memuat isi file...</p>
-              )}
-              {error && (
-                <p className="text-sm text-red-500">
-                  Gagal memuat preview file. Silakan klik tombol Download di pojok kanan atas.
-                </p>
-              )}
-              {!loading && !error && content !== null && (
-                <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-fd-foreground">
-                  {content}
-                </pre>
+              {isImage ? (
+                <img
+                  src={file}
+                  alt={fileName}
+                  className="mx-auto max-h-[70vh] w-auto rounded-lg object-contain"
+                />
+              ) : (
+                <>
+                  {loading && (
+                    <p className="text-sm text-fd-muted-foreground">Memuat isi file...</p>
+                  )}
+                  {error && (
+                    <p className="text-sm text-red-500">
+                      Gagal memuat preview file. Silakan klik tombol Download di pojok kanan atas.
+                    </p>
+                  )}
+                  {!loading && !error && content !== null && (
+                    <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-fd-foreground">
+                      {content}
+                    </pre>
+                  )}
+                </>
               )}
             </div>
           </div>

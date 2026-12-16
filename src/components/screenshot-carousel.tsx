@@ -72,27 +72,18 @@ export function ScreenshotCarousel({ items, caption }: ScreenshotCarouselProps) 
         ) : null}
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-fd-border bg-fd-muted/40 px-4 py-2.5">
-        {caption ? (
-          <figcaption className="text-xs text-fd-muted-foreground">{caption}</figcaption>
-        ) : current.caption ? (
-          <figcaption className="text-xs text-fd-muted-foreground">{current.caption}</figcaption>
-        ) : (
-          <span />
-        )}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {slides.map((item, i) => (
-            <button
-              key={item.src}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Pilih gambar ${i + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                i === index ? 'w-5 bg-fd-primary' : 'w-2 bg-fd-border hover:bg-fd-muted-foreground'
-              }`}
-            />
-          ))}
-        </div>
+      <div className="ml-auto flex w-fit items-center gap-1.5 px-3 py-1.5">
+        {slides.map((item, i) => (
+          <button
+            key={item.src}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`Pilih gambar ${i + 1}`}
+            className={`h-2 rounded-full transition-all ${
+              i === index ? 'w-5 bg-fd-primary' : 'w-2 bg-fd-border hover:bg-fd-muted-foreground'
+            }`}
+          />
+        ))}
       </div>
     </figure>
   );

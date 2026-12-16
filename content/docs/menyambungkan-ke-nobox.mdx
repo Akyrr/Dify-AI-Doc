@@ -1,6 +1,6 @@
 ---
 title: "Menyambungkan AI ke NoBox.ai"
-description: "Tutorial lengkap menyambungkan AI Agent Bluder Cokro ke Nobox CRM melalui Custom Tool OpenAPI: menyiapkan produk, pipeline deals, API key, hingga boardid."
+description: "Tutorial lengkap menyambungkan AI Agent Bluder Cokro ke NoBox CRM melalui Custom Tool OpenAPI: menyiapkan produk, pipeline deals, API key, hingga boardid."
 icon: Plug
 ---
 
@@ -10,17 +10,17 @@ Di studi kasus sebelumnya, Anda sudah membuat **AI Agent Bluder Cokro** yang mam
 
 **NoBox.ai** adalah platform **CRM (Customer Relationship Management)** dan *omnichannel* yang menyatukan data pelanggan, produk, percakapan, dan penjualan dalam satu tempat.
 
-Beberapa modul Nobox yang akan Anda pakai di tutorial ini:
+Beberapa modul NoBox yang akan Anda pakai di tutorial ini:
 
 - **CRM > Products**: menyimpan daftar produk beserta harga dan gambarnya.
 - **Deals**: papan kanban (*pipeline*) untuk mencatat dan memantau pesanan dari tahap awal sampai selesai.
-- **API Key & Tools**: kunci akses dan *endpoint* yang membuat AI dapat membaca serta menulis data ke Nobox.
+- **API Key & Tools**: kunci akses dan *endpoint* yang membuat AI dapat membaca serta menulis data ke NoBox.
 
-## Manfaat Menyambungkan AI ke Nobox
+## Manfaat Menyambungkan AI ke NoBox
 
 - **Pesanan tercatat otomatis**: setiap pesanan yang dibuat AI langsung masuk ke papan deals, tidak perlu ditulis ulang oleh admin.
 - **Data pelanggan rapi**: nomor WhatsApp dan nama pelanggan tersimpan sebagai kontak di CRM.
-- **Harga dan produk sinkron**: AI mengambil daftar produk langsung dari Nobox, sehingga harga yang disebutkan selalu sesuai.
+- **Harga dan produk sinkron**: AI mengambil daftar produk langsung dari NoBox, sehingga harga yang disebutkan selalu sesuai.
 - **Bisa dihitung ongkirnya**: AI dapat memanggil layanan perhitungan pengiriman berdasarkan alamat tujuan.
 - **CS manusia tinggal melanjutkan**: tim Anda cukup membuka kanban untuk memproses pembayaran dan pengiriman.
 
@@ -28,14 +28,14 @@ Beberapa modul Nobox yang akan Anda pakai di tutorial ini:
 
 <Mermaid
   chart={`flowchart LR
-    A["AI Agent Bluder Cokro"] --> B["Custom Tool: Nobox CRM Deal"]
-    B -->|"header x-api-key"| C["Nobox API (id.nobox.ai)"]
+    A["AI Agent Bluder Cokro"] --> B["Custom Tool: NoBox CRM Deal"]
+    B -->|"header x-api-key"| C["NoBox API (id.nobox.ai)"]
     C --> D["CRM: Products & Deals"]
     C -->|"response"| B
     B --> A`}
 />
 
-AI tidak memanggil Nobox secara langsung. Anda membuat **satu Custom Tool** di Dify dengan menempelkan skema **OpenAPI**, lalu Dify mengubah setiap *endpoint* pada skema tersebut menjadi *tool* yang bisa dipilih sendiri oleh Agent.
+AI tidak memanggil NoBox secara langsung. Anda membuat **satu Custom Tool** di Dify dengan menempelkan skema **OpenAPI**, lalu Dify mengubah setiap *endpoint* pada skema tersebut menjadi *tool* yang bisa dipilih sendiri oleh Agent.
 
 Beberapa *tool* yang paling sering dipakai:
 
@@ -48,19 +48,19 @@ Beberapa *tool* yang paling sering dipakai:
 ## Prasyarat
 
 - Akun Dify yang sudah aktif beserta AI Agent Bluder Cokro dari tutorial [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)
-- Akun Nobox beserta *tenant* yang sudah disetujui.
+- Akun NoBox beserta *tenant* yang sudah disetujui.
 - Skema OpenAPI: <FilePreviewLink file="/documents/menyambung-ai-nobox/OpenAPI_scheme.txt">OpenAPI_scheme.txt</FilePreviewLink>
 - Sistem prompt AI Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
 
 ---
 
-## Langkah 1: Buat Akun Nobox
+## Langkah 1: Buat Akun NoBox
 
 1. Pergi ke **[https://id.nobox.ai](https://id.nobox.ai)** dan buat akun menggunakan Google.
 
    <ScreenshotCarousel
      items={[
-       { file: 'menyambung-nobox/1-buat-akun.png', title: '1. Buat Akun Nobox' },
+       { file: 'menyambung-nobox/1-buat-akun.png', title: '1. Buat Akun NoBox' },
        { file: 'menyambung-nobox/1b-buat-akun-google.png', title: '1b. Daftar dengan Google' }
      ]}
    />
@@ -74,32 +74,40 @@ Beberapa *tool* yang paling sering dipakai:
 
 3. Pergi ke Gmail untuk mendapatkan link aktivasi akun.
 
-   <ScreenshotCarousel
-     items={[
-       { file: 'menyambung-nobox/2-email-aktivasi.png', title: '3. Link Aktivasi Akun' },
-       { file: 'menyambung-nobox/2b-email-aktivasi.png', title: '3b. Cek Spam' }
-     ]}
+
+   <ScreenshotPlaceholder
+     file="menyambung-nobox/2-email-aktivasi.png"
+     title="3. Link Aktivasi Akun"
    />
 
    <Callout type="info">
-     check Spam kalau email tidak ada
+      Cek Spam kalau email tidak muncul di halaman utama
    </Callout>
+
+   <ScreenshotPlaceholder
+     file="menyambung-nobox/2b-email-aktivasi.png"
+     title="Cek Spam"
+   />
 
 4. Buat tenant.
 
-  <ScreenshotCarousel
-     items={[
-       { file: 'menyambung-nobox/3-buat-tenant.png', title: '4. Membuat Tenant' },
-       { file: 'menyambung-nobox/3a-buat-tenant.png', title: '5. Membuat Tenant' }
-     ]}
-   />
+    <ScreenshotCarousel
+       items={[
+           { file: 'menyambung-nobox/3-buat-tenant.png', title: '4. Membuat Tenant' },
+         { file: 'menyambung-nobox/3a-buat-tenant.png', title: '5. Membuat Tenant' }
+       ]}
+     />
 
-5. Tunggu tenant Anda di-approve oleh admin Nobox.
+5. Tunggu tenant Anda di-approve oleh admin NoBox.
 
-  <ScreenshotPlaceholder
-     file="menyambung-nobox/3b-menunggu-approve.png"
-     title="5. Menunggu Tenant di Approve"
-   />
+    <ScreenshotPlaceholder
+       file="menyambung-nobox/3b-menunggu-approve.png"
+       title="5. Menunggu Tenant di Approve"
+     />
+
+    <Callout type="info">
+       Anda bisa chat dengan Customer Service NoBox jika mengalami kendala
+    </Callout>
 
 ---
 
@@ -109,12 +117,10 @@ Beberapa *tool* yang paling sering dipakai:
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/4-menu-crm.png"
-     title="4. Menu CRM pada Nobox"
+     title="4. Menu CRM pada NoBox"
    />
 
-   <Callout type="info">
-     Karena AI Bluder Cokro yang Anda buat kemarin bisa membuat pesanan langsung dari AI nya, sekarang kita akan menambah produk dan pemrosesannya
-   </Callout>
+    AI **Bluder Cokro** yang Anda buat sebelumnya bisa memesan Bluder langsung dari AI nya. Dan sekarang Anda akan menambah produk dan pemrosesannya
 
 2. Di menu CRM, pergi ke **Products**.
 
@@ -137,7 +143,7 @@ Beberapa *tool* yang paling sering dipakai:
      title="7. Isi Data Produk"
    />
 
-5. *(Opsional)* Tambahkan gambar produknya.
+5. *(Opsional)* Tambahkan gambar produknya. Anda bisa menggunakan contoh gambar berikut: <FilePreviewLink file="/images/menyambung-nobox/bluder-beef-cheese.jpg">bluder-beef-cheese.jpg</FilePreviewLink>
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/8-gambar-produk.png"
@@ -189,14 +195,14 @@ Beberapa *tool* yang paling sering dipakai:
      title="14. Create a Swagger API as Tool"
    />
 
-3. Beri nama **NoBox CRM Deal**.
+3. Beri nama `NoBox CRM Deal`
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/15-nama-tool.png"
      title="15. Beri Nama Tool"
    />
 
-4. Paste skema OpenAPI dari file <FilePreviewLink file="/documents/menyambung-ai-nobox/OpenAPI_scheme.txt">OpenAPI_scheme.txt</FilePreviewLink>
+4. Paste skema **OpenAPI** <FilePreviewLink file="/documents/menyambung-ai-nobox/OpenAPI_scheme.txt">OpenAPI_scheme.txt</FilePreviewLink>
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/16-paste-schema.png"
@@ -209,7 +215,7 @@ Beberapa *tool* yang paling sering dipakai:
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/17-available-tools.png"
-     title="17. Daftar Available Tools"
+     title="Available Tools"
    />
 
 5. Klik **Authorization method**.
@@ -233,13 +239,13 @@ Beberapa *tool* yang paling sering dipakai:
      title="20. Isi Key dengan x-api-key"
    />
 
-   Untuk kolom **Value**, nilainya didapatkan dari Nobox.
+   Untuk kolom **Value**, bisa didapatkan dari NoBox.
 
-8. Klik **Settings** di Nobox.
+8. Klik **Settings** di NoBox.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/21-settings-nobox.png"
-     title="21. Menu Settings Nobox"
+     title="21. Menu Settings NoBox"
    />
 
 9. Klik **Tenant Profile**.
@@ -256,14 +262,14 @@ Beberapa *tool* yang paling sering dipakai:
       title="23. Copy API Key"
     />
 
-11. Paste API Key tadi ke kolom Value di Dify, lalu klik **Save**.
+11. Paste **API Key** ke kolom **Value**, lalu klik **Save**.
 
     <ScreenshotPlaceholder
-      file="menyambung-nobox/24-paste-api-key.png"
+      file="menyambung-nobox/24-paste-api.png"
       title="24. Paste API Key di Dify"
     />
 
-12. Buka kembali AI Bluder Cokro, lalu di bagian **Tools** tambahkan tool **Nobox CRM Deal**. Setelah itu klik **Publish Update**.
+12. Buka kembali AI **Bluder Cokro**, lalu di bagian **Tools** tambahkan tool **NoBox CRM Deal**. Setelah itu klik **Publish Update**.
 
     <ScreenshotPlaceholder
       file="menyambung-nobox/25-tambah-tool-agent.png"
@@ -272,11 +278,11 @@ Beberapa *tool* yang paling sering dipakai:
 
 ---
 
-## Langkah 5: Menyambungkan AI ke Nobox
+## Langkah 5: Menyambungkan AI ke NoBox
 
-Anda sudah membuat produk, membuat kanban deals baru, dan membuat tools. Sekarang kita bisa mulai menyambungkan AI-nya ke Nobox.
+Anda sudah membuat produk, membuat kanban deals baru, dan membuat tools. Sekarang Anda bisa mulai menyambungkan AI Anda ke NoBox.
 
-Kalau Anda lihat di sistem prompt, terdapat `boardid`. ID ini berfungsi sebagai kode untuk mengakses kanban deals di Nobox.
+Kalau Anda perhatikan di sistem prompt, terdapat `boardid`. Id ini berfungsi sebagai kode untuk mengakses kanban deals di NoBox.
 
 <ScreenshotPlaceholder
   file="menyambung-nobox/26-boardid-prompt.png"
@@ -284,14 +290,14 @@ Kalau Anda lihat di sistem prompt, terdapat `boardid`. ID ini berfungsi sebagai 
 />
 
 1. Untuk mendapatkan `boardid`, pergi ke kanban deals yang Anda buat sebelumnya.
-2. Klik **F12** pada keyboard untuk membuka developer tools.
+2. Klik **F12** pada keyboard, atau **ctrl + shift + c**, atau klik kanan halaman lalu klik **inspect** untuk membuka developer tools.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/27-f12-devtools.png"
      title="27. Membuka Developer Tools"
    />
 
-3. Pergi ke tab **Network** pada developer tools, lalu klik reload page.
+3. Pergi ke tab **Network** pada developer tools, lalu klik **Reload Page**.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/28-network-reload.png"
@@ -326,7 +332,7 @@ Kalau Anda lihat di sistem prompt, terdapat `boardid`. ID ini berfungsi sebagai 
      title="32. Ganti boardid pada Sistem Prompt"
    />
 
-Selamat, Anda berhasil menyambungkan AI dengan Nobox.
+Selamat, Anda berhasil menyambungkan AI dengan NoBox.
 
 ---
 
@@ -390,11 +396,6 @@ Untuk produk yang masih sedikit, pengaturan ini aman dilewati. Namun jika produk
 
 8. Di kolom **Category** dan **Tags** pilih Category dan Tags yang sudah Anda buat, lalu Save.
 
-   <ScreenshotPlaceholder
-     file="menyambung-nobox/40-set-category-tags.png"
-     title="40. Set Category dan Tags"
-   />
-
     <ScreenshotCarousel
      items={[
        { file: 'menyambung-nobox/40-set-category-tags.png', title: '40. Set Tags' },
@@ -411,10 +412,10 @@ Untuk produk yang masih sedikit, pengaturan ini aman dilewati. Namun jika produk
 
 <Accordions>
   <Accordion title="Email aktivasi tidak masuk">
-    Periksa folder Spam atau Promotions di Gmail, lalu kirim ulang email aktivasi dari halaman login Nobox.
+    Periksa folder Spam atau Promotions di Gmail, lalu kirim ulang email aktivasi dari halaman login NoBox.
   </Accordion>
   <Accordion title="Tenant belum aktif">
-    Pendaftaran tenant Nobox membutuhkan approval. Koordinasikan dengan admin Nobox sebelum melanjutkan.
+    Pendaftaran tenant NoBox membutuhkan approval. Koordinasikan dengan admin NoBox sebelum melanjutkan.
   </Accordion>
   <Accordion title="Tool gagal terhubung atau error 401">
     Periksa kembali **Key** (`x-api-key`) dan **Value** pada Authorization method. Pastikan API Key disalin utuh dari Tenant Profile dan belum direset.
@@ -422,20 +423,20 @@ Untuk produk yang masih sedikit, pengaturan ini aman dilewati. Namun jika produk
   <Accordion title="Daftar available tools tidak muncul">
     Pastikan skema OpenAPI ditempel lengkap dari awal `{` sampai akhir `}` tanpa terpotong.
   </Accordion>
-  <Accordion title="AI bisa menjawab tetapi pesanan tidak masuk ke Nobox">
+  <Accordion title="AI bisa menjawab tetapi pesanan tidak masuk ke NoBox">
     Periksa `boardid` pada sistem prompt. Nilainya harus `project_id` dari payload `KanbanData`, bukan nama board.
   </Accordion>
   <Accordion title="AI menyebut produk yang tidak ada">
     Tambahkan produk terlebih dahulu di CRM > Products, lalu minta AI memanggil `getListProducts` agar daftar produk terbaru terbaca.
   </Accordion>
   <Accordion title="Tool tidak muncul di AI Agent">
-    Kembali ke halaman AI, buka bagian **Tools**, tambahkan **Nobox CRM Deal**, lalu klik **Publish Update**.
+    Kembali ke halaman AI, buka bagian **Tools**, tambahkan **NoBox CRM Deal**, lalu klik **Publish Update**.
   </Accordion>
 </Accordions>
 
 ## Langkah Selanjutnya
 
-AI Agent Anda sekarang sudah bisa membuat pesanan langsung ke Nobox. Langkah berikutnya adalah menghubungkan AI ini ke WhatsApp agar pelanggan bisa memesan lewat chat:
+AI Agent Anda sekarang sudah bisa membuat pesanan langsung ke NoBox. Langkah berikutnya adalah menghubungkan AI ini ke WhatsApp agar pelanggan bisa memesan lewat chat:
 
 - [Menyambungkan AI ke Whatsapp via NoBox.ai](/docs/menyambungkan-ai-ke-whatsapp)
 - [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)
