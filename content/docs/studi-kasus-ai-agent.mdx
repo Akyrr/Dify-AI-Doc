@@ -22,13 +22,13 @@ Dengan menggunakan AI Agent, Anda mendapatkan beberapa keuntungan dibandingkan C
 ## Prasyarat
 
 - Akun Dify yang sudah aktif.
-- File Knowledge Base Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/v6_bluder_knowladgebase.txt">v6_bluder_knowladgebase.txt</FilePreviewLink>
+- File Knowledge Base Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/v6_bluder_knowledgebase.txt">v6_bluder_knowledgebase.txt</FilePreviewLink>
 - Sistem prompt untuk agent Belva: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
 
 ## Langkah 1: Upload Knowledge Base Bluder Cokro
 
 1. Buka menu **Knowledge**.
-2. Klik tombol untuk menambahkan Knowledge Base baru, lalu unggah file `v6_bluder_knowladgebase.txt`.
+2. Klik tombol untuk menambahkan Knowledge Base baru, lalu unggah file <FilePreviewLink file="/documents/bluder-cokro/v6_bluder_knowledgebase.txt">v6_bluder_knowledgebase.txt</FilePreviewLink>
 3. Pilih mode pencarian **Hybrid Search**.
 4. Klik **Save**.
 
@@ -45,48 +45,40 @@ Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/m
 
 ## Langkah 2: Membuat AI
 
-1. Buka tab **Agents** di sebelah kiri.
+1. Buka **Studio**.
 
    <ScreenshotPlaceholder
-     file="bluder-cokro/2-pilih-agent.png"
-     title="Buka Tab Agents"
+     file="bluder-cokro/2-buka-studio.png"
+     title="Buka Studio"
    />
 
 2. Klik **Create from Blank**.
 
    <ScreenshotPlaceholder
-     file="bluder-cokro/3-klik-create-from-blank.png"
+     file="bluder-cokro/3-create-from-blank.png"
      title="Create from Blank"
    />
 
-3. Beri nama `Bluder Cokro CS`.
+3. Klik **More Basic App Types**.
 
    <ScreenshotPlaceholder
-     file="bluder-cokro/4-beri-nama.png"
-     title="Beri Nama AI"
+     file="bluder-cokro/4-more-basic-app-types.png"
+     title="More Basic App Types"
    />
 
-   <Callout type="info">
-     (Opsional) Isi Role dengan `Customer Service`, lalu klik **Create**
-   </Callout>
+4. Pilih **Agent**, beri nama `Bluder Cokro CS`, lalu klik **Create**.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/5-pilih-agent-create.png"
+     title="Pilih Agent dan Create"
+   />
 
 ## Langkah 3: Membangun AI
 
-1. Pilih model `Gemini 3.5 Flash`.
+1. Masukkan sistem prompt dari <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
 
    <ScreenshotPlaceholder
-     file="bluder-cokro/5-pilih-gemini.png"
-     title="Pilih Model Gemini"
-   />
-
-   <Callout type="info">
-     Anda bisa menggunakan model AI lain, tetapi disini selalu menggunakan model yang rendah untuk menghemat token AI.
-   </Callout>
-
-2. Masukkan sistem prompt. Isi sistem prompt lengkap dapat dilihat di <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
-
-   <ScreenshotPlaceholder
-     file="bluder-cokro/6-masukan-sistem-prompt.png"
+     file="bluder-cokro/6-sistem-prompt.png"
      title="Masukkan Sistem Prompt"
    />
 
@@ -94,71 +86,90 @@ Untuk detail cara membuat Knowledge Base, lihat [Membuat Knowledge Base](/docs/m
      Mungkin Anda bertanya-tanya kenapa ada kode-kode di sistem promptnya. Itu adalah API Tools, akan kita bahas di tutorial selanjutnya "Menyambungkan AI ke NoBox.ai".
    </Callout>
 
-3. Tambahkan Knowledge Base `v6_bluder_knowladgebase`.
+2. Nanti akan muncul dialog untuk menambahkan variabel. Klik **Add**.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/7-dialog-variabel-add.png"
+     title="Tambahkan Variabel"
+   />
+
+   <Callout type="info">
+      Jika dialog tidak muncul, klik kiri di luar area **Instructions** atau klik *esc* pada keyboard.
+   </Callout>
+
+3. Di **Variables** di bawah sistem prompt akan muncul dua variabel, `NoHp` dan `Nama`.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/7b-variables-nohp-nama.png"
+     title="Variabel NoHp dan Nama"
+   />
+
+4. Tambahkan Knowledge Base `v6_bluder_knowledgebase`.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/8-tambahkan-knowledge.png"
+     title="Tambahkan Knowledge Base"
+   />
+
+5. Ubah model ke **Gemini 3.8 Flash**.
 
    <ScreenshotCarousel
      items={[
-       { file: 'bluder-cokro/7-tambahkan-knowledge.png', title: 'Tambahkan Knowledge' },
-       { file: 'bluder-cokro/8-tambahkan-knowledge2.png', title: 'Tambahkan Knowledge' }
+       { file: 'bluder-cokro/9-ubah-model-1.png', title: 'Buka Pilihan Model' },
+       { file: 'bluder-cokro/10-ubah-model-2.png', title: 'Pilih Gemini 3.8 Flash' }
      ]}
    />
 
-4. Klik **Publish Update**, lalu coba tes di tab **Preview**.
+   <Callout type="info">
+     Anda bisa menggunakan model AI lain, tetapi disini selalu menggunakan model yang rendah untuk menghemat token AI.
+   </Callout>
 
-   <ScreenshotCarousel
-     items={[
-       { file: 'bluder-cokro/9-klik-publish.png', title: 'Publish Update' },
-       { file: 'bluder-cokro/10-tes-preview.png', title: 'Preview AI' }
-     ]}
+6. Klik **Publish Update** di pojok kanan atas.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/11-publish-update.png"
+     title="Publish Update"
+   />
+
+7. Tes AI di tab **Preview**.
+
+   <ScreenshotPlaceholder
+     file="bluder-cokro/12-tes-preview.png"
+     title="Tes Preview AI"
    />
 
 ## Langkah 4: Fitur Opsional
 
-Di pojok kanan atas ada **Chat Features** yang berisi beberapa fitur yang bisa diaktifkan:
+Fitur yang bisa diaktifkan agar AI bisa melakukan lebih dari tanya menjawab. Tapi masing-masing model memberi fitur yang berbeda
 
-<ScreenshotPlaceholder
-  file="bluder-cokro/11-chat-features.png"
-  title="Chat Features"
-/>
+1. **Vision**
 
-1. **Conversation Opener**.
-
-   Pesan awal AI ketika pengguna memulai chat. Juga bisa di tambahkan **Opening Question** untuk membantu pengguna melanjutkan percakapan.
+   Memungkinkan AI menerima, melihat, dan menganalisis gambar yang dikirim oleh pengguna. Bisa diatur resolusi gambar yang diterima, cara upload gambar dari pengguna, dan berapa banyak gambar yang bisa di-upload.
 
    <ScreenshotCarousel
      items={[
-       { file: 'bluder-cokro/12-konfigurasi-conversation-opener.png', title: 'Konfigurasi Conversation Opener' },
-       { file: 'bluder-cokro/13-preview-conversation-opener.png', title: 'Preview Conversation Opener' }
+       { file: 'bluder-cokro/13-vision-1.png', title: 'Opsi Vision' },
+       { file: 'bluder-cokro/14-vision-2.png', title: 'Pengaturan Vision ' }
      ]}
    />
 
-2. **Follow-up**.
+2. **Document**
 
-   Tindaklanjutan dari aktivitas AI. Secara default Dify akan mengatur follow up berdasarkan sistem prompt, atau bisa Anda kustom sendiri untuk follow up nya.
+   Memungkinkan pengguna mengirim file dokumen ke AI yang nantinya bisa diproses AI.
 
    <ScreenshotPlaceholder
-     file="bluder-cokro/14-konfigurasi-follow-up.png"
-     title="Konfigurasi Follow Up"
+     file="bluder-cokro/15-document.png"
+     title="Pengaturan Document"
    />
 
-3. **File Upload**.
+3. **Audio**
 
-   Agar pengguna dapat mengunggah file (foto, audio, video, dokumen, lainnya) ke percakapan AI. Bisa di atur sumber file hanya dari local, url, atau keduanya. Bisa di atur maksimal file yang diunggah. Juga tipe file yang diperbolehkan.
+   AI Anda bisa mendengar audio yang pengguna upload.
 
-   <ScreenshotCarousel
-     items={[
-       { file: 'bluder-cokro/15-konfigurasi-file-upload.png', title: 'Konfigurasi File Opener' },
-       { file: 'bluder-cokro/16-preview-file-upload.png', title: 'Preview File Upload' }
-     ]}
+   <ScreenshotPlaceholder
+     file="bluder-cokro/16-audio.png"
+     title="Pengaturan Audio"
    />
-
-4. **Citations and Attributions**.
-
-   menunjukkan sumber jawaban dari Knowledge Base.
-
-5. **Show Thinking**
-
-   menampilkan proses berpikir AI Agent.
 
 ## Troubleshooting
 

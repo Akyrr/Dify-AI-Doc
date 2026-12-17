@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy, Download, FileText, X } from 'lucide-react';
 
 interface FilePreviewLinkProps {
@@ -76,11 +77,12 @@ export function FilePreviewLink({ file, children }: FilePreviewLinkProps) {
         {children ?? fileName}
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs not-prose"
-          onClick={() => setOpen(false)}
-        >
+      {open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs not-prose"
+            onClick={() => setOpen(false)}
+          >
           <div
             className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-background shadow-2xl"
             onClick={(e) => e.stopPropagation()}
@@ -158,8 +160,9 @@ export function FilePreviewLink({ file, children }: FilePreviewLinkProps) {
               )}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }
