@@ -3,3 +3,201 @@ title: "Menyambungkan AI ke Whatsapp via NoBox.ai"
 description: "Tutorial lengkap dengan langkah langkah menyambungkan AI ke Whatsapp via NoBox.ai"
 icon: MessageCircle
 ---
+
+Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesanan, langkah berikutnya adalah menghubungkan AI tersebut ke **WhatsApp** melalui **NoBox.ai** agar pelanggan dapat langsung bertanya dan memesan lewat chat WhatsApp.
+
+## Manfaat Menyambungkan AI ke WhatsApp via NoBox
+
+- **Balas pesan otomatis 24/7**: AI langsung merespons pesan WhatsApp pelanggan kapan saja tanpa menunggu admin online.
+- **Pesanan langsung masuk CRM**: setiap pesanan yang dibuat melalui chat WhatsApp otomatis tercatat di papan Deals NoBox.
+- **Terintegrasi dengan kontak pelanggan**: nomor WhatsApp dan nama pelanggan tersimpan rapi di NoBox CRM.
+- **Mudah dikontrol**: Anda bisa menyalakan atau mematikan bot AI kapan saja langsung dari pengaturan akun di NoBox.
+
+## Prasyarat
+
+- Akun Dify dengan AI Agent **Bluder Cokro** yang sudah aktif dan terhubung ke NoBox CRM ([Menyambungkan AI ke NoBox.ai](/docs/menyambungkan-ke-nobox)).
+- Akun NoBox.ai yang *tenant*-nya sudah disetujui.
+- Nomor WhatsApp khusus (disarankan nomor kosong atau yang jarang digunakan untuk chat pribadi).
+
+---
+
+## Langkah 1: Setup AI Agents
+
+1. Pergi ke **[https://id.nobox.ai](https://id.nobox.ai)**
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/1-buka-nobox.png"
+     title="Halaman NoBox.ai"
+   />
+
+2. Klik menu **AI Agents**.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/2-menu-ai-agents.png"
+     title="Menu AI Agents"
+   />
+
+3. Klik **New AI Agent** di bagian atas.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/3-new-ai-agent.png"
+     title="New AI Agent"
+   />
+
+4. Di tab **General**, isi data sesuai gambar.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/4-isi-general.png"
+     title="Pengaturan General AI Agent"
+   />
+  
+   Untuk **Behavior**, gunakan isi dari <FilePreviewLink file="/documents/menyambung-ai-whatsapp/bluder_cokro_behavior.txt">bluder_cokro_behavior.txt</FilePreviewLink>
+
+5. Di bagian **API**, pada kolom **Engine** pilih **Dify.Ai Chatflow**.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/5-pilih-engine-dify.png"
+     title="Pilih Engine Dify.Ai Chatflow"
+   />
+
+6. Untuk mendapatkan **Endpoint**, buka Dify, masuk ke AI **Bluder Cokro**, lalu pergi ke menu **Access Point**.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/6-buka-access-point.png"
+     title="Access Point di Dify"
+   />
+
+7. Salin (**Copy**) **API Endpoint** yang tersedia.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/7-copy-api-endpoint.png"
+     title="Copy API Endpoint"
+   />
+
+8. Klik **API Key**.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/8-klik-api-key.png"
+     title="Menu API Key"
+   />
+
+9. Klik **Create new Secret key**, salin (*copy*) key tersebut, lalu klik **I have saved this key** untuk melanjutkan.
+
+    <ScreenshotCarousel
+    items={[
+      { file: 'menyambung-whatsapp/9-create-secret-key.png', title: 'Create New Secret Key' },
+      { file: 'menyambung-whatsapp/9b-create-secret-key.png', title: 'Create New Secret Key' }
+    ]}
+    />
+
+10. Kembali ke halaman **NoBox AI Agents**, tempel (*paste*) **API Endpoint** Dify ke kolom **Endpoint**, dan masukkan **API Key** Dify ke kolom **Password**.
+
+    <ScreenshotPlaceholder
+      file="menyambung-whatsapp/10-paste-endpoint-password.png"
+      title="Isi Endpoint dan Password"
+    />
+
+11. Klik **Save**.
+
+    <ScreenshotPlaceholder
+      file="menyambung-whatsapp/11-save-ai-agent.png"
+      title="Simpan AI Agent"
+    />
+
+12. Klik **AI Agent** yang baru Anda buat, lalu klik **Publish**, dan tunggu Admin mengubah status AI Agent Anda menjadi **Ready to use**.
+
+    <ScreenshotCarousel
+    items={[
+      { file: 'menyambung-whatsapp/12-publish-ai-agent.png', title: 'Publish AI Agent' },
+      { file: 'menyambung-whatsapp/12b-publish-ai-agent.png', title: 'Publish AI Agent' }
+    ]}
+    />
+
+---
+
+## Langkah 2: Setup Akun WhatsApp
+
+1. Di NoBox, buka menu **Accounts**.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/13-menu-accounts.png"
+     title="Menu Accounts"
+   />
+
+2. Klik **New Account** di bagian atas.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/14-new-account.png"
+     title="New Account"
+   />
+
+3. Isi form **Account** mengikuti gambar. Untuk kolom **AI Agent**, pilih AI Agent yang sudah Anda buat dan telah disetujui oleh Admin.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/15-isi-account.png"
+     title="Isi Data Account"
+   />
+
+4. Aktifkan toggle **Status** untuk menyalakan akunnya.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/16-toggle-status.png"
+     title="Aktifkan Status Account"
+   />
+
+5. Aktifkan toggle **Bot** untuk menyalakan AI-nya.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/17-toggle-bot.png"
+     title="Aktifkan Bot AI"
+   />
+
+6. Klik **Save**.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/18-save-account.png"
+     title="Simpan Account"
+   />
+
+7. Dalam beberapa detik akan muncul **QR code** yang dapat Anda scan menggunakan aplikasi WhatsApp di ponsel Anda.
+
+   <ScreenshotPlaceholder
+     file="menyambung-whatsapp/19-scan-qr-code.png"
+     title="Scan QR Code WhatsApp"
+   />
+
+    <Callout type="warn">
+      Dengan memindai QR code, nomor WhatsApp Anda akan otomatis membalas pesan menggunakan AI. Disarankan menggunakan nomor WhatsApp kosong atau nomor yang jarang menerima chat pribadi karena semua pesan masuk akan langsung dibalas oleh AI.
+    </Callout>
+
+Selamat, Anda telah berhasil menyambungkan AI Anda ke WhatsApp via NoBox.ai!
+
+---
+
+## Preview AI WhatsApp
+
+<ScreenshotCarousel
+  items={[
+    { file: 'menyambung-whatsapp/20-preview-wa-1.png', title: 'Preview Chat WhatsApp 1' },
+    { file: 'menyambung-whatsapp/21-preview-wa-2.png', title: 'Preview Chat WhatsApp 2' }
+  ]}
+/>
+
+---
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="Status AI Agent masih belum Ready to use">
+    Setelah klik Publish, proses persetujuan membutuhkan tindakan dari Admin NoBox. Hubungi admin NoBox agar status AI Agent Anda segera diubah ke Ready to use.
+  </Accordion>
+  <Accordion title="AI tidak membalas pesan WhatsApp yang masuk">
+    Pastikan toggle **Status** dan **Bot** pada menu **Accounts** sudah dalam keadaan aktif, serta AI Agent yang dipilih berstatus **Ready to use**.
+  </Accordion>
+  <Accordion title="QR code tidak muncul setelah Save">
+    Tunggu beberapa detik lalu muat ulang halaman **Accounts**. Pastikan koneksi internet stabil dan akun WhatsApp belum tertaut di terlalu banyak perangkat.
+  </Accordion>
+  <Accordion title="Error autentikasi saat AI mencoba membalas">
+    Periksa kembali **Endpoint** dan **Password** (API Key dari Dify) pada pengaturan **AI Agents** di NoBox. Pastikan keduanya disalin utuh tanpa spasi tambahan.
+  </Accordion>
+</Accordions>
