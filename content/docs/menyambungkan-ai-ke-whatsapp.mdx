@@ -67,7 +67,7 @@ Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesan
      title="Access Point di Dify"
    />
 
-7. Salin (**Copy**) **API Endpoint** yang tersedia.
+7. Salin **API Endpoint**.
 
    <ScreenshotPlaceholder
      file="menyambung-whatsapp/7-copy-api-endpoint.png"
@@ -81,7 +81,7 @@ Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesan
      title="Menu API Key"
    />
 
-9. Klik **Create new Secret key**, salin (*copy*) key tersebut, lalu klik **I have saved this key** untuk melanjutkan.
+9. Klik **Create new Secret key**, salin key tersebut, lalu klik **I have saved this key** untuk melanjutkan.
 
     <ScreenshotCarousel
     items={[
@@ -90,7 +90,11 @@ Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesan
     ]}
     />
 
-10. Kembali ke halaman **NoBox AI Agents**, tempel (*paste*) **API Endpoint** Dify ke kolom **Endpoint**, dan masukkan **API Key** Dify ke kolom **Password**.
+    <Callout type="warning">
+      Jangan bagikan **API Key** Anda ke siapapun, simpan hanya untuk Anda sendiri
+    </Callout>
+
+10. Kembali ke halaman **NoBox AI Agents**, masukan **API Endpoint** Dify ke kolom **Endpoint**, dan masukkan **API Key** Dify ke kolom **Password**.
 
     <ScreenshotPlaceholder
       file="menyambung-whatsapp/10-paste-endpoint-password.png"
@@ -138,14 +142,14 @@ Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesan
      title="Isi Data Account"
    />
 
-4. Aktifkan toggle **Status** untuk menyalakan akunnya.
+4. Aktifkan toggle **Status** untuk menyalakan akun Whatsapp nya.
 
    <ScreenshotPlaceholder
      file="menyambung-whatsapp/16-toggle-status.png"
      title="Aktifkan Status Account"
    />
 
-5. Aktifkan toggle **Bot** untuk menyalakan AI-nya.
+5. Aktifkan toggle **Bot** untuk menyalakan AI nya.
 
    <ScreenshotPlaceholder
      file="menyambung-whatsapp/17-toggle-bot.png"
@@ -159,7 +163,7 @@ Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesan
      title="Simpan Account"
    />
 
-7. Dalam beberapa detik akan muncul **QR code** yang dapat Anda scan menggunakan aplikasi WhatsApp di ponsel Anda.
+7. Dalam beberapa detik akan muncul **QR code** yang dapat Anda scan menggunakan aplikasi WhatsApp di ponsel Anda. Jika tidak muncul Anda bisa klik **Show QR Code** lalu **Request QR Code** dari menu yang sama.
 
    <ScreenshotPlaceholder
      file="menyambung-whatsapp/19-scan-qr-code.png"
@@ -170,7 +174,8 @@ Setelah AI Agent **Bluder Cokro** terhubung dengan NoBox CRM untuk membuat pesan
       Dengan memindai QR code, nomor WhatsApp Anda akan otomatis membalas pesan menggunakan AI. Disarankan menggunakan nomor WhatsApp kosong atau nomor yang jarang menerima chat pribadi karena semua pesan masuk akan langsung dibalas oleh AI.
     </Callout>
 
-Selamat, Anda telah berhasil menyambungkan AI Anda ke WhatsApp via NoBox.ai!
+
+    Selamat, Anda telah berhasil menyambungkan AI Anda ke WhatsApp via NoBox.ai!
 
 ---
 
@@ -195,7 +200,7 @@ Selamat, Anda telah berhasil menyambungkan AI Anda ke WhatsApp via NoBox.ai!
     Pastikan toggle **Status** dan **Bot** pada menu **Accounts** sudah dalam keadaan aktif, serta AI Agent yang dipilih berstatus **Ready to use**.
   </Accordion>
   <Accordion title="QR code tidak muncul setelah Save">
-    Tunggu beberapa detik lalu muat ulang halaman **Accounts**. Pastikan koneksi internet stabil dan akun WhatsApp belum tertaut di terlalu banyak perangkat.
+    Tunggu beberapa detik lalu muat ulang halaman **Accounts**. Pastikan koneksi internet stabil dan akun WhatsApp belum tertaut di terlalu banyak perangkat. Atau Anda bisa klik **Show QR Code** lalu **Request QR Code** dari menu **Accounts** NoBox Anda.
   </Accordion>
   <Accordion title="Error autentikasi saat AI mencoba membalas">
     Periksa kembali **Endpoint** dan **Password** (API Key dari Dify) pada pengaturan **AI Agents** di NoBox. Pastikan keduanya disalin utuh tanpa spasi tambahan.
