@@ -4,6 +4,11 @@ description: Menggunakan LLM untuk mengekstrak teks bebas menjadi variabel terst
 icon: SlidersHorizontal
 ---
 
+<ScreenshotPlaceholder
+  file="nodes/parameter-extractor.png"
+  title="Parameter Extractor"
+/>
+
 Node **Parameter Extractor** memanfaatkan LLM untuk mengubah teks bebas yang tidak terstruktur menjadi **variabel terstruktur** sebelum dikirim ke node *HTTP Request*, *Tool*, atau *IF/ELSE*.
 
 - **Contoh**: Teks *"Jadwalkan rapat dengan Budi besok jam 10 pagi tentang desain UI"* diekstrak menjadi `peserta = "Budi"`, `waktu = "besok 10:00"`, dan `topik = "desain UI"`.

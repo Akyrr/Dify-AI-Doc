@@ -1,0 +1,9 @@
+{
+  "title": "Trigger",
+  "icon": "Zap",
+  "pages": [
+    "schedule",
+    "integration",
+    "webhook"
+  ]
+}

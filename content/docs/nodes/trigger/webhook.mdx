@@ -1,0 +1,23 @@
+---
+title: Webhook Trigger
+description: Menjalankan Workflow melalui HTTP request ke URL unik yang dibuat Dify untuk sistem atau aplikasi kustom.
+icon: Webhook
+---
+
+<ScreenshotPlaceholder
+  file="nodes/trigger-webhook.png"
+  title="Webhook Trigger"
+/>
+
+**Webhook Trigger** digunakan untuk menghubungkan sistem kustom, skrip, atau aplikasi internal yang belum memiliki plugin integrasi bawaan di Dify.
+
+### Cara Kerja
+Ketika Anda menambahkan **Webhook Trigger** ke Workflow, Dify akan membuatkan sebuah URL HTTP unik. Saat *event* terjadi di sistem eksternal Anda, sistem tersebut cukup mengirim HTTP request ke URL tersebut untuk menjalankan Workflow secara otomatis.
+
+Parameter dari *query*, *header*, maupun *request body* yang masuk akan otomatis diparsing menjadi **variabel** yang bisa langsung dipakai oleh node berikutnya (seperti LLM, Code, atau Tools).
+
+### Konfigurasi Dasar
+- **HTTP Method**: Tentukan metode HTTP yang diterima (misalnya `POST` atau `GET`).
+- **Content-Type**: Sesuaikan dengan format data yang dikirim (misalnya `application/json`) agar payload dapat terbaca dengan benar.
+- **Parameters & Body Definition**: Definisikan parameter *query*, *header*, dan *body* yang ingin diekstrak menjadi variabel Workflow.
+- **URL Testing vs Production**: Dify menyediakan URL khusus untuk *testing* agar uji coba tidak mengganggu data di lingkungan *production*.
