@@ -31,10 +31,11 @@ AI tidak memanggil NoBox secara langsung. Anda membuat **satu Custom Tool** di D
 
 ## Prasyarat
 
-- AI Agent yang aktif. (di tutorial ini kita menggunakan **AI Agent Bluder Cokro** sebagai contoh. Cara pembuatannya [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)).
+- AI Agent yang aktif (lihat panduan [Membuat AI Agent](/docs/membuat-ai-agent)). Pada tutorial ini kita menggunakan **AI Agent Bluder Cokro** sebagai contoh (cara pembuatannya ada di [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)).
 - Akun NoBox beserta *Tenant* yang sudah disetujui.
 - Skema OpenAPI: <FilePreviewLink file="/documents/menyambung-ai-nobox/OpenAPI_scheme.txt">OpenAPI_scheme.txt</FilePreviewLink>
-- Sistem prompt. Contoh sistem prompt AI Agent Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
+- Tools sistem prompt: <FilePreviewLink file="/documents/menyambung-ai-nobox/tools_prompt.txt">tools_prompt.txt</FilePreviewLink>
+- Contoh sistem prompt AI Agent Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
 
 <Callout type="info">
   Nama produk, *pipeline*, dan sistem prompt **Bluder Cokro** pada tutorial ini hanya digunakan sebagai contoh. Anda bebas menyesuaikannya dengan bisnis dan aplikasi AI Anda sendiri.
@@ -272,50 +273,50 @@ AI tidak memanggil NoBox secara langsung. Anda membuat **satu Custom Tool** di D
 
 Anda sudah membuat produk, membuat kanban deals baru, dan membuat tools. Sekarang Anda bisa mulai menyambungkan AI Anda ke NoBox.
 
-Kalau Anda perhatikan di sistem prompt, terdapat `boardid`. Id ini berfungsi sebagai kode untuk mengakses kanban deals di NoBox.
+1. Buka AI Agent yang telah Anda buat di Dify, lalu *paste* isi dari <FilePreviewLink file="/documents/menyambung-ai-nobox/tools_prompt.txt">tools_prompt.txt</FilePreviewLink> ke dalam **System Prompt**. Di dalamnya terdapat `boardid` yang berfungsi sebagai kode untuk mengakses kanban deals di NoBox.
 
-<ScreenshotPlaceholder
-  file="menyambung-nobox/26-boardid-prompt.png"
-  title="boardid pada Sistem Prompt"
-/>
+   <ScreenshotPlaceholder
+     file="menyambung-nobox/26-boardid-prompt.png"
+     title="boardid pada Sistem Prompt"
+   />
 
-1. Untuk mendapatkan `boardid`, pergi ke kanban deals yang Anda buat sebelumnya.
-2. Klik **F12** pada keyboard, atau **ctrl + shift + c**, atau klik kanan halaman lalu klik **inspect** untuk membuka developer tools.
+2. Untuk mendapatkan `boardid`, pergi ke kanban deals yang Anda buat sebelumnya.
+3. Klik **F12** pada keyboard, atau **ctrl + shift + c**, atau klik kanan halaman lalu klik **inspect** untuk membuka developer tools.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/27-f12-devtools.png"
      title="Membuka Developer Tools"
    />
 
-3. Pergi ke tab **Network** pada developer tools, lalu klik **Reload Page**.
+4. Pergi ke tab **Network** pada developer tools, lalu klik **Reload Page**.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/28-network-reload.png"
      title="Tab Network dan Reload Page"
    />
 
-4. Cari dan klik **KanbanData** (terletak di bawah).
+5. Cari dan klik **KanbanData** (terletak di bawah).
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/29-kanbandata.png"
      title="Request KanbanData"
    />
 
-5. Klik **Payload**.
+6. Klik **Payload**.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/30-payload-project-id.png"
      title="Payload Request"
    />
 
-6. Di Payload akan ada `project_id`. Itulah kode `boardid` dari kanban deals Anda.
+7. Di Payload akan ada `project_id`. Itulah kode `boardid` dari kanban deals Anda.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/31-project-id-payload.png"
      title="project_id pada Payload"
    />
 
-7. Copy lalu ganti `boardid` pada sistem prompt AI dengan `project_id` yang Anda copy.
+8. Copy lalu ganti `boardid` pada sistem prompt AI dengan `project_id` yang Anda copy.
 
    <ScreenshotPlaceholder
      file="menyambung-nobox/26-boardid-prompt.png"

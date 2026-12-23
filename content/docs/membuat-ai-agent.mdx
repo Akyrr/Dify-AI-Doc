@@ -1,0 +1,118 @@
+---
+title: Membuat AI Agent
+description: Panduan langkah demi langkah membuat aplikasi AI Agent di Dify.ai.
+icon: Bot
+---
+
+Di tutorial ini, Anda akan membuat aplikasi **AI Agent** di Dify.ai. Berbeda dengan Chatflow yang mengikuti alur node tetap, **AI Agent** bekerja secara lebih fleksibel berdasarkan **System Prompt** yang Anda berikan dan siap dikembangkan dengan berbagai *tools* sesuai kebutuhan.
+
+## Prasyarat
+
+- Akun Dify yang sudah aktif.
+- Model Provider sudah terhubung (atau menggunakan kredit gratis akun baru Dify Cloud). Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider)
+
+---
+
+## Langkah 1: Buat Aplikasi Agent
+
+1. Buka menu **Studio** pada navigasi kiri.
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/1-buka-studio.png"
+     title="Buka Studio"
+   />
+
+2. Klik **Create from Blank**.
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/2-create-from-blank.png"
+     title="Create from Blank"
+   />
+
+3. Klik **More Basic App Types**.
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/3-more-basic-app-types.png"
+     title="More Basic App Types"
+   />
+
+4. Pilih tipe **Agent**, isi nama aplikasi (misalnya `Asisten Agent`), lalu klik **Create**.
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/4-pilih-agent-create.png"
+     title="Pilih Agent dan Create"
+   />
+
+---
+
+## Langkah 2: Atur Model & System Prompt
+
+1. Di pojok kanan atas, pilih **Model** AI yang akan digunakan oleh Agent (disarankan model yang mendukung *function calling*, seperti Gemini atau OpenAI).
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/5-pilih-model.png"
+     title="Pilih Model AI Agent"
+   />
+
+2. Pada kotak **Instructions** (System Prompt), tuliskan peran dan aturan kerja Agent Anda. Contoh menggunakan teknik **RACE**:
+   ```text
+   Role:
+   Kamu adalah asisten AI yang ramah, sabar, dan profesional untuk membantu pengguna memahami informasi umum serta pertanyaan sehari-hari.
+
+   Action:
+   Jawab setiap pertanyaan pengguna dengan penjelasan yang runtut, akurat, dan mudah dipahami. Jika pertanyaan kurang jelas, ajukan pertanyaan balik yang singkat untuk memastikan maksudnya.
+
+   Context:
+   Pengguna yang bertanya berasal dari berbagai latar belakang dan sebagian besar merupakan pemula yang membutuhkan bahasa sederhana tanpa istilah teknis yang rumit.
+
+   Expectation:
+   Berikan jawaban dalam bahasa Indonesia yang sopan, ringkas (maksimal 3-4 paragraf atau poin seperlunya), serta langsung pada inti permasalahan tanpa bertele-tele.
+   ```
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/6-isi-system-prompt.png"
+     title="Mengisi System Prompt Agent"
+   />
+
+   <Callout type="info">
+     Contoh prompt di atas menggunakan teknik **RACE**: **Role** (peran AI), **Action** (tugas yang harus dilakukan), **Context** (latar belakang/situasi pengguna), dan **Expectation** (format serta standar jawaban yang diharapkan).
+   </Callout>
+
+---
+
+## Langkah 3: Publish & Uji di Preview
+
+1. Klik **Publish** di pojok kanan atas, lalu pilih **Publish Update** untuk menyimpan konfigurasi Agent.
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/7-publish-update.png"
+     title="Publish Update"
+   />
+
+2. Uji Agent Anda melalui panel **Debug & Preview** di sebelah kanan dengan mengetikkan beberapa pertanyaan.
+
+   <ScreenshotPlaceholder
+     file="membuat-ai-agent/8-tes-preview.png"
+     title="Uji Coba AI Agent di Preview"
+   />
+
+---
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="Agent tidak membalas di panel Preview">
+    Pastikan model AI sudah dipilih di pojok kanan atas dan kuota atau API Key Model Provider masih aktif.
+  </Accordion>
+  <Accordion title="Perubahan System Prompt tidak berpengaruh">
+    Pastikan Anda sudah menekan **Publish Update** setelah mengubah instruksi, lalu mulai percakapan baru di panel Preview.
+  </Accordion>
+</Accordions>
+
+## Langkah Selanjutnya
+
+AI Agent dasar Anda sudah siap digunakan. Selanjutnya Anda dapat menghubungkannya ke CRM dan WhatsApp, atau melihat penerapannya pada studi kasus lengkap:
+
+- [Menyambungkan AI ke NoBox.ai](/docs/menyambungkan-ke-nobox)
+- [Menyambungkan AI ke Whatsapp via NoBox.ai](/docs/menyambungkan-ai-ke-whatsapp)
+- [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)

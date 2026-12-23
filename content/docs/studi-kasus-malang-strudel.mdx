@@ -6,6 +6,14 @@ icon: MessageCircleQuestionMark
 
 Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Stella - AI FaQ Malang Strudel**. Chatbot ini membantu menjawab pertanyaan berulang pelanggan toko oleh-oleh Malang Strudel, seperti varian produk, harga, pengiriman, dan outlet, lalu mengarahkan komplain ke customer service bila diperlukan.
 
+## Apa itu Malang Strudel?
+
+**Malang Strudel** adalah salah satu pelopor oleh-oleh modern khas Malang, Jawa Timur, yang terkenal dengan kue pastry berlapis (*strudel*) berisi beragam buah dan isian favorit seperti apel, cokelat, keju, hingga kurma. Dengan banyaknya gerai dan tingginya jumlah wisatawan maupun pembeli *online*, Malang Strudel menerima berbagai pertanyaan pelanggan setiap harinya.
+
+### Studi Kasus
+
+Dalam operasional layanan pelanggan, tim customer service Malang Strudel kerap menghadapi pertanyaan berulang seputar varian rasa, kisaran harga, lokasi outlet, jam buka, hingga ketentuan pengiriman, di samping pesan berupa sapaan ringan atau komplain yang membutuhkan penanganan admin. Pada studi kasus ini, Anda akan membangun **Chatflow** dengan percabangan otomatis (*Question Classifier*) agar pertanyaan FaQ dijawab akurat dari Knowledge Base, obrolan ringan ditangani dengan ramah, dan keluhan pelanggan langsung diarahkan ke kontak customer service resmi.
+
 ## Arsitektur Alur Kerja
 
 <Mermaid
@@ -34,7 +42,18 @@ Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Ste
 - Model provider yang sudah disambungkan. Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider)
 - File FaQ Malang Strudel dalam format Markdown atau PDF. Anda dapat menyiapkan file sendiri atau melihat contoh file berikut: <FilePreviewLink file="/documents/malang-strudel/FAQ_Malang_Strudel.md">FAQ_Malang_Strudel.md</FilePreviewLink>
 
-## Langkah 1: Siapkan Knowledge Base "FaQ Malang Strudel"
+## Langkah 1: Buat Aplikasi Chatflow
+
+1. Buka **Studio > Create from Blank**.
+2. Pilih **Chatflow**.
+3. Beri nama `Stella – AI FaQ Malang Strudel`
+
+   <ScreenshotPlaceholder
+     file="malang-strudel/2-nama-chatflow.png"
+     title="Membuat Chatflow Baru"
+   />
+
+## Langkah 2: Siapkan Knowledge Base "FaQ Malang Strudel"
 
 1. Buka menu **Knowledge**, lalu buat Knowledge Base baru bernama `FaQ Malang Strudel`
 2. Unggah file FaQ Anda.
@@ -48,17 +67,6 @@ Di tutorial praktik ini, Anda akan membangun aplikasi **Chatflow** bernama **Ste
    />
 
 Untuk detail langkah, lihat [Membuat Knowledge Base](/docs/membuat-knowledge-base)
-
-## Langkah 2: Buat Aplikasi Chatflow
-
-1. Buka **Studio > Create from Blank**.
-2. Pilih **Chatflow**.
-3. Beri nama `Stella – AI FaQ Malang Strudel`
-
-   <ScreenshotPlaceholder
-     file="malang-strudel/2-nama-chatflow.png"
-     title="Membuat Chatflow Baru"
-   />
 
 ## Langkah 3: Node Start
 
@@ -244,6 +252,9 @@ Klik **Preview**, lalu uji skenario berikut:
   </Accordion>
   <Accordion title="Kuota model habis">
     Gunakan model yang lebih hemat kuota atau periksa pengaturan Model Provider.
+  </Accordion>
+  <Accordion title="Model unavailable">
+    Gunakan model lainnya, disarankan model dengan angka rendah yang available agar menghemat token AI.
   </Accordion>
 </Accordions>
 
