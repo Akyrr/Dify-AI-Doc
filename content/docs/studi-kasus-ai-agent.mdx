@@ -6,13 +6,19 @@ icon: Bot
 
 Di tutorial praktik ini, Anda akan membangun **AI Agent** bernama **Bluder Cokro CS** yang berperan sebagai customer service toko roti Bluder Cokro. Agent ini menjawab pertanyaan pelanggan berdasarkan Knowledge Base Bluder Cokro dan menyusun jawaban sesuai standar layanan mitra.
 
+## Apa itu Bluder Cokro?
+
+**Bluder Cokro** adalah toko roti dan oleh-oleh khas Madiun, Jawa Timur, yang terkenal dengan roti bluder bertekstur lembut serta beragam varian rasa, mulai dari cokelat, keju, kismis, hingga varian gurih seperti daging asap dan keju. Seiring tingginya minat pelanggan baik yang datang langsung maupun memesan dari luar kota, Bluder Cokro melayani banyak pertanyaan harian seputar produk, ketersediaan stok, dan pemesanan.
+
+### Studi Kasus
+
+Dalam operasional sehari-hari, tim customer service Bluder Cokro menerima pertanyaan berulang dari pelanggan mengenai daftar varian rasa, harga per boks, lokasi outlet, jam operasional, hingga cara pemesanan. Pada studi kasus ini, Anda akan membangun **AI Agent** bernama **Bluder Cokro CS** yang mampu menjawab pertanyaan-pertanyaan tersebut secara cepat, ramah, dan akurat berdasarkan dokumen Knowledge Base tanpa mengarang informasi di luar data. Agent ini juga dirancang agar siap dikembangkan lebih lanjut ke **NoBox.ai** dan **WhatsApp** untuk mencatat pesanan pelanggan secara otomatis.
+
 ## Konsep AI Agent
 
-Tutorial sebelumnya (Malang Strudel) menggunakan **Chatflow** dengan alur yang tetap dan ditentukan sebelumnya. AI Agent di sini lebih fleksibel: Anda memberikan **sistem prompt** yang mengatur perilaku agent, lalu agent menentukan sendiri tools dan urutan langkah yang relevan untuk menjawab setiap pertanyaan pelanggan.
+Berbeda dengan **Chatflow** dengan alur yang tetap dan ditentukan sebelumnya. AI Agent ini lebih fleksibel: Anda memberikan **sistem prompt**, **tools** yang mengatur perilaku agent, lalu agent menentukan sendiri tools dan urutan langkah yang relevan untuk menjawab setiap pertanyaan pengguna.
 
 ### Manfaat Menggunakan AI Agent
-
-Dengan menggunakan AI Agent, Anda mendapatkan beberapa keuntungan dibandingkan Chatflow alur tetap:
 
 - **Fleksibel**, Agent menentukan sendiri urutan langkah yang relevan, tidak terikat pada alur yang sudah dirancang sebelumnya.
 - **Menggunakan Tools**, Agent dapat menggunakan berbagai tools misalnya Knowledge Base, pencarian, API eksternal sesuai kebutuhan untuk menjawab pertanyaan.
@@ -23,7 +29,7 @@ Dengan menggunakan AI Agent, Anda mendapatkan beberapa keuntungan dibandingkan C
 
 - Akun Dify yang sudah aktif.
 - File Knowledge Base Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/v6_bluder_knowledgebase.txt">v6_bluder_knowledgebase.txt</FilePreviewLink>
-- Sistem prompt untuk agent Belva: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
+- Sistem prompt: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
 
 ## Langkah 1: Upload Knowledge Base Bluder Cokro
 

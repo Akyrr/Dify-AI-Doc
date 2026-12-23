@@ -4,17 +4,9 @@ description: "Tutorial lengkap menyambungkan AI Agent Bluder Cokro ke NoBox CRM 
 icon: Plug
 ---
 
-Di studi kasus sebelumnya, Anda sudah membuat **AI Agent Bluder Cokro** yang mampu menjawab pertanyaan pelanggan. Sekarang AI tersebut akan diberi kemampuan untuk **membuat pesanan langsung dari percakapan** dengan menghubungkannya ke **NoBox.ai**.
-
 ## Apa itu NoBox.ai?
 
-**NoBox.ai** adalah platform **CRM (Customer Relationship Management)** dan *omnichannel* yang menyatukan data pelanggan, produk, percakapan, dan penjualan dalam satu tempat.
-
-Beberapa modul NoBox yang akan Anda pakai di tutorial ini:
-
-- **CRM > Products**: menyimpan daftar produk beserta harga dan gambarnya.
-- **Deals**: papan kanban (*pipeline*) untuk mencatat dan memantau pesanan dari tahap awal sampai selesai.
-- **API Key & Tools**: kunci akses dan *endpoint* yang membuat AI dapat membaca serta menulis data ke NoBox.
+**NoBox.ai** adalah platform **CRM (Customer Relationship Management)** dan *omnichannel* berbasis cloud untuk mengelola komunikasi pelanggan dari berbagai saluran (seperti WhatsApp dan media sosial) dalam satu dasbor terpusat, sekaligus mencatat data kontak, katalog produk, dan alur penjualan (*deals*).
 
 ## Manfaat Menyambungkan AI ke NoBox
 
@@ -24,7 +16,7 @@ Beberapa modul NoBox yang akan Anda pakai di tutorial ini:
 - **Bisa dihitung ongkirnya**: AI dapat memanggil layanan perhitungan pengiriman berdasarkan alamat tujuan.
 - **CS manusia tinggal melanjutkan**: tim Anda cukup membuka kanban untuk memproses pembayaran dan pengiriman.
 
-## Cara Kerja Integrasi
+## Cara Kerja
 
 <Mermaid
   chart={`flowchart LR
@@ -37,20 +29,16 @@ Beberapa modul NoBox yang akan Anda pakai di tutorial ini:
 
 AI tidak memanggil NoBox secara langsung. Anda membuat **satu Custom Tool** di Dify dengan menempelkan skema **OpenAPI**, lalu Dify mengubah setiap *endpoint* pada skema tersebut menjadi *tool* yang bisa dipilih sendiri oleh Agent.
 
-Beberapa *tool* yang paling sering dipakai:
-
-- `getListProducts` — mengambil daftar produk beserta harga.
-- `getStageList` dan `getListDeals` — membaca tahapan dan isi kanban.
-- `searchContactByPhone` — mencari kontak pelanggan berdasarkan nomor HP.
-- `addDeal` dan `updateDeal` — membuat serta memperbarui pesanan.
-- `calculateShippingByPipeline` — menghitung ongkir berdasarkan alamat tujuan.
-
 ## Prasyarat
 
-- Akun Dify yang sudah aktif beserta AI Agent Bluder Cokro dari tutorial [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)
-- Akun NoBox beserta *tenant* yang sudah disetujui.
+- AI Agent yang aktif. (di tutorial ini kita menggunakan **AI Agent Bluder Cokro** sebagai contoh. Cara pembuatannya [Studi Kasus: Customer Service Bluder Cokro](/docs/studi-kasus-ai-agent)).
+- Akun NoBox beserta *Tenant* yang sudah disetujui.
 - Skema OpenAPI: <FilePreviewLink file="/documents/menyambung-ai-nobox/OpenAPI_scheme.txt">OpenAPI_scheme.txt</FilePreviewLink>
-- Sistem prompt AI Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
+- Sistem prompt. Contoh sistem prompt AI Agent Bluder Cokro: <FilePreviewLink file="/documents/bluder-cokro/sistem_prompt_bluder_cokro.txt">sistem_prompt_bluder_cokro.txt</FilePreviewLink>
+
+<Callout type="info">
+  Nama produk, *pipeline*, dan sistem prompt **Bluder Cokro** pada tutorial ini hanya digunakan sebagai contoh. Anda bebas menyesuaikannya dengan bisnis dan aplikasi AI Anda sendiri.
+</Callout>
 
 ---
 
@@ -119,8 +107,6 @@ Beberapa *tool* yang paling sering dipakai:
      file="menyambung-nobox/4-menu-crm.png"
      title="Menu CRM pada NoBox"
    />
-
-    AI **Bluder Cokro** yang Anda buat sebelumnya bisa memesan Bluder langsung dari AI nya. Dan sekarang Anda akan menambah produk dan pemrosesannya
 
 2. Di menu CRM, pergi ke **Products**.
 
@@ -273,7 +259,7 @@ Beberapa *tool* yang paling sering dipakai:
       title="Paste API Key di Dify"
     />
 
-12. Buka kembali AI **Bluder Cokro**, lalu di bagian **Tools** tambahkan tool **NoBox CRM Deal**. Setelah itu klik **Publish Update**.
+12. Buka AI Agent Anda lalu di bagian **Tools** tambahkan tool **NoBox CRM Deal**. Setelah itu klik **Publish Update**.
 
     <ScreenshotPlaceholder
       file="menyambung-nobox/25-tambah-tool-agent.png"
