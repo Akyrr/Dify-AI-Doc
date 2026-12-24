@@ -11,7 +11,7 @@ const highlights = [
   },
   {
     icon: BookOpen,
-    title: 'Knowledge Base & RAG',
+    title: 'Knowledge Base',
     description:
       'Hubungkan dokumen PDF, Notion, atau web dengan chunking dan reranking.',
     href: '/docs/knowledge-base',
