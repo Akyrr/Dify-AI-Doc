@@ -9,7 +9,7 @@ Di tutorial ini, Anda akan membuat aplikasi **AI Agent** di Dify.ai. Berbeda den
 ## Prasyarat
 
 - Akun Dify yang sudah aktif.
-- Model Provider sudah terhubung (atau menggunakan kredit gratis akun baru Dify Cloud). Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider)
+- Model AI aktif. Lihat [Menyambungkan Model Provider](/docs/menyambungkan-model-provider)
 
 ---
 
@@ -36,7 +36,7 @@ Di tutorial ini, Anda akan membuat aplikasi **AI Agent** di Dify.ai. Berbeda den
      title="More Basic App Types"
    />
 
-4. Pilih tipe **Agent**, isi nama aplikasi (misalnya `Asisten Agent`), lalu klik **Create**.
+4. Pilih tipe **Agent**, isi nama aplikasi, misalnya `Asisten Agent`. Lalu klik **Create**.
 
    <ScreenshotPlaceholder
      file="membuat-ai-agent/4-pilih-agent-create.png"
@@ -47,14 +47,14 @@ Di tutorial ini, Anda akan membuat aplikasi **AI Agent** di Dify.ai. Berbeda den
 
 ## Langkah 2: Atur Model & System Prompt
 
-1. Di pojok kanan atas, pilih **Model** AI yang akan digunakan oleh Agent (disarankan model yang mendukung *function calling*, seperti Gemini atau OpenAI).
+1. Di pojok kanan atas, pilih **Model** AI yang akan digunakan oleh Agent. Contoh disini menggunakan `Gemini 3.8 flash`.
 
    <ScreenshotPlaceholder
      file="membuat-ai-agent/5-pilih-model.png"
      title="Pilih Model AI Agent"
    />
 
-2. Pada kotak **Instructions** (System Prompt), tuliskan peran dan aturan kerja Agent Anda. Contoh menggunakan teknik **RACE**:
+2. Pada kotak **Instructions** masukan sistem prompt Anda. Contoh:
    ```text
    Role:
    Kamu adalah asisten AI yang ramah, sabar, dan profesional untuk membantu pengguna memahami informasi umum serta pertanyaan sehari-hari.
