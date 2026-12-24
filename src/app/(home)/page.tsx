@@ -13,7 +13,7 @@ const highlights = [
     icon: BookOpen,
     title: 'Knowledge Base & RAG',
     description:
-      'Hubungkan dokumen PDF, Notion, atau web ke dalam pipeline RAG dengan chunking dan reranking.',
+      'Hubungkan dokumen PDF, Notion, atau web dengan chunking dan reranking.',
     href: '/docs/knowledge-base',
   },
   {
@@ -42,7 +42,7 @@ export default function HomePage() {
           </h1>
           <p className="text-base leading-relaxed text-fd-muted-foreground sm:text-lg">
             Dokumentasi terstruktur untuk memahami cara kerja Dify.ai: mulai dari konsep
-            Workflow dan Chatflow, fungsi setiap node visual, integrasi Knowledge Base (RAG),
+            Workflow dan Chatflow, fungsi setiap node visual, integrasi Knowledge Base,
             hingga publikasi ke produksi melalui API.
           </p>
         </div>
