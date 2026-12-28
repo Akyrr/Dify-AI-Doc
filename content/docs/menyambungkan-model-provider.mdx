@@ -12,7 +12,17 @@ Dify tidak menyediakan model AI sendiri, melainkan berfungsi sebagai platform un
 - **Model Provider**: Layanan penyedia model AI (seperti **Google Gemini**, **OpenRouter**, **OpenAI**, atau **Anthropic**) yang memproses pertanyaan dan menghasilkan jawaban.
 - **API Key**: Kode autentikasi unik yang berfungsi sebagai **"kunci akses"** agar Dify dapat terhubung dan menggunakan model AI dari provider tersebut atas nama akun Anda.
 
-{/*Bisa ditambahkan visual/ilustrasi untuk bagian ini*/}
+<Mermaid
+  chart={`flowchart LR
+    A["Aplikasi AI (Dify.ai)"] -->|"Request + API Key (Kunci Akses)"| B["Model Provider (Gemini / OpenRouter / OpenAI)"]
+    B -.->|"Jawaban AI"| A
+
+    classDef difyNode fill:#1d4ed8,stroke:#60a5fa,color:#eff6ff
+    classDef provNode fill:#7e22ce,stroke:#c084fc,color:#faf5ff
+
+    class A difyNode
+    class B provNode`}
+/>
 
 ---
 

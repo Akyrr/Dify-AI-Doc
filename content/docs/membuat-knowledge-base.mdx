@@ -73,7 +73,23 @@ Bayangkan **Knowledge Base** seperti **"buku panduan pribadi"** atau **"perpusta
 
 Setelah file diunggah, Dify akan memecah dokumen panjang menjadi potongan-potongan kecil (*chunks*) analoginya seperti **memotong buku tebal menjadi kartu-kartu catatan** agar AI bisa menemukan bagian yang relevan dengan cepat.
 
-{/*Bisa ditambahkan visual/ilustrasi untuk analogi chunking itu*/}
+<Mermaid
+  chart={`flowchart LR
+    D["Dokumen Panjang (Buku Tebal)"] -->|"Chunking (Dipotong)"| C1["Chunk 1 (Kartu Catatan)"]
+    D -->|"Chunking (Dipotong)"| C2["Chunk 2 (Kartu Catatan)"]
+    D -->|"Chunking (Dipotong)"| C3["Chunk 3 (Kartu Catatan)"]
+    C1 --> KB["Knowledge Base (Siap Dicari AI)"]
+    C2 --> KB
+    C3 --> KB
+
+    classDef docNode fill:#1e293b,stroke:#64748b,color:#f8fafc
+    classDef chunkNode fill:#b45309,stroke:#fbbf24,color:#fffbeb
+    classDef kbNode fill:#0f766e,stroke:#2dd4bf,color:#f0fdfa
+
+    class D docNode
+    class C1,C2,C3 chunkNode
+    class KB kbNode`}
+/>
 
 <Steps>
    <Step>

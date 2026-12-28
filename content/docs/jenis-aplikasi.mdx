@@ -16,6 +16,30 @@ Di **Dify Studio**, terdapat lima jenis aplikasi yang dapat Anda buat. Memilih t
 | **Chatflow** | Kanvas visual node | Ya (termasuk *Conversation Variables*) | Penuh (percabangan, RAG, kode) | Customer support kompleks, asisten RAG multi-tahap |
 | **Workflow** | Kanvas visual node | Tidak (*single-turn* / batch) | Penuh (percabangan, loop, iterasi) | Otomasi proses data, ekstraksi dokumen, pipeline API |
 
+### Tipe Mana yang Harus Saya Pilih?
+
+<Mermaid
+  chart={`flowchart LR
+    Q1{"Butuh memori chat?"} -->|"Tidak"| A1["Text Generator / Workflow"]
+    Q1 -->|"Ya"| Q2{"Alur & cabang tetap?"}
+    Q2 -->|"Ya"| A2["Chatflow"]
+    Q2 -->|"Tidak"| Q3{"AI pilih tool sendiri?"}
+    Q3 -->|"Ya"| A3["Agent"]
+    Q3 -->|"Tidak"| A4["Chatbot"]
+
+    classDef question fill:#1e293b,stroke:#64748b,color:#f8fafc
+    classDef workflow fill:#0f766e,stroke:#2dd4bf,color:#f0fdfa
+    classDef chatflow fill:#1d4ed8,stroke:#60a5fa,color:#eff6ff
+    classDef agent fill:#7e22ce,stroke:#c084fc,color:#faf5ff
+    classDef chatbot fill:#b45309,stroke:#fbbf24,color:#fffbeb
+
+    class Q1,Q2,Q3 question
+    class A1 workflow
+    class A2 chatflow
+    class A3 agent
+    class A4 chatbot`}
+/>
+
 ## 1. Workflow vs. Chatflow 
 
 Keduanya menggunakan kanvas visual berbasis node yang sama, namun dirancang untuk skenario eksekusi yang berbeda:
@@ -26,6 +50,13 @@ Keduanya menggunakan kanvas visual berbasis node yang sama, namun dirancang untu
 - **Node Akhir**: Menggunakan node **Output** (atau **End**) untuk mengembalikan hasil terstruktur (teks, JSON, atau file).
 - **Contoh Kasus**: Mengambil artikel dari URL, meringkasnya dengan LLM, mengekstrak kata kunci, lalu mengirimkannya ke Slack atau Notion.
 
+<Mermaid
+  chart={`flowchart LR
+    WS["Start"] --> WP["Proses / LLM"] --> WO["Output"]
+    classDef wfNode fill:#0f766e,stroke:#2dd4bf,color:#f0fdfa
+    class WS,WP,WO wfNode`}
+/>
+
 ### Chatflow
 - **Sifat**: *Multi-turn* (percakapan berkelanjutan).
 - **Pemicu**: Setiap pesan baru yang dikirim pengguna dalam sesi obrolan.
@@ -33,7 +64,44 @@ Keduanya menggunakan kanvas visual berbasis node yang sama, namun dirancang untu
 - **Node Akhir**: Menggunakan node **Answer** yang dapat melakukan *streaming* jawaban langsung ke antarmuka chat.
 - **Contoh Kasus**: Asisten layanan pelanggan yang mengklasifikasikan niat pengguna (*Question Classifier*), mencari jawaban di Knowledge Base, dan memanggil API tiket bantuan jika diperlukan.
 
+<Mermaid
+  chart={`flowchart LR
+    CS["Start"] --> CP["Proses / LLM"] --> CA["Answer"]
+    CA -.->|"simpan"| CM["Conversation Memory"]
+    CM -.->|"konteks"| CP
+    classDef cfNode fill:#1d4ed8,stroke:#60a5fa,color:#eff6ff
+    classDef memNode fill:#b45309,stroke:#fbbf24,color:#fffbeb
+    class CS,CP,CA cfNode
+    class CM memNode`}
+/>
+
 ## 2. Agent vs. Chatflow/Workflow
+
+**Chatflow / Workflow (Deterministik)** — alur berjalan mengikuti jalur tetap yang sudah Anda tentukan:
+
+<Mermaid
+  chart={`flowchart LR
+    A["Langkah A"] --> B["Langkah B"] --> C["Langkah C"]
+    classDef detNode fill:#1d4ed8,stroke:#60a5fa,color:#eff6ff
+    class A,B,C detNode`}
+/>
+
+**Agent (Otonom)** — LLM memilih sendiri *tool* yang diperlukan dan dapat melakukan *loop* sesuai konteks:
+
+<Mermaid
+  chart={`flowchart LR
+    LLM["LLM (Agent)"]
+    T1["Knowledge Base"]
+    T2["Custom API"]
+    T3["Web Search"]
+    LLM <-->|"pilih & loop"| T1
+    LLM <-->|"pilih & loop"| T2
+    LLM <-->|"pilih & loop"| T3
+    classDef agentNode fill:#7e22ce,stroke:#c084fc,color:#faf5ff
+    classDef toolNode fill:#0f766e,stroke:#2dd4bf,color:#f0fdfa
+    class LLM agentNode
+    class T1,T2,T3 toolNode`}
+/>
 
 Pada mode **Agent** (atau melalui **Agent Node** di dalam Workflow/Chatflow), Anda tidak menentukan urutan langkah secara kaku. Sebaliknya, Anda memberikan:
 1. **Instruksi / System Prompt**

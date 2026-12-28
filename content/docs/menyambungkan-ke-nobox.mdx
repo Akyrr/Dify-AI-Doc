@@ -20,11 +20,23 @@ icon: Plug
 
 <Mermaid
   chart={`flowchart LR
-    A["AI Agent Bluder Cokro"] --> B["Custom Tool: NoBox CRM Deal"]
-    B -->|"header x-api-key"| C["NoBox API (id.nobox.ai)"]
-    C --> D["CRM: Products & Deals"]
-    C -->|"response"| B
-    B --> A`}
+    U["Pelanggan"] -->|"chat"| A["AI Agent (Dify)"]
+    A -->|"panggil"| B["Custom Tool (OpenAPI)"]
+    B -->|"x-api-key"| C["NoBox CRM"]
+    C -->|"buat"| D["Kartu di Deals"]
+    C -.->|"response"| A
+
+    classDef userNode fill:#1e293b,stroke:#64748b,color:#f8fafc
+    classDef difyNode fill:#1d4ed8,stroke:#60a5fa,color:#eff6ff
+    classDef toolNode fill:#7e22ce,stroke:#c084fc,color:#faf5ff
+    classDef noboxNode fill:#0f766e,stroke:#2dd4bf,color:#f0fdfa
+    classDef dealNode fill:#b45309,stroke:#fbbf24,color:#fffbeb
+
+    class U userNode
+    class A difyNode
+    class B toolNode
+    class C noboxNode
+    class D dealNode`}
 />
 
 AI tidak memanggil NoBox secara langsung. Anda membuat **satu Custom Tool** di Dify dengan menempelkan skema **OpenAPI**, lalu Dify mengubah setiap *endpoint* pada skema tersebut menjadi *tool* yang bisa dipilih sendiri oleh Agent.
