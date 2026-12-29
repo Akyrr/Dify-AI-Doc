@@ -19,7 +19,8 @@ Di **Dify Studio**, terdapat lima jenis aplikasi yang dapat Anda buat. Memilih t
 ### Tipe Mana yang Harus Saya Pilih?
 
 <Mermaid
-  chart={`flowchart LR
+  chart={`%%{init: {'themeVariables': {'fontSize': '11px'}, 'flowchart': {'nodeSpacing': 25, 'rankSpacing': 30, 'padding': 8}}}%%
+  flowchart TD
     Q1{"Butuh memori chat?"} -->|"Tidak"| A1["Text Generator / Workflow"]
     Q1 -->|"Ya"| Q2{"Alur & cabang tetap?"}
     Q2 -->|"Ya"| A2["Chatflow"]

@@ -26,8 +26,13 @@ icon: Database
 - Sinkronisasi dari **Notion** atau *crawling* halaman **Website** (via Firecrawl/Jina Reader).
 - *External Knowledge API*: Menghubungkan basis data vektor eksternal milik Anda sendiri melalui protokol API standar Dify.
 
-### 2. Chunking (Pemecahan Teks)
-Dokumen panjang dipecah menjadi potongan (*chunks*) kecil agar mudah dicari dan muat di dalam *context window* LLM:
+### 2. Chunking 
+Dokumen panjang dipecah menjadi potongan (*chunks*) kecil agar mudah dicari dan muat di dalam *context window* LLM. Analoginya seperti **memotong buku tebal menjadi kartu-kartu catatan** agar AI bisa menemukan bagian yang relevan dengan cepat.
+
+<ScreenshotPlaceholder
+  file="diagrams/membuat-knowledge-base.png"
+  title="Analogi Chunking pada Knowledge Base"
+/>
 - **Automatic**: Dify mengatur panjang segmen dan *overlap* secara otomatis.
 - **Custom**: Anda menentukan sendiri *Delimiter* (pemisah, misal `\n\n`), **Maximum Chunk Length** (misal `500`–`1000` token), dan **Chunk Overlap** (misal `10%`–`15%` agar konteks antar-potongan tidak terputus).
 - **Parent-Child Chunking**: Mencari berdasarkan potongan kecil (*child*) yang presisi, namun mengembalikan potongan besar (*parent*) ke LLM agar konteksnya utuh.
