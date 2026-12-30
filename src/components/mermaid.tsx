@@ -27,7 +27,7 @@ export function Mermaid({ chart }: { chart: string }) {
         const mermaid = (await import('mermaid')).default;
         mermaid.initialize({
           startOnLoad: false,
-          securityLevel: 'loose',
+          securityLevel: 'strict',
           fontFamily: 'inherit',
           theme: resolvedTheme === 'dark' ? 'dark' : 'neutral',
         });
